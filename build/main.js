@@ -244,7 +244,7 @@ class GardenaSmart extends utils.Adapter {
       quota: this.quota,
       onRequest: () => void this.saveQuota()
     });
-    this.cloudTimer = this.setInterval(() => void this.refreshCloud(), CLOUD_REFRESH_MS);
+    this.cloudTimer = this.setInterval(() => void this.refreshCloudIfDue(), 60 * 60 * 1e3);
   }
   /**
    * Reads the device names from the GARDENA app (cloud) and takes them over.
@@ -304,6 +304,16 @@ class GardenaSmart extends utils.Adapter {
       } else {
         this.log.warn(`GARDENA cloud: ${err.message}`);
       }
+    }
+  }
+  /** Reads the names again when the last successful read is older than a day. */
+  async refreshCloudIfDue() {
+    if (!this.cloudStarted) {
+      return;
+    }
+    const last = await this.getStateAsync("cloud.lastUpdate");
+    if (typeof (last == null ? void 0 : last.val) !== "number" || Date.now() - last.val >= CLOUD_REFRESH_MS) {
+      await this.refreshCloud();
     }
   }
   async saveQuota() {

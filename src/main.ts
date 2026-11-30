@@ -251,7 +251,9 @@ class GardenaSmart extends utils.Adapter {
 			quota: this.quota,
 			onRequest: () => void this.saveQuota(),
 		});
-		this.cloudTimer = this.setInterval(() => void this.refreshCloud(), CLOUD_REFRESH_MS);
+		// @KI_HINWEIS: Checked hourly against the last successful read instead of a fixed 24 h interval from the
+		// adapter start – otherwise every restart postponed the next read by up to a day (seen in the long-run test).
+		this.cloudTimer = this.setInterval(() => void this.refreshCloudIfDue(), 60 * 60 * 1000);
 	}
 
 	/**
@@ -314,6 +316,17 @@ class GardenaSmart extends utils.Adapter {
 			} else {
 				this.log.warn(`GARDENA cloud: ${(err as Error).message}`);
 			}
+		}
+	}
+
+	/** Reads the names again when the last successful read is older than a day. */
+	private async refreshCloudIfDue(): Promise<void> {
+		if (!this.cloudStarted) {
+			return;
+		}
+		const last = await this.getStateAsync('cloud.lastUpdate');
+		if (typeof last?.val !== 'number' || Date.now() - last.val >= CLOUD_REFRESH_MS) {
+			await this.refreshCloud();
 		}
 	}
 
