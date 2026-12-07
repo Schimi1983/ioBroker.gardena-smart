@@ -46,8 +46,62 @@ export const GEN1_COMMAND = {
 	measureBattery: 6,
 	measureRfLink: 7,
 	closeAllValves: 22,
+	resetValveErrors: 36,
 	identify: 37,
 } as const;
+
+/**
+ * Plain-text meaning of the Gen1 `valve_error_N` codes, per device kind.
+ * Source: GARDENA's own library https://github.com/cloudless-garden/gardena-smart-local-api
+ * (PumpError in irrigation.py, valve error tables of PR #94). Unknown codes stay visible as a number.
+ */
+export const GEN1_VALVE_ERRORS: Partial<Record<DeviceKind, Record<number, string>>> = {
+	waterControl1: {
+		0: 'no error',
+		1: 'valve broken',
+		2: 'frost prevents starting',
+		3: 'low battery prevents starting',
+		4: 'valve power supply failed',
+	},
+	irrigationControl1: {
+		0: 'no error',
+		1: 'too many valves open at once',
+		2: 'valve not connected',
+		3: 'valve current too high',
+		4: 'total current too high',
+		5: 'master valve error',
+		6: 'watering duration too short',
+	},
+	pump: {
+		0: 'no error',
+		1: 'pump not filled with water',
+		2: 'clean the gasket',
+		3: 'clean the fine filter',
+		4: 'small leakage',
+	},
+};
+
+/** Plain-text meaning of `firmware_update/0/state` (source: FirmwareUpdateState of the GARDENA library). */
+export const FIRMWARE_UPDATE_STATE: Record<number, string> = {
+	0: 'idle',
+	1: 'downloading',
+	2: 'downloaded',
+	3: 'updating',
+};
+
+/** Plain-text meaning of `firmware_update/0/update_result` (source: FirmwareUpdateResult of the GARDENA library). */
+export const FIRMWARE_UPDATE_RESULT: Record<number, string> = {
+	0: 'no update yet',
+	1: 'success',
+	2: 'not enough flash memory',
+	3: 'out of RAM',
+	4: 'connection lost',
+	5: 'integrity check failed',
+	6: 'unsupported package type',
+	7: 'invalid download address',
+	8: 'update failed',
+	9: 'unsupported protocol',
+};
 
 /** Source id the gateway uses for actions started via the local WebSocket API (Gen2 `execute` arguments). */
 export const GEN2_COMMAND_SOURCE = '18';

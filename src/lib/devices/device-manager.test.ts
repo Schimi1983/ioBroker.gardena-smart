@@ -98,6 +98,14 @@ describe('DeviceManager commands', () => {
 		]);
 	});
 
+	it('resets the valve errors of a Gen1 device', async () => {
+		const { dm, calls } = await setup({
+			WC1: { service: 'lemonbeatd', tree: { ...online, device: { 0: { model_number: { vs: '18869' } } } } },
+		});
+		await dm.handleCommand('gardena-smart.0.devices.WC1.info.resetErrors', cmd(true));
+		expect(calls).to.deep.equal([{ op: 'write', device: 'WC1', path: 'lemonbeat/0/command', payload: { vi: 36 } }]);
+	});
+
 	it('starts and stops a Gen2 valve with the WebSocket command source', async () => {
 		const { dm, calls } = await setup({
 			WC2: {

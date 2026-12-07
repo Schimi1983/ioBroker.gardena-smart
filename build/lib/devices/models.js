@@ -18,8 +18,11 @@ var __copyProps = (to, from, except, desc) => {
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 var models_exports = {};
 __export(models_exports, {
+  FIRMWARE_UPDATE_RESULT: () => FIRMWARE_UPDATE_RESULT,
+  FIRMWARE_UPDATE_STATE: () => FIRMWARE_UPDATE_STATE,
   GEN1_COMMAND: () => GEN1_COMMAND,
   GEN1_MOWER_STATUS: () => GEN1_MOWER_STATUS,
+  GEN1_VALVE_ERRORS: () => GEN1_VALVE_ERRORS,
   GEN2_ACTUATOR_STATES: () => GEN2_ACTUATOR_STATES,
   GEN2_COMMAND_SOURCE: () => GEN2_COMMAND_SOURCE,
   GEN2_FROST_TEMPERATURE: () => GEN2_FROST_TEMPERATURE,
@@ -54,7 +57,51 @@ const GEN1_COMMAND = {
   measureBattery: 6,
   measureRfLink: 7,
   closeAllValves: 22,
+  resetValveErrors: 36,
   identify: 37
+};
+const GEN1_VALVE_ERRORS = {
+  waterControl1: {
+    0: "no error",
+    1: "valve broken",
+    2: "frost prevents starting",
+    3: "low battery prevents starting",
+    4: "valve power supply failed"
+  },
+  irrigationControl1: {
+    0: "no error",
+    1: "too many valves open at once",
+    2: "valve not connected",
+    3: "valve current too high",
+    4: "total current too high",
+    5: "master valve error",
+    6: "watering duration too short"
+  },
+  pump: {
+    0: "no error",
+    1: "pump not filled with water",
+    2: "clean the gasket",
+    3: "clean the fine filter",
+    4: "small leakage"
+  }
+};
+const FIRMWARE_UPDATE_STATE = {
+  0: "idle",
+  1: "downloading",
+  2: "downloaded",
+  3: "updating"
+};
+const FIRMWARE_UPDATE_RESULT = {
+  0: "no update yet",
+  1: "success",
+  2: "not enough flash memory",
+  3: "out of RAM",
+  4: "connection lost",
+  5: "integrity check failed",
+  6: "unsupported package type",
+  7: "invalid download address",
+  8: "update failed",
+  9: "unsupported protocol"
 };
 const GEN2_COMMAND_SOURCE = "18";
 const GEN2_ACTUATOR_STATES = {
@@ -97,8 +144,11 @@ const GEN2_LINK_QUALITY_PERCENT = { 0: 20, 1: 50, 2: 90 };
 const GEN2_FROST_TEMPERATURE = 5;
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  FIRMWARE_UPDATE_RESULT,
+  FIRMWARE_UPDATE_STATE,
   GEN1_COMMAND,
   GEN1_MOWER_STATUS,
+  GEN1_VALVE_ERRORS,
   GEN2_ACTUATOR_STATES,
   GEN2_COMMAND_SOURCE,
   GEN2_FROST_TEMPERATURE,

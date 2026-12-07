@@ -55,22 +55,25 @@ everything the gateway reports – please attach these values when you open an i
 Each device appears as `gardena-smart.0.devices.<device id>`. You can rename it in ioBroker – or let the adapter take over the names from
 the GARDENA app (see below).
 
-| Data point                                       | Meaning                                                                                      |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| `info.online`                                    | Device is reachable                                                                          |
-| `info.battery` / `info.signal`                   | Battery level / radio signal in %                                                            |
-| `info.frostWarning`                              | `true` if it is close to freezing – better don't water                                       |
-| `info.identify`                                  | Press to let the LED of the device flash                                                     |
-| `valve1.open`                                    | `true` = open valve, `false` = close valve. Shows the current state                          |
-| `valve1.duration`                                | How long the valve stays open when you set `open` to `true` (minutes)                        |
-| `valve1.active` / `valve1.source`                | Watering is running / who started it: `manual` (adapter, app or button), `schedule` or `off` |
-| `valve1.endTime`                                 | When the watering ends (time stamp, 0 = not watering) – handy for "7 min left"               |
-| `valve1.buttonTime`                              | Watering time when someone presses the button on the device (minutes)                        |
-| `valve1.schedules`                               | Schedules stored in the device (start, end, minutes, weekdays) as JSON – see note below      |
-| `valve1.schedulePaused` / `valve1.pausedUntil`   | Schedules are paused / until when                                                            |
-| `sensor.soilMoisture` / `sensor.soilTemperature` | Soil moisture in % / soil temperature in °C                                                  |
-| `sensor.measure`                                 | Press to measure now                                                                         |
-| `power.on`, `pump.on`, `mower.start` …           | Switch or start the device for the time in the matching `duration`                           |
+| Data point                                          | Meaning                                                                                      |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `info.online`                                       | Device is reachable                                                                          |
+| `info.battery` / `info.signal`                      | Battery level / radio signal in %                                                            |
+| `info.frostWarning`                                 | `true` if it is close to freezing – better don't water                                       |
+| `info.identify`                                     | Press to let the LED of the device flash                                                     |
+| `info.resetErrors`                                  | Press to clear the error messages of the device (after you fixed the cause)                  |
+| `info.firmwareUpdate` / `info.firmwareUpdateResult` | Firmware update running (e.g. `downloading`) / result of the last update                     |
+| `valve1.open`                                       | `true` = open valve, `false` = close valve. Shows the current state                          |
+| `valve1.duration`                                   | How long the valve stays open when you set `open` to `true` (minutes)                        |
+| `valve1.active` / `valve1.source`                   | Watering is running / who started it: `manual` (adapter, app or button), `schedule` or `off` |
+| `valve1.endTime`                                    | When the watering ends (time stamp, 0 = not watering) – handy for "7 min left"               |
+| `valve1.buttonTime`                                 | Watering time when someone presses the button on the device (minutes)                        |
+| `valve1.error`                                      | Why the valve did not open, e.g. `frost prevents starting` (0 = no error)                    |
+| `valve1.schedules`                                  | Schedules stored in the device (start, end, minutes, weekdays) as JSON – see note below      |
+| `valve1.schedulePaused` / `valve1.pausedUntil`      | Schedules are paused / until when                                                            |
+| `sensor.soilMoisture` / `sensor.soilTemperature`    | Soil moisture in % / soil temperature in °C                                                  |
+| `sensor.measure`                                    | Press to measure now                                                                         |
+| `power.on`, `pump.on`, `mower.start` …              | Switch or start the device for the time in the matching `duration`                           |
 
 **Schedules:** please create, change or pause schedules in the GARDENA app. The app does not notice changes made directly on the device.
 With "GARDENA assisted mode" the cloud shifts start times and durations – `valve1.schedules` shows the times at which the device really waters.
@@ -126,6 +129,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 
 - (Schimi1983) Initial release: local connection to the GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO mowers, Pressure Pump)
 - (Schimi1983) Water Control: end of the current watering, schedules and schedule pause (read only)
+- (Schimi1983) Error messages of valves and pump as plain text, button to reset them, state of firmware updates
 - (Schimi1983) Optional: device names from the GARDENA app via your own App Key, with request counter for the weekly limit
 
 ### 0.0.1 (2026-11-21)

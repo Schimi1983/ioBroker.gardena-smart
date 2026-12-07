@@ -53,6 +53,28 @@ describe('device states', () => {
 		expect(byId['valve1.open'].ts).to.equal(1700000000000);
 	});
 
+	it('shows valve errors and firmware updates as plain text and offers a reset', () => {
+		const dev = waterControl1(0);
+		(dev.tree.lemonbeat as any)[0].valve_error_1 = f({ vi: 2 });
+		dev.tree.firmware_update = { 0: { state: f({ vi: 1 }), update_result: f({ vi: 8 }) } };
+		const byId = Object.fromEntries(buildDevice(dev).states.map(s => [s.id, s]));
+		const error = byId['valve1.error'];
+		expect(error.value).to.equal(2);
+		expect((error.common.states as Record<number, string>)[2]).to.equal('frost prevents starting');
+		expect(byId['info.resetErrors'].common.role).to.equal('button');
+		expect(byId['info.firmwareUpdate'].value).to.equal(1);
+		expect((byId['info.firmwareUpdate'].common.states as Record<number, string>)[1]).to.equal('downloading');
+		expect((byId['info.firmwareUpdateResult'].common.states as Record<number, string>)[8]).to.equal(
+			'update failed',
+		);
+	});
+
+	it('has no firmware update states when the device does not report them', () => {
+		const ids = buildDevice(waterControl1(0)).states.map(s => s.id);
+		expect(ids).to.not.include('info.firmwareUpdate');
+		expect(ids).to.not.include('info.firmwareUpdateResult');
+	});
+
 	it('detects manual and scheduled watering', () => {
 		const manual = Object.fromEntries(buildDevice(waterControl1(600)).states.map(s => [s.id, s.value]));
 		expect(manual['valve1.open']).to.equal(true);

@@ -293,6 +293,8 @@ export class DeviceManager {
 				} else {
 					await this.client.execute(dev.service, dev.id, 'sg_common/0/identify');
 				}
+			} else if (channel === 'info' && name === 'resetErrors') {
+				await this.gen1Command(dev, GEN1_COMMAND.resetValveErrors);
 			} else if (channel === 'closeAll') {
 				if (gen1) {
 					await this.gen1Command(dev, GEN1_COMMAND.closeAllValves);

@@ -11,7 +11,10 @@ import {
 } from '../local/protocol';
 import {
 	type DeviceKind,
+	FIRMWARE_UPDATE_RESULT,
+	FIRMWARE_UPDATE_STATE,
 	GEN1_MOWER_STATUS,
+	GEN1_VALVE_ERRORS,
 	GEN2_ACTUATOR_STATES,
 	GEN2_FROST_TEMPERATURE,
 	GEN2_LINK_QUALITY_PERCENT,
@@ -215,6 +218,28 @@ export function buildDevice(dev: DeviceSnapshot): { channels: ChannelSpec[]; sta
 				ts: temp.ts,
 			});
 		}
+	}
+	for (const [res, id, name, texts] of [
+		['state', 'firmwareUpdate', n('Firmware update', 'Firmware-Update'), FIRMWARE_UPDATE_STATE],
+		[
+			'update_result',
+			'firmwareUpdateResult',
+			n('Result of the last firmware update', 'Ergebnis des letzten Firmware-Updates'),
+			FIRMWARE_UPDATE_RESULT,
+		],
+	] as const) {
+		const val = v(t, 'firmware_update', '0', res);
+		if (val.value !== null) {
+			states.push({
+				id: `info.${id}`,
+				common: { name, type: 'number', role: 'value', read: true, write: false, states: texts },
+				value: num(val.value),
+				ts: val.ts,
+			});
+		}
+	}
+	if (GEN1_VALVE_ERRORS[dev.kind]) {
+		states.push(button('info.resetErrors', n('Reset error messages', 'Fehlermeldungen zurücksetzen')));
 	}
 	states.push({
 		id: 'info.identify',
@@ -468,11 +493,12 @@ function addGen1Valves(
 		states.push({
 			id: `${ch}.error`,
 			common: {
-				name: n('Error code (0 = no error)', 'Fehlercode (0 = kein Fehler)'),
+				name: n('Error (0 = no error)', 'Fehler (0 = kein Fehler)'),
 				type: 'number',
 				role: 'value',
 				read: true,
 				write: false,
+				states: GEN1_VALVE_ERRORS[waterControl ? 'waterControl1' : 'irrigationControl1'],
 			},
 			value: num(error.value),
 			ts: error.ts,
@@ -939,13 +965,21 @@ function addPump(t: Record<string, unknown>, channels: ChannelSpec[], states: St
 			'value',
 			'm³',
 		],
-		['valve_error_1', 'error', n('Error code (0 = no error)', 'Fehlercode (0 = kein Fehler)'), 'value', ''],
+		['valve_error_1', 'error', n('Error (0 = no error)', 'Fehler (0 = kein Fehler)'), 'value', ''],
 	] as const) {
 		const val = v(t, 'lemonbeat', '0', res);
 		if (val.value !== null) {
 			states.push({
 				id: `pump.${id}`,
-				common: { name, type: 'number', role, ...(unit ? { unit } : {}), read: true, write: false },
+				common: {
+					name,
+					type: 'number',
+					role,
+					...(unit ? { unit } : {}),
+					...(id === 'error' ? { states: GEN1_VALVE_ERRORS.pump } : {}),
+					read: true,
+					write: false,
+				},
 				value: num(val.value),
 				ts: val.ts,
 			});
