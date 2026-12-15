@@ -74,6 +74,7 @@ the GARDENA app (see below).
 | `sensor.soilMoisture` / `sensor.soilTemperature`    | Soil moisture in % / soil temperature in °C                                                  |
 | `sensor.measure`                                    | Press to measure now                                                                         |
 | `power.on`, `pump.on`, `mower.start` …              | Switch or start the device for the time in the matching `duration`                           |
+| `mower.error` / `mower.lastErrorCode`               | Why the mower stopped, e.g. `trapped` or `no loop signal` (0 = no error)                     |
 
 **Schedules:** please create, change or pause schedules in the GARDENA app. The app does not notice changes made directly on the device.
 With "GARDENA assisted mode" the cloud shifts start times and durations – `valve1.schedules` shows the times at which the device really waters.
@@ -129,7 +130,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 
 - (Schimi1983) Initial release: local connection to the GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO mowers, Pressure Pump)
 - (Schimi1983) Water Control: end of the current watering, schedules and schedule pause (read only)
-- (Schimi1983) Error messages of valves and pump as plain text, button to reset them, state of firmware updates
+- (Schimi1983) Error messages of valves, pump and mowers as plain text, button to reset them, state of firmware updates
 - (Schimi1983) Optional: device names from the GARDENA app via your own App Key, with request counter for the weekly limit
 
 ### 0.0.1 (2026-11-21)

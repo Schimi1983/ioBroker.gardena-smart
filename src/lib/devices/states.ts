@@ -15,6 +15,8 @@ import {
 	FIRMWARE_UPDATE_STATE,
 	GEN1_MOWER_STATUS,
 	GEN1_VALVE_ERRORS,
+	GEN2_VALVE_ERRORS,
+	MOWER_ERRORS,
 	GEN2_ACTUATOR_STATES,
 	GEN2_FROST_TEMPERATURE,
 	GEN2_LINK_QUALITY_PERCENT,
@@ -603,11 +605,12 @@ function addGen2Valves(t: Record<string, unknown>, channels: ChannelSpec[], stat
 		states.push({
 			id: `${ch}.error`,
 			common: {
-				name: n('Error code (0 = no error)', 'Fehlercode (0 = kein Fehler)'),
+				name: n('Error (0 = no error)', 'Fehler (0 = kein Fehler)'),
 				type: 'number',
 				role: 'value',
 				read: true,
 				write: false,
+				states: GEN2_VALVE_ERRORS,
 			},
 			value: num(error.value),
 			ts: error.ts,
@@ -866,7 +869,7 @@ function addMowerStatus(
 			['collisions', 'collisions', n('Collisions', 'Kollisionen'), ''],
 			['cutting_time', 'cuttingTime', n('Cutting time', 'Mähzeit'), 'h'],
 			['running_time', 'runningTime', n('Running time', 'Laufzeit'), 'h'],
-			['last_error_code', 'lastErrorCode', n('Last error code', 'Letzter Fehlercode'), ''],
+			['last_error_code', 'lastErrorCode', n('Last error', 'Letzter Fehler'), ''],
 		] as const) {
 			const val = v(t, 'lemonbeat', '0', res);
 			if (val.value !== null) {
@@ -877,6 +880,7 @@ function addMowerStatus(
 						type: 'number',
 						role: 'value',
 						...(unit ? { unit } : {}),
+						...(id === 'lastErrorCode' ? { states: MOWER_ERRORS } : {}),
 						read: true,
 						write: false,
 					},
@@ -884,6 +888,24 @@ function addMowerStatus(
 					ts: val.ts,
 				});
 			}
+		}
+	}
+	if (kind === 'mower2') {
+		const error = v(t, 'mower_app', '0', 'error');
+		if (error.value !== null) {
+			states.push({
+				id: 'mower.error',
+				common: {
+					name: n('Error (0 = no error)', 'Fehler (0 = kein Fehler)'),
+					type: 'number',
+					role: 'value',
+					read: true,
+					write: false,
+					states: MOWER_ERRORS,
+				},
+				value: num(error.value),
+				ts: error.ts,
+			});
 		}
 	}
 	states.push({

@@ -58,6 +58,7 @@ aus der GARDENA App (siehe unten).
 | `sensor.soilMoisture` / `sensor.soilTemperature`    | Bodenfeuchte in % / Bodentemperatur in °C                                                            |
 | `sensor.measure`                                    | Drücken, um sofort zu messen                                                                         |
 | `power.on`, `pump.on`, `mower.start` …              | Gerät für die Zeit im passenden `duration` einschalten bzw. starten                                  |
+| `mower.error` / `mower.lastErrorCode`               | Warum der Mäher stehen geblieben ist, z. B. `trapped` oder `no loop signal` (0 = kein Fehler)        |
 
 **Zeitpläne:** Bitte in der GARDENA App anlegen, ändern oder pausieren. Die App bekommt Änderungen direkt am Gerät nicht mit.
 Im „GARDENA-unterstützten Modus“ verschiebt die Cloud Startzeiten und Dauer – `valve1.schedules` zeigt, wann das Gerät wirklich bewässert.

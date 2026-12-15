@@ -113,6 +113,38 @@ describe('device states', () => {
 		expect(byId['info.frostWarning']).to.equal(true);
 	});
 
+	it('shows Gen2 valve and mower errors as plain text', () => {
+		const wc2: DeviceSnapshot = {
+			id: 'WC2',
+			kind: 'waterControl2',
+			service: 'lwm2mserver',
+			tree: { actuator: { 0: { state: f({ vi: 0 }), error: f({ vi: 7 }) } } },
+		};
+		const valve = buildDevice(wc2).states.find(s => s.id === 'valve1.error');
+		expect(valve?.value).to.equal(7);
+		expect((valve?.common.states as Record<number, string>)[7]).to.equal('short circuit');
+
+		const mower2: DeviceSnapshot = {
+			id: 'M2',
+			kind: 'mower2',
+			service: 'lwm2mserver',
+			tree: { mower_app: { 0: { activity: f({ vi: 0 }), state: f({ vi: 0 }), error: f({ vi: 9 }) } } },
+		};
+		const error = buildDevice(mower2).states.find(s => s.id === 'mower.error');
+		expect(error?.value).to.equal(9);
+		expect((error?.common.states as Record<number, string>)[9]).to.equal('trapped');
+		expect((error?.common.states as Record<number, string>)[161]).to.equal('no charging station signal');
+
+		const mower1: DeviceSnapshot = {
+			id: 'M1',
+			kind: 'mower1',
+			service: 'lemonbeatd',
+			tree: { lemonbeat: { 0: { status: f({ vi: 0 }), last_error_code: f({ vi: 2 }) } } },
+		};
+		const last = buildDevice(mower1).states.find(s => s.id === 'mower.lastErrorCode');
+		expect((last?.common.states as Record<number, string>)[2]).to.equal('no loop signal');
+	});
+
 	it('builds a Gen1 Sensor', () => {
 		const dev: DeviceSnapshot = {
 			id: 'S1',

@@ -512,11 +512,12 @@ function addGen2Valves(t, channels, states) {
     states.push({
       id: `${ch}.error`,
       common: {
-        name: n("Error code (0 = no error)", "Fehlercode (0 = kein Fehler)"),
+        name: n("Error (0 = no error)", "Fehler (0 = kein Fehler)"),
         type: "number",
         role: "value",
         read: true,
-        write: false
+        write: false,
+        states: import_models.GEN2_VALVE_ERRORS
       },
       value: num(error.value),
       ts: error.ts
@@ -755,7 +756,7 @@ function addMowerStatus(t, kind, channels, states) {
       ["collisions", "collisions", n("Collisions", "Kollisionen"), ""],
       ["cutting_time", "cuttingTime", n("Cutting time", "M\xE4hzeit"), "h"],
       ["running_time", "runningTime", n("Running time", "Laufzeit"), "h"],
-      ["last_error_code", "lastErrorCode", n("Last error code", "Letzter Fehlercode"), ""]
+      ["last_error_code", "lastErrorCode", n("Last error", "Letzter Fehler"), ""]
     ]) {
       const val = v(t, "lemonbeat", "0", res);
       if (val.value !== null) {
@@ -766,6 +767,7 @@ function addMowerStatus(t, kind, channels, states) {
             type: "number",
             role: "value",
             ...unit ? { unit } : {},
+            ...id === "lastErrorCode" ? { states: import_models.MOWER_ERRORS } : {},
             read: true,
             write: false
           },
@@ -773,6 +775,24 @@ function addMowerStatus(t, kind, channels, states) {
           ts: val.ts
         });
       }
+    }
+  }
+  if (kind === "mower2") {
+    const error = v(t, "mower_app", "0", "error");
+    if (error.value !== null) {
+      states.push({
+        id: "mower.error",
+        common: {
+          name: n("Error (0 = no error)", "Fehler (0 = kein Fehler)"),
+          type: "number",
+          role: "value",
+          read: true,
+          write: false,
+          states: import_models.MOWER_ERRORS
+        },
+        value: num(error.value),
+        ts: error.ts
+      });
     }
   }
   states.push({
