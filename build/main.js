@@ -229,7 +229,7 @@ class GardenaSmart extends utils.Adapter {
    * @param obj message
    */
   async onMessage(obj) {
-    var _a, _b;
+    var _a, _b, _c;
     if (obj.command !== "testConnection" || !obj.callback) {
       return;
     }
@@ -256,7 +256,8 @@ class GardenaSmart extends utils.Adapter {
         stopInterval: (h) => this.clearInterval(h)
       }
     });
-    const text = testResultText(result, this.language === "de");
+    const system = await this.getForeignObjectAsync("system.config");
+    const text = testResultText(result, ((_c = system == null ? void 0 : system.common) == null ? void 0 : _c.language) === "de");
     this.sendTo(obj.from, obj.command, result.outcome === "ok" ? { result: text } : { error: text }, obj.callback);
   }
   /** Prepares the optional cloud connection (only if App Key and App Secret are entered). */

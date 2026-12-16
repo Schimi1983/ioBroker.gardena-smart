@@ -262,7 +262,9 @@ class GardenaSmart extends utils.Adapter {
 				stopInterval: h => this.clearInterval(h as ioBroker.Interval),
 			},
 		});
-		const text = testResultText(result, this.language === 'de');
+		// this.language is only set when the adapter asks for it in io-package.json, so read the system language
+		const system = await this.getForeignObjectAsync('system.config');
+		const text = testResultText(result, system?.common?.language === 'de');
 		this.sendTo(obj.from, obj.command, result.outcome === 'ok' ? { result: text } : { error: text }, obj.callback);
 	}
 
