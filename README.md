@@ -11,6 +11,9 @@
 
 **Tests:** ![Test and Release](https://github.com/Schimi1983/ioBroker.gardena-smart/workflows/Test%20and%20Release/badge.svg)
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 🇩🇪 [Deutsche Anleitung](docs/de/README.md)
 
 ## GARDENA smart system adapter for ioBroker
