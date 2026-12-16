@@ -1,7 +1,7 @@
 /*
  * Schedules and schedule pause of first generation (lemonbeat) devices.
  *
- * @KI_HINWEIS: Formats verified on a Water Control 18869 (gateway firmware 10.14.1) by changing values in the
+ * Formats verified on a Water Control 18869 (gateway firmware 10.14.1) by changing values in the
  * GARDENA app and reading the raw values:
  * - action_paused_until_N: 6 bytes, year (little endian), month, day, hour, minute in the device's local time
  *   (device/0/utc_offset). Empty = not paused. "Permanently" in the app = 2038-01-18 01:00.

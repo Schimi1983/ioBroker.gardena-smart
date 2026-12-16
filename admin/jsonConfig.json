@@ -44,6 +44,22 @@
 			"lg": 4,
 			"xl": 4
 		},
+		"_testConnection": {
+			"type": "sendTo",
+			"label": "Test connection",
+			"command": "testConnection",
+			"jsonData": "{\"host\": ${JSON.stringify(data.host || '')}, \"port\": ${Number(data.port) || 8443}, \"password\": ${JSON.stringify(data.password || '')}}",
+			"showProcess": true,
+			"timeout": 25000,
+			"variant": "outlined",
+			"help": "test_help",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 6,
+			"lg": 4,
+			"xl": 4
+		},
 		"_cloudHeader": {
 			"type": "header",
 			"text": "cloud_header",

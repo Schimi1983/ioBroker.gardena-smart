@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import { type DeviceSnapshot, buildDevice, buildRawStates, deviceName, wateringEnd } from './states';
+import { type DeviceSnapshot, buildDevice, buildRawStates, deviceName, firmwareVersion, wateringEnd } from './states';
 
 const f = (v: Record<string, unknown>): Record<string, unknown> => ({ ...v, ts: 1700000000 });
 
@@ -181,5 +181,52 @@ describe('wateringEnd', () => {
 		expect(wateringEnd(57, 1_795_458_351_000)).to.equal(1_795_458_408_000);
 		expect(wateringEnd(0, 1_795_458_351_000)).to.equal(0);
 		expect(wateringEnd(null, 1_795_458_351_000)).to.equal(null);
+	});
+});
+
+describe('pump settings', () => {
+	it('offers switch-on pressure, dripping alert and counter reset', () => {
+		const dev: DeviceSnapshot = {
+			id: 'P1',
+			kind: 'pump',
+			service: 'lemonbeatd',
+			tree: {
+				device: { 0: { model_number: f({ vs: '22538' }) } },
+				lemonbeat: {
+					0: {
+						watering_timer_1: f({ vi: 0 }),
+						pump_on_off: f({ vi: 0 }),
+						turn_on_pressure: f({ vf: 2.5 }),
+						dripping_alert: f({ vi: 1 }),
+						flow_since_last_reset: f({ vi: 12 }),
+						operating_mode: f({ vi: 1 }),
+					},
+				},
+			},
+		};
+		const byId = Object.fromEntries(buildDevice(dev).states.map(s => [s.id, s]));
+		expect(byId['pump.turnOnPressure'].value).to.equal(2.5);
+		expect(byId['pump.turnOnPressure'].common.write).to.equal(true);
+		expect(byId['pump.turnOnPressure'].common.unit).to.equal('bar');
+		expect(byId['pump.drippingAlert'].value).to.equal(1);
+		expect((byId['pump.drippingAlert'].common.states as Record<number, string>)[1]).to.equal('2 min');
+		expect(byId['pump.resetWaterCounter'].common.role).to.equal('button');
+	});
+});
+
+describe('firmwareVersion', () => {
+	it('extracts the version of the pending package', () => {
+		expect(firmwareVersion('GARDENA_SwPkg_WC_1.2_xyz')).to.equal('1.2');
+		expect(firmwareVersion('sileno-gen2-1.3.2+0')).to.equal('1.3.2');
+		expect(firmwareVersion('')).to.equal('');
+		expect(firmwareVersion(null)).to.equal('');
+	});
+
+	it('creates info.firmwareAvailable only when the device reports it', () => {
+		const dev = waterControl1(0);
+		expect(buildDevice(dev).states.map(s => s.id)).to.not.include('info.firmwareAvailable');
+		dev.tree.firmware_update = { 0: { pkg_version: f({ vs: '' }) } };
+		const state = buildDevice(dev).states.find(s => s.id === 'info.firmwareAvailable');
+		expect(state?.value).to.equal('');
 	});
 });

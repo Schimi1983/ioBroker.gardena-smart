@@ -8,6 +8,7 @@ import { CloudAuthError, CloudClient, CloudQuotaError } from './lib/cloud/cloud-
 import { QuotaCounter, WEEKLY_LIMIT } from './lib/cloud/quota';
 import { DeviceManager } from './lib/devices/device-manager';
 import { type GatewayCertificate, GatewayClient, type Timers } from './lib/local/gateway-client';
+import { type TestResult, testConnection } from './lib/local/connection-test';
 import type { GatewayEvent } from './lib/local/protocol';
 
 /** States the user can write (subscribed, all others are only written by the adapter). */
@@ -24,6 +25,9 @@ const COMMAND_PATTERNS = [
 	'devices.*.parkUntilFurtherNotice',
 	'devices.*.pause',
 	'devices.*.operatingMode',
+	'devices.*.turnOnPressure',
+	'devices.*.drippingAlert',
+	'devices.*.resetWaterCounter',
 	'info.trustNewCertificate',
 	'cloud.refresh',
 	'cloud.quota.reset',
@@ -60,6 +64,7 @@ class GardenaSmart extends utils.Adapter {
 		});
 		this.on('ready', this.onReady.bind(this));
 		this.on('stateChange', this.onStateChange.bind(this));
+		this.on('message', this.onMessage.bind(this));
 		this.on('unload', this.onUnload.bind(this));
 	}
 
@@ -153,7 +158,7 @@ class GardenaSmart extends utils.Adapter {
 				await this.devices.applyNames(this.cloudNames);
 			} else if (this.cloud && !this.cloudStarted) {
 				this.cloudStarted = true;
-				// @KI_HINWEIS: The names are stored in the device objects. After a restart they are only read
+				// The names are stored in the device objects. After a restart they are only read
 				// again if the last successful read is older than a day or the number of devices changed –
 				// restarts (updates, settings) would otherwise cost 2 requests each.
 				const last = await this.getStateAsync('cloud.lastUpdate');
@@ -224,6 +229,43 @@ class GardenaSmart extends utils.Adapter {
 		await this.devices?.handleCommand(id, state);
 	}
 
+	/**
+	 * Messages from the settings page ("Test connection" button).
+	 *
+	 * @param obj message
+	 */
+	private async onMessage(obj: ioBroker.Message): Promise<void> {
+		if (obj.command !== 'testConnection' || !obj.callback) {
+			return;
+		}
+		const data = (obj.message ?? {}) as { host?: unknown; port?: unknown; password?: unknown };
+		const host = typeof data.host === 'string' ? data.host.trim() : '';
+		const port = Number(data.port) || 8443;
+		// the certificate this instance already trusts is used if the address did not change
+		let certificatePem: string | undefined;
+		if (host === (this.config.host ?? '').trim() && port === (Number(this.config.port) || 8443)) {
+			const stored = await this.getStateAsync('info.certificate');
+			if (typeof stored?.val === 'string' && stored.val.includes('BEGIN CERTIFICATE')) {
+				certificatePem = stored.val;
+			}
+		}
+		const result = await testConnection({
+			host,
+			port,
+			password: typeof data.password === 'string' ? data.password : '',
+			certificatePem,
+			log: this.log,
+			timers: {
+				startTimeout: (cb, ms) => this.setTimeout(cb, ms),
+				stopTimeout: h => this.clearTimeout(h as ioBroker.Timeout),
+				startInterval: (cb, ms) => this.setInterval(cb, ms),
+				stopInterval: h => this.clearInterval(h as ioBroker.Interval),
+			},
+		});
+		const text = testResultText(result, this.language === 'de');
+		this.sendTo(obj.from, obj.command, result.outcome === 'ok' ? { result: text } : { error: text }, obj.callback);
+	}
+
 	/** Prepares the optional cloud connection (only if App Key and App Secret are entered). */
 	private async initCloud(): Promise<void> {
 		const appKey = (this.config.appKey ?? '').trim();
@@ -251,7 +293,7 @@ class GardenaSmart extends utils.Adapter {
 			quota: this.quota,
 			onRequest: () => void this.saveQuota(),
 		});
-		// @KI_HINWEIS: Checked hourly against the last successful read instead of a fixed 24 h interval from the
+		// Checked hourly against the last successful read instead of a fixed 24 h interval from the
 		// adapter start – otherwise every restart postponed the next read by up to a day (seen in the long-run test).
 		this.cloudTimer = this.setInterval(() => void this.refreshCloudIfDue(), 60 * 60 * 1000);
 	}
@@ -362,6 +404,41 @@ class GardenaSmart extends utils.Adapter {
 		} catch {
 			callback();
 		}
+	}
+}
+
+/**
+ * Text for the result of the connection test, written for users without technical knowledge.
+ *
+ * @param r result
+ * @param de German instead of English
+ */
+function testResultText(r: TestResult, de: boolean): string {
+	switch (r.outcome) {
+		case 'ok':
+			return de
+				? `Verbindung klappt – ${r.devices ?? 0} Gerät(e) gefunden. Jetzt speichern.`
+				: `Connection works – ${r.devices ?? 0} device(s) found. Save the settings now.`;
+		case 'noAddress':
+			return de
+				? 'Bitte Adresse und Passwort des Gateways eingeben.'
+				: 'Please enter the address and the password of the gateway.';
+		case 'wrongPassword':
+			return de
+				? 'Das Gateway lehnt das Passwort ab. Bitte das Passwort der lokalen API prüfen.'
+				: 'The gateway rejects the password. Please check the password of the local API.';
+		case 'otherGateway':
+			return de
+				? 'Unter dieser Adresse antwortet ein anderes Gateway als das gespeicherte (zurückgesetzt oder getauscht?). Nach dem Speichern einmal „info.trustNewCertificate“ drücken.'
+				: 'Another gateway than the stored one answers at this address (reset or replaced?). After saving, press "info.trustNewCertificate" once.';
+		case 'localApiOff':
+			return de
+				? 'Das Gateway antwortet, aber die lokale API ist aus. Bitte in der Weboberfläche des Gateways unter „Erweiterte Einstellungen“ einschalten.'
+				: 'The gateway answers, but the local API is off. Please switch it on in the web interface of the gateway under "Advanced settings".';
+		default:
+			return de
+				? `Gateway nicht erreichbar (${r.detail ?? ''}). Bitte Adresse prüfen und ob ioBroker das Gateway im Netzwerk erreichen kann.`
+				: `Gateway not reachable (${r.detail ?? ''}). Please check the address and whether ioBroker can reach the gateway in your network.`;
 	}
 }
 

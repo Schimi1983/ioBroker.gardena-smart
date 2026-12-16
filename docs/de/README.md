@@ -13,7 +13,7 @@ Die GARDENA App funktioniert weiterhin wie gewohnt.
    Öffne die Webseite deines Gateways im Browser (IP-Adresse eingeben, die findest du in deinem Router), melde dich mit dem Gateway-Passwort an,
    öffne **„Erweiterte Einstellungen“** und schalte **„Lokale API“** ein. (Braucht eine aktuelle Gateway-Firmware – fehlt der Schalter, das Gateway in der GARDENA App aktualisieren.)
 2. **Adapter installieren** und die Einstellungen der Instanz öffnen.
-3. **Adresse und Passwort** des Gateways eintragen und speichern. Fertig – deine Geräte erscheinen unter `gardena-smart.0.devices`.
+3. **Adresse und Passwort** des Gateways eintragen, auf **„Verbindung testen“** klicken und speichern. Fertig – deine Geräte erscheinen unter `gardena-smart.0.devices`.
 
 Bei der ersten Verbindung merkt sich der Adapter das Sicherheitszertifikat deines Gateways. Danach spricht er nur noch mit genau diesem Gateway,
 dein Passwort kann also nirgendwo anders landen. Hast du das Gateway zurückgesetzt oder getauscht, drücke einmal `info.trustNewCertificate`.
@@ -27,7 +27,7 @@ dein Passwort kann also nirgendwo anders landen. Hast du das Gateway zurückgese
 | smart Irrigation Control              | jedes Ventil auf/zu, alle Ventile schließen                                                          | ❔                      |
 | smart Zwischenstecker (Power Adapter) | einschalten (für eine Zeit) / aus                                                                    | ❔                      |
 | smart SILENO Mähroboter               | Status, Start für eine Zeit, Parken bis zum nächsten Zeitplan / bis auf Weiteres, Pause (2. Gen.)    | ❔                      |
-| smart Haus- & Gartenautomat (Pumpe)   | an/aus, Druck, Durchfluss, Temperatur, Betriebsart                                                   | ❔                      |
+| smart Haus- & Gartenautomat (Pumpe)   | an/aus, Druck, Durchfluss, Temperatur, Betriebsart, Einschaltdruck, Tropfwarnung                     | ❔                      |
 
 ✅ an echter Hardware getestet · ❔ umgesetzt, noch nicht getestet – bitte gib Bescheid, wie es bei dir läuft.
 
@@ -47,6 +47,7 @@ aus der GARDENA App (siehe unten).
 | `info.identify`                                     | Drücken, damit die LED des Geräts blinkt                                                             |
 | `info.resetErrors`                                  | Drücken, um die Fehlermeldungen des Geräts zu löschen (nachdem die Ursache behoben ist)              |
 | `info.firmwareUpdate` / `info.firmwareUpdateResult` | Firmware-Update läuft (z. B. `downloading`) / Ergebnis des letzten Updates                           |
+| `info.firmwareAvailable`                            | Neue Firmware liegt zur Installation bereit (leer = aktuell). Installieren in der GARDENA App        |
 | `valve1.open`                                       | `true` = Ventil auf, `false` = Ventil zu. Zeigt auch den aktuellen Zustand                           |
 | `valve1.duration`                                   | Wie lange das Ventil offen bleibt, wenn du `open` auf `true` setzt (Minuten)                         |
 | `valve1.active` / `valve1.source`                   | Bewässerung läuft / wer sie gestartet hat: `manual` (Adapter, App oder Taste), `schedule` oder `off` |
@@ -59,6 +60,8 @@ aus der GARDENA App (siehe unten).
 | `sensor.measure`                                    | Drücken, um sofort zu messen                                                                         |
 | `power.on`, `pump.on`, `mower.start` …              | Gerät für die Zeit im passenden `duration` einschalten bzw. starten                                  |
 | `mower.error` / `mower.lastErrorCode`               | Warum der Mäher stehen geblieben ist, z. B. `trapped` oder `no loop signal` (0 = kein Fehler)        |
+| `pump.turnOnPressure` / `pump.drippingAlert`        | Pumpe startet unter diesem Druck (bar) / Abschalten bei kleinem Leck: `0` 60 min, `1` 2 min, `2` aus |
+| `pump.resetWaterCounter`                            | Drücken setzt `pump.flowSinceReset` auf 0                                                            |
 
 **Zeitpläne:** Bitte in der GARDENA App anlegen, ändern oder pausieren. Die App bekommt Änderungen direkt am Gerät nicht mit.
 Im „GARDENA-unterstützten Modus“ verschiebt die Cloud Startzeiten und Dauer – `valve1.schedules` zeigt, wann das Gerät wirklich bewässert.

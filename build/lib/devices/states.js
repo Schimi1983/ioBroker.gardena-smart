@@ -21,6 +21,7 @@ __export(states_exports, {
   buildDevice: () => buildDevice,
   buildRawStates: () => buildRawStates,
   deviceName: () => deviceName,
+  firmwareVersion: () => firmwareVersion,
   mowerState: () => mowerState,
   wateringEnd: () => wateringEnd
 });
@@ -187,6 +188,24 @@ function buildDevice(dev) {
         ts: val.ts
       });
     }
+  }
+  const pkg = v(t, "firmware_update", "0", "pkg_version");
+  if (pkg.value !== null) {
+    states.push({
+      id: "info.firmwareAvailable",
+      common: {
+        name: n(
+          "New firmware ready to install (empty = up to date)",
+          "Neue Firmware zur Installation bereit (leer = aktuell)"
+        ),
+        type: "string",
+        role: "text",
+        read: true,
+        write: false
+      },
+      value: firmwareVersion(pkg.value),
+      ts: pkg.ts
+    });
   }
   if (import_models.GEN1_VALVE_ERRORS[dev.kind]) {
     states.push(button("info.resetErrors", n("Reset error messages", "Fehlermeldungen zur\xFCcksetzen")));
@@ -717,6 +736,16 @@ function mowerState(kind, status, gen2State) {
       return "unknown";
   }
 }
+function firmwareVersion(raw) {
+  if (typeof raw !== "string" || !raw.trim()) {
+    return "";
+  }
+  const name = raw.trim();
+  const swPkg = /SwPkg(?:[_-][a-zA-Z0-9]+)*[_-](\d+\.\d+)/.exec(name);
+  const parts = name.split("-");
+  const version = swPkg ? swPkg[1] : parts.length === 3 ? parts[2] : name;
+  return version.split("+")[0];
+}
 function button(id, name) {
   return { id, common: { name, type: "boolean", role: "button", read: false, write: true } };
 }
@@ -893,6 +922,53 @@ function addPump(t, channels, states) {
       });
     }
   }
+  const pressure = v(t, "lemonbeat", "0", "turn_on_pressure");
+  if (pressure.value !== null) {
+    states.push({
+      id: "pump.turnOnPressure",
+      common: {
+        name: n(
+          "Switch-on pressure: the pump starts when the pressure falls below it",
+          "Einschaltdruck: die Pumpe startet, wenn der Druck darunter f\xE4llt"
+        ),
+        type: "number",
+        role: "level",
+        unit: "bar",
+        step: 0.1,
+        read: true,
+        write: true
+      },
+      value: num(pressure.value),
+      ts: pressure.ts
+    });
+  }
+  const dripping = v(t, "lemonbeat", "0", "dripping_alert");
+  if (dripping.value !== null) {
+    states.push({
+      id: "pump.drippingAlert",
+      common: {
+        name: n(
+          "Dripping alert: stop the pump after a small leak for",
+          "Tropfwarnung: Pumpe bei kleinem Leck abschalten nach"
+        ),
+        type: "number",
+        role: "level",
+        read: true,
+        write: true,
+        states: { 0: "60 min", 1: "2 min", 2: "off" }
+      },
+      value: num(dripping.value),
+      ts: dripping.ts
+    });
+  }
+  if (v(t, "lemonbeat", "0", "flow_since_last_reset").value !== null) {
+    states.push(
+      button(
+        "pump.resetWaterCounter",
+        n('Reset "water volume since reset"', "Wassermenge seit Zur\xFCcksetzen auf 0")
+      )
+    );
+  }
   const mode = v(t, "lemonbeat", "0", "operating_mode");
   if (mode.value !== null) {
     states.push({
@@ -959,6 +1035,7 @@ function safe(part) {
   buildDevice,
   buildRawStates,
   deviceName,
+  firmwareVersion,
   mowerState,
   wateringEnd
 });

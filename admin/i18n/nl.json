@@ -5,6 +5,8 @@
 	"host_help": "IP-adres van de gateway, bijv. 192.168.1.50 (te vinden in je router)",
 	"Password of the gateway": "Wachtwoord van de gateway",
 	"password_help": "Hetzelfde wachtwoord als voor de webpagina van de gateway",
+	"Test connection": "Verbinding testen",
+	"test_help": "Controleert adres en wachtwoord voordat je opslaat",
 	"Expert settings": "Expertinstellingen",
 	"Port": "Poort",
 	"port_help": "Alleen wijzigen indien nodig (standaard 8443)",

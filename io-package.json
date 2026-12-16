@@ -71,6 +71,7 @@
 		"type": "garden",
 		"compact": true,
 		"connectionType": "local",
+		"messagebox": true,
 		"dataSource": "push",
 		"adminUI": {
 			"config": "json"

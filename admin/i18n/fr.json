@@ -5,6 +5,8 @@
 	"host_help": "Adresse IP de la passerelle, p. ex. 192.168.1.50 (visible dans votre routeur)",
 	"Password of the gateway": "Mot de passe de la passerelle",
 	"password_help": "Le même mot de passe que pour la page web de la passerelle",
+	"Test connection": "Tester la connexion",
+	"test_help": "Vérifie l'adresse et le mot de passe avant l'enregistrement",
 	"Expert settings": "Paramètres experts",
 	"Port": "Port",
 	"port_help": "Ne modifier qu'en cas de besoin (par défaut 8443)",

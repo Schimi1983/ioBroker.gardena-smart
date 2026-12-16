@@ -5,6 +5,8 @@
 	"host_help": "网关的 IP 地址，例如 192.168.1.50（可在路由器中找到）",
 	"Password of the gateway": "网关密码",
 	"password_help": "与网关网页相同的密码",
+	"Test connection": "测试连接",
+	"test_help": "保存前检查地址和密码",
 	"Expert settings": "专家设置",
 	"Port": "端口",
 	"port_help": "仅在必要时更改（默认 8443）",

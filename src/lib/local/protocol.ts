@@ -4,7 +4,7 @@
  * The gateway speaks JSON over a WebSocket. Every frame is a JSON array of messages.
  * Values are wrapped in "value fields" (`{ "vi": 12, "ts": 1700000000 }`), the key names the type.
  *
- * @KI_HINWEIS: Own implementation of the protocol. The official GARDENA library
+ * Own implementation of the protocol. The official GARDENA library
  * (https://github.com/cloudless-garden/gardena-smart-local-api, LGPL-3.0) was only used as
  * protocol reference, no code was copied.
  */

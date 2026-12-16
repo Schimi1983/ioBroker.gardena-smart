@@ -26,6 +26,7 @@ var import_cloud_client = require("./lib/cloud/cloud-client");
 var import_quota = require("./lib/cloud/quota");
 var import_device_manager = require("./lib/devices/device-manager");
 var import_gateway_client = require("./lib/local/gateway-client");
+var import_connection_test = require("./lib/local/connection-test");
 const COMMAND_PATTERNS = [
   "devices.*.open",
   "devices.*.duration",
@@ -39,6 +40,9 @@ const COMMAND_PATTERNS = [
   "devices.*.parkUntilFurtherNotice",
   "devices.*.pause",
   "devices.*.operatingMode",
+  "devices.*.turnOnPressure",
+  "devices.*.drippingAlert",
+  "devices.*.resetWaterCounter",
   "info.trustNewCertificate",
   "cloud.refresh",
   "cloud.quota.reset"
@@ -69,6 +73,7 @@ class GardenaSmart extends utils.Adapter {
     });
     this.on("ready", this.onReady.bind(this));
     this.on("stateChange", this.onStateChange.bind(this));
+    this.on("message", this.onMessage.bind(this));
     this.on("unload", this.onUnload.bind(this));
   }
   async onReady() {
@@ -218,6 +223,42 @@ class GardenaSmart extends utils.Adapter {
     }
     await ((_d = this.devices) == null ? void 0 : _d.handleCommand(id, state));
   }
+  /**
+   * Messages from the settings page ("Test connection" button).
+   *
+   * @param obj message
+   */
+  async onMessage(obj) {
+    var _a, _b;
+    if (obj.command !== "testConnection" || !obj.callback) {
+      return;
+    }
+    const data = (_a = obj.message) != null ? _a : {};
+    const host = typeof data.host === "string" ? data.host.trim() : "";
+    const port = Number(data.port) || 8443;
+    let certificatePem;
+    if (host === ((_b = this.config.host) != null ? _b : "").trim() && port === (Number(this.config.port) || 8443)) {
+      const stored = await this.getStateAsync("info.certificate");
+      if (typeof (stored == null ? void 0 : stored.val) === "string" && stored.val.includes("BEGIN CERTIFICATE")) {
+        certificatePem = stored.val;
+      }
+    }
+    const result = await (0, import_connection_test.testConnection)({
+      host,
+      port,
+      password: typeof data.password === "string" ? data.password : "",
+      certificatePem,
+      log: this.log,
+      timers: {
+        startTimeout: (cb, ms) => this.setTimeout(cb, ms),
+        stopTimeout: (h) => this.clearTimeout(h),
+        startInterval: (cb, ms) => this.setInterval(cb, ms),
+        stopInterval: (h) => this.clearInterval(h)
+      }
+    });
+    const text = testResultText(result, this.language === "de");
+    this.sendTo(obj.from, obj.command, result.outcome === "ok" ? { result: text } : { error: text }, obj.callback);
+  }
   /** Prepares the optional cloud connection (only if App Key and App Secret are entered). */
   async initCloud() {
     var _a, _b;
@@ -347,6 +388,23 @@ class GardenaSmart extends utils.Adapter {
     } catch {
       callback();
     }
+  }
+}
+function testResultText(r, de) {
+  var _a, _b, _c, _d;
+  switch (r.outcome) {
+    case "ok":
+      return de ? `Verbindung klappt \u2013 ${(_a = r.devices) != null ? _a : 0} Ger\xE4t(e) gefunden. Jetzt speichern.` : `Connection works \u2013 ${(_b = r.devices) != null ? _b : 0} device(s) found. Save the settings now.`;
+    case "noAddress":
+      return de ? "Bitte Adresse und Passwort des Gateways eingeben." : "Please enter the address and the password of the gateway.";
+    case "wrongPassword":
+      return de ? "Das Gateway lehnt das Passwort ab. Bitte das Passwort der lokalen API pr\xFCfen." : "The gateway rejects the password. Please check the password of the local API.";
+    case "otherGateway":
+      return de ? "Unter dieser Adresse antwortet ein anderes Gateway als das gespeicherte (zur\xFCckgesetzt oder getauscht?). Nach dem Speichern einmal \u201Einfo.trustNewCertificate\u201C dr\xFCcken." : 'Another gateway than the stored one answers at this address (reset or replaced?). After saving, press "info.trustNewCertificate" once.';
+    case "localApiOff":
+      return de ? "Das Gateway antwortet, aber die lokale API ist aus. Bitte in der Weboberfl\xE4che des Gateways unter \u201EErweiterte Einstellungen\u201C einschalten." : 'The gateway answers, but the local API is off. Please switch it on in the web interface of the gateway under "Advanced settings".';
+    default:
+      return de ? `Gateway nicht erreichbar (${(_c = r.detail) != null ? _c : ""}). Bitte Adresse pr\xFCfen und ob ioBroker das Gateway im Netzwerk erreichen kann.` : `Gateway not reachable (${(_d = r.detail) != null ? _d : ""}). Please check the address and whether ioBroker can reach the gateway in your network.`;
   }
 }
 if (require.main !== module) {

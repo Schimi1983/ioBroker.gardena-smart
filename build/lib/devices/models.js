@@ -59,6 +59,7 @@ const GEN1_COMMAND = {
   measureBattery: 6,
   measureRfLink: 7,
   closeAllValves: 22,
+  resetWaterCounter: 27,
   resetValveErrors: 36,
   identify: 37
 };

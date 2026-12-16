@@ -309,6 +309,26 @@ class DeviceManager {
           await this.client.write(dev.service, dev.id, "lemonbeat/0/operating_mode", {
             vi: Number(state.val) ? 1 : 0
           });
+        } else if (name === "turnOnPressure") {
+          const bar = Math.round(Number(state.val) * 10) / 10;
+          if (!Number.isFinite(bar) || bar <= 0) {
+            this.adapter.log.warn(`Invalid switch-on pressure ${String(state.val)} bar`);
+            await this.restore(dev, id);
+            return;
+          }
+          await this.client.write(dev.service, dev.id, "lemonbeat/0/turn_on_pressure", { vf: bar });
+        } else if (name === "drippingAlert") {
+          const value = Number(state.val);
+          if (![0, 1, 2].includes(value)) {
+            this.adapter.log.warn(
+              `Invalid dripping alert ${String(state.val)} (0 = 60 min, 1 = 2 min, 2 = off)`
+            );
+            await this.restore(dev, id);
+            return;
+          }
+          await this.client.write(dev.service, dev.id, "lemonbeat/0/dripping_alert", { vi: value });
+        } else if (name === "resetWaterCounter") {
+          await this.gen1Command(dev, import_models.GEN1_COMMAND.resetWaterCounter);
         } else {
           await this.timerSwitch(dev, "watering_timer_1", name, state, id, 30);
           return;

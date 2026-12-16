@@ -5,6 +5,8 @@
 	"host_help": "Adres IP bramki, np. 192.168.1.50 (znajdziesz go w routerze)",
 	"Password of the gateway": "Hasło bramki",
 	"password_help": "To samo hasło co do strony internetowej bramki",
+	"Test connection": "Testuj połączenie",
+	"test_help": "Sprawdza adres i hasło przed zapisaniem",
 	"Expert settings": "Ustawienia eksperckie",
 	"Port": "Port",
 	"port_help": "Zmieniaj tylko w razie potrzeby (domyślnie 8443)",

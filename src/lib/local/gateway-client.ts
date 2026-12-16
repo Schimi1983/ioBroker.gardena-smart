@@ -292,7 +292,7 @@ export class GatewayClient extends EventEmitter {
 		const { host, port, log } = this.options;
 		try {
 			if (!this.certificate) {
-				// @KI_HINWEIS: Trust on first use – the certificate is fetched without credentials,
+				// Trust on first use – the certificate is fetched without credentials,
 				// stored by the adapter and pinned for all later connections.
 				const cert = await fetchCertificate(host, port);
 				this.certificate = cert;
@@ -306,7 +306,7 @@ export class GatewayClient extends EventEmitter {
 
 		const trusted = this.certificate;
 		const auth = Buffer.from(`_:${this.options.password}`).toString('base64');
-		// @KI_HINWEIS: The pinned certificate is the only trusted CA. checkServerIdentity skips the
+		// The pinned certificate is the only trusted CA. checkServerIdentity skips the
 		// host name check (the gateway is usually addressed by IP) and compares the fingerprint instead.
 		// So the password is only sent after the TLS handshake proved that it is our gateway.
 		const tlsOptions: tls.ConnectionOptions = {
@@ -317,7 +317,7 @@ export class GatewayClient extends EventEmitter {
 					? undefined
 					: new CertificateMismatchError('Certificate mismatch'),
 		};
-		// @KI_HINWEIS: ws passes these options unchanged to tls.connect(); its typings declare
+		// ws passes these options unchanged to tls.connect(); its typings declare
 		// checkServerIdentity differently, therefore the cast.
 		const ws = new WebSocket(`wss://${host}:${port}`, {
 			...(tlsOptions as unknown as WebSocket.ClientOptions),
@@ -361,7 +361,7 @@ export class GatewayClient extends EventEmitter {
 		});
 		ws.on('error', err => this.handleConnectError(err));
 		ws.on('close', () => {
-			// @KI_HINWEIS: not "alive" – after a ping timeout alive is already false, but the
+			// Not "alive" – after a ping timeout alive is already false, but the
 			// connection was open and "disconnected" must still be reported.
 			const wasOpen = this.isOpen;
 			this.isOpen = false;

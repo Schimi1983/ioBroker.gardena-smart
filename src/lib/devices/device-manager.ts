@@ -11,7 +11,7 @@ import { type DeviceSnapshot, type StateSpec, buildDevice, buildRawStates, devic
  * @returns serial number or null if the id is no SGTIN-96
  */
 export function serialFromDeviceId(id: string): string | null {
-	// @KI_HINWEIS: The gateway names devices by their SGTIN-96 EPC (24 hex digits). The last 38 bits are the
+	// The gateway names devices by their SGTIN-96 EPC (24 hex digits). The last 38 bits are the
 	// serial number the GARDENA app/cloud shows, padded to 8 digits (verified: 3034F8EE90126D400003C557 → 00247127).
 	if (!/^30[0-9A-Fa-f]{22}$/.test(id)) {
 		return null;
@@ -278,7 +278,7 @@ export class DeviceManager {
 			await this.adapter.setState(id, state.val, true);
 			return;
 		}
-		// @KI_HINWEIS: Commands to offline devices are not sent. The gateway might queue them and execute
+		// Commands to offline devices are not sent. The gateway might queue them and execute
 		// them much later (e.g. a valve opening when the device is mounted again in spring).
 		if (fieldValue(getField(dev.tree, 'connection_status', '0', 'online')) === false) {
 			this.adapter.log.warn(`${await this.label(dev)} is offline, command ${channel}.${name} was not sent`);
@@ -321,6 +321,26 @@ export class DeviceManager {
 					await this.client.write(dev.service, dev.id, 'lemonbeat/0/operating_mode', {
 						vi: Number(state.val) ? 1 : 0,
 					});
+				} else if (name === 'turnOnPressure') {
+					const bar = Math.round(Number(state.val) * 10) / 10;
+					if (!Number.isFinite(bar) || bar <= 0) {
+						this.adapter.log.warn(`Invalid switch-on pressure ${String(state.val)} bar`);
+						await this.restore(dev, id);
+						return;
+					}
+					await this.client.write(dev.service, dev.id, 'lemonbeat/0/turn_on_pressure', { vf: bar });
+				} else if (name === 'drippingAlert') {
+					const value = Number(state.val);
+					if (![0, 1, 2].includes(value)) {
+						this.adapter.log.warn(
+							`Invalid dripping alert ${String(state.val)} (0 = 60 min, 1 = 2 min, 2 = off)`,
+						);
+						await this.restore(dev, id);
+						return;
+					}
+					await this.client.write(dev.service, dev.id, 'lemonbeat/0/dripping_alert', { vi: value });
+				} else if (name === 'resetWaterCounter') {
+					await this.gen1Command(dev, GEN1_COMMAND.resetWaterCounter);
 				} else {
 					await this.timerSwitch(dev, 'watering_timer_1', name, state, id, 30);
 					return;

@@ -5,6 +5,8 @@
 	"host_help": "IP-Adresse des Gateways, z. B. 192.168.1.50 (findest du in deinem Router)",
 	"Password of the gateway": "Passwort des Gateways",
 	"password_help": "Dasselbe Passwort wie für die Webseite des Gateways",
+	"Test connection": "Verbindung testen",
+	"test_help": "Prüft Adresse und Passwort, bevor du speicherst",
 	"Expert settings": "Experteneinstellungen",
 	"Port": "Port",
 	"port_help": "Nur bei Bedarf ändern (Standard 8443)",

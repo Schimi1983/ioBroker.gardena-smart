@@ -1,7 +1,7 @@
 /*
  * Counts the requests sent to the GARDENA smart system cloud API.
  *
- * @KI_HINWEIS: The cloud offers no endpoint to read the used quota. The adapter therefore counts its own
+ * The cloud offers no endpoint to read the used quota. The adapter therefore counts its own
  * requests over a rolling window of 7 days. Requests of other programs using the same App Key (e.g. a second
  * ioBroker instance or Home Assistant) are not included.
  */

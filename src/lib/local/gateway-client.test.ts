@@ -4,6 +4,7 @@ import { createServer, type Server } from 'node:https';
 import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import { WebSocketServer } from 'ws';
+import { testConnection } from './connection-test';
 import { type GatewayCertificate, GatewayClient, type Timers } from './gateway-client';
 
 const fixtures = join(__dirname, '..', '..', '..', 'test', 'fixtures');
@@ -188,5 +189,63 @@ describe('GatewayClient', function () {
 		await mismatch;
 		expect(mock.authHeaders).to.deep.equal([]);
 		expect(client.connected).to.equal(false);
+	});
+});
+
+describe('testConnection', function () {
+	this.timeout(10_000);
+	let mock: MockGateway | undefined;
+
+	afterEach(async () => {
+		await mock?.close();
+		mock = undefined;
+	});
+
+	const run = (port: number, password: string, certificatePem?: string): ReturnType<typeof testConnection> =>
+		testConnection({ host: '127.0.0.1', port, password, certificatePem, log: silent, timers, timeoutMs: 5_000 });
+
+	it('reports the number of devices', async () => {
+		mock = await startMock(certA);
+		expect(await run(mock.port, PASSWORD)).to.deep.equal({ outcome: 'ok', devices: 1 });
+	});
+
+	it('reports a wrong password', async () => {
+		mock = await startMock(certA);
+		expect((await run(mock.port, 'wrong')).outcome).to.equal('wrongPassword');
+	});
+
+	it('reports another gateway than the trusted one', async () => {
+		mock = await startMock(certB);
+		expect((await run(mock.port, PASSWORD, certA.cert.toString())).outcome).to.equal('otherGateway');
+		expect(mock.authHeaders).to.deep.equal([]);
+	});
+
+	it('asks for missing values', async () => {
+		expect((await run(1, '')).outcome).to.equal('noAddress');
+	});
+
+	it('detects a switched off local API', async () => {
+		const server = createServer(certA, (_req, res) => {
+			res.writeHead(404);
+			res.end();
+		});
+		await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
+		try {
+			const result = await run((server.address() as AddressInfo).port, PASSWORD);
+			expect(result.outcome).to.equal('localApiOff');
+		} finally {
+			server.closeAllConnections();
+			await new Promise<void>(r => server.close(() => r()));
+		}
+	});
+
+	it('reports an unreachable gateway', async () => {
+		const server = createServer(certA);
+		await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
+		const port = (server.address() as AddressInfo).port;
+		await new Promise<void>(r => server.close(() => r()));
+		const result = await run(port, PASSWORD);
+		expect(result.outcome).to.equal('unreachable');
+		expect(result.detail).to.match(/ECONNREFUSED/);
 	});
 });

@@ -5,6 +5,8 @@
 	"host_help": "Indirizzo IP del gateway, ad es. 192.168.1.50 (lo trovi nel router)",
 	"Password of the gateway": "Password del gateway",
 	"password_help": "La stessa password della pagina web del gateway",
+	"Test connection": "Prova connessione",
+	"test_help": "Controlla indirizzo e password prima di salvare",
 	"Expert settings": "Impostazioni avanzate",
 	"Port": "Porta",
 	"port_help": "Modificare solo se necessario (predefinito 8443)",

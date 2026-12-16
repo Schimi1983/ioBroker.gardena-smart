@@ -240,6 +240,24 @@ export function buildDevice(dev: DeviceSnapshot): { channels: ChannelSpec[]; sta
 			});
 		}
 	}
+	const pkg = v(t, 'firmware_update', '0', 'pkg_version');
+	if (pkg.value !== null) {
+		states.push({
+			id: 'info.firmwareAvailable',
+			common: {
+				name: n(
+					'New firmware ready to install (empty = up to date)',
+					'Neue Firmware zur Installation bereit (leer = aktuell)',
+				),
+				type: 'string',
+				role: 'text',
+				read: true,
+				write: false,
+			},
+			value: firmwareVersion(pkg.value),
+			ts: pkg.ts,
+		});
+	}
 	if (GEN1_VALVE_ERRORS[dev.kind]) {
 		states.push(button('info.resetErrors', n('Reset error messages', 'Fehlermeldungen zurücksetzen')));
 	}
@@ -324,7 +342,7 @@ export function wateringEnd(seconds: number | null, ts: number | undefined): num
 	if (seconds === 0) {
 		return 0;
 	}
-	// @KI_HINWEIS: The gateway reports the remaining seconds at the time stamp of the value (verified on a
+	// The gateway reports the remaining seconds at the time stamp of the value (verified on a
 	// Water Control 18869: 60 s started, 57 reported 3 s later, closed exactly at ts + 57 s). Negative values
 	// = watering by schedule, same meaning (verified: -117 at 20:10:00, closed at 20:11:57).
 	return ts === undefined ? null : ts + Math.abs(seconds) * 1000;
@@ -824,6 +842,25 @@ export function mowerState(kind: DeviceKind, status: number | null, gen2State: n
 	}
 }
 
+/**
+ * Readable version of a firmware package announced by the gateway (`firmware_update/0/pkg_version`).
+ * Gen1 packages are named like `..._SwPkg_..._1.2_...`, others `<model>-<variant>-<version>`; Gen2 adds build
+ * metadata (`1.3.2+0`) that the installed version does not show.
+ *
+ * @param raw announced package name
+ * @returns version or '' if no update is pending
+ */
+export function firmwareVersion(raw: unknown): string {
+	if (typeof raw !== 'string' || !raw.trim()) {
+		return '';
+	}
+	const name = raw.trim();
+	const swPkg = /SwPkg(?:[_-][a-zA-Z0-9]+)*[_-](\d+\.\d+)/.exec(name);
+	const parts = name.split('-');
+	const version = swPkg ? swPkg[1] : parts.length === 3 ? parts[2] : name;
+	return version.split('+')[0];
+}
+
 function button(id: string, name: Name): StateSpec {
 	return { id, common: { name, type: 'boolean', role: 'button', read: false, write: true } };
 }
@@ -1006,6 +1043,53 @@ function addPump(t: Record<string, unknown>, channels: ChannelSpec[], states: St
 				ts: val.ts,
 			});
 		}
+	}
+	const pressure = v(t, 'lemonbeat', '0', 'turn_on_pressure');
+	if (pressure.value !== null) {
+		states.push({
+			id: 'pump.turnOnPressure',
+			common: {
+				name: n(
+					'Switch-on pressure: the pump starts when the pressure falls below it',
+					'Einschaltdruck: die Pumpe startet, wenn der Druck darunter fällt',
+				),
+				type: 'number',
+				role: 'level',
+				unit: 'bar',
+				step: 0.1,
+				read: true,
+				write: true,
+			},
+			value: num(pressure.value),
+			ts: pressure.ts,
+		});
+	}
+	const dripping = v(t, 'lemonbeat', '0', 'dripping_alert');
+	if (dripping.value !== null) {
+		states.push({
+			id: 'pump.drippingAlert',
+			common: {
+				name: n(
+					'Dripping alert: stop the pump after a small leak for',
+					'Tropfwarnung: Pumpe bei kleinem Leck abschalten nach',
+				),
+				type: 'number',
+				role: 'level',
+				read: true,
+				write: true,
+				states: { 0: '60 min', 1: '2 min', 2: 'off' },
+			},
+			value: num(dripping.value),
+			ts: dripping.ts,
+		});
+	}
+	if (v(t, 'lemonbeat', '0', 'flow_since_last_reset').value !== null) {
+		states.push(
+			button(
+				'pump.resetWaterCounter',
+				n('Reset "water volume since reset"', 'Wassermenge seit Zurücksetzen auf 0'),
+			),
+		);
 	}
 	const mode = v(t, 'lemonbeat', '0', 'operating_mode');
 	if (mode.value !== null) {
