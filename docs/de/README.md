@@ -1,5 +1,8 @@
 # GARDENA smart system – Anleitung
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Spenden-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 Mit diesem Adapter steuerst und überwachst du deine GARDENA smart Geräte **direkt in deinem Heimnetz**, ohne GARDENA Cloud.
 Der Adapter spricht mit deinem GARDENA smart Gateway. Änderungen (z. B. ein Ventil öffnet) kommen sofort an.
 Die GARDENA App funktioniert weiterhin wie gewohnt.
@@ -89,7 +92,7 @@ seine Abfragen unter `cloud.quota.*` und bremst lange vor dem Limit von selbst. 
 
 Bitte ein Issue auf [GitHub](https://github.com/Schimi1983/ioBroker.gardena-smart/issues) anlegen. Stelle dazu die Protokollstufe der Instanz auf `debug` und hänge das Log an.
 
-## Unterstützen
+## Unterstützung
 
 Der Adapter ist kostenlos und bleibt es. Wenn er dir nützt und du Danke sagen möchtest, kannst du die Entwicklung unterstützen:
 

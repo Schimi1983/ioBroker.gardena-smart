@@ -11,6 +11,9 @@
 
 **Tests:** ![Test and Release](https://github.com/Schimi1983/ioBroker.gardena-smart/workflows/Test%20and%20Release/badge.svg)
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 🇩🇪 [Deutsche Anleitung](docs/de/README.md)
 
 ## GARDENA smart system adapter for ioBroker
@@ -105,6 +108,14 @@ its requests in `cloud.quota.*` and slows down by itself long before the limit. 
 
 Please open an issue on [GitHub](https://github.com/Schimi1983/ioBroker.gardena-smart/issues). Set the log level of the instance to `debug` and add the log.
 
+## Technical background
+
+- Connection: secure WebSocket to the gateway on port 8443 (local API, provided by GARDENA)
+- The protocol was implemented based on the official documentation and library of GARDENA:
+  [gardena-smart-local-api](https://github.com/cloudless-garden/gardena-smart-local-api) (no code taken over)
+- Cloud (optional): GARDENA smart system API v2, only for the device names; request counter over 7 days, 10 % reserve for
+  requests you trigger yourself, pause after "too many requests" (1 h, then longer, at most 24 h)
+
 ## Support
 
 The adapter is free and stays free. If it is useful to you and you want to say thanks, you can support the development:
@@ -113,14 +124,6 @@ The adapter is free and stays free. If it is useful to you and you want to say t
 [![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
 
 Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gardena-smart/issues) help just as much.
-
-## Technical background
-
-- Connection: secure WebSocket to the gateway on port 8443 (local API, provided by GARDENA)
-- The protocol was implemented based on the official documentation and library of GARDENA:
-  [gardena-smart-local-api](https://github.com/cloudless-garden/gardena-smart-local-api) (no code taken over)
-- Cloud (optional): GARDENA smart system API v2, only for the device names; request counter over 7 days, 10 % reserve for
-  requests you trigger yourself, pause after "too many requests" (1 h, then longer, at most 24 h)
 
 ## Changelog
 
