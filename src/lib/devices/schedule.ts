@@ -86,6 +86,11 @@ export function decodePause(base64: unknown, offsetMinutes: number): PauseState 
 		return null;
 	}
 	const year = b[0] | (b[1] << 8);
+	if (year < 2000) {
+		// the Irrigation Control reports 1970-01-01 00:00 instead of an empty value when not paused
+		// (GARDENA local API schema 31653)
+		return { paused: false, until: 0, permanent: false };
+	}
 	const until = Date.UTC(year, b[2] - 1, b[3], b[4], b[5]) - offsetMinutes * 60_000;
 	if (!Number.isFinite(until)) {
 		return null;

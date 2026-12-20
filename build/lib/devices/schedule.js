@@ -52,6 +52,9 @@ function decodePause(base64, offsetMinutes) {
     return null;
   }
   const year = b[0] | b[1] << 8;
+  if (year < 2e3) {
+    return { paused: false, until: 0, permanent: false };
+  }
   const until = Date.UTC(year, b[2] - 1, b[3], b[4], b[5]) - offsetMinutes * 6e4;
   if (!Number.isFinite(until)) {
     return null;

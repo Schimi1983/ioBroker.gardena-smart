@@ -17,6 +17,12 @@ describe('schedule helpers (values recorded on a Water Control)', () => {
 	it('detects "permanently" and "not paused"', () => {
 		expect(decodePause('9gcBEgEA', 60)?.permanent).to.equal(true);
 		expect(decodePause('', 60)).to.deep.equal({ paused: false, until: 0, permanent: false });
+		// 1970-01-01 00:00 = not paused (Irrigation Control)
+		expect(decodePause(Buffer.from([0xb2, 0x07, 1, 1, 0, 0]).toString('base64'), 60)).to.deep.equal({
+			paused: false,
+			until: 0,
+			permanent: false,
+		});
 	});
 
 	it('encodes pauses like the GARDENA app', () => {
