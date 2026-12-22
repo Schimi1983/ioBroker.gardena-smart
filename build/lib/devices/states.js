@@ -29,8 +29,8 @@ __export(states_exports, {
 module.exports = __toCommonJS(states_exports);
 var import_schedule = require("./schedule");
 var import_protocol = require("../local/protocol");
+var import_names = require("./names");
 var import_models = require("./models");
-const n = (en, de) => ({ en, de });
 function v(tree, object, instance, resource) {
   const field = (0, import_protocol.getField)(tree, object, instance, resource);
   return { value: (0, import_protocol.fieldValue)(field), ts: (field == null ? void 0 : field.ts) ? field.ts * 1e3 : void 0 };
@@ -67,7 +67,7 @@ const DEVICE_COMMANDS = [
 ];
 function buildDevice(dev) {
   var _a, _b, _c;
-  const channels = [{ id: "info", name: n("Device information", "Ger\xE4teinformationen") }];
+  const channels = [{ id: "info", name: (0, import_names.translatedName)("Device information") }];
   const states = [];
   const t = dev.tree;
   const gen1 = dev.service === "lemonbeatd";
@@ -75,7 +75,7 @@ function buildDevice(dev) {
   states.push({
     id: "info.unreach",
     common: {
-      name: n("Not reachable", "Nicht erreichbar"),
+      name: (0, import_names.translatedName)("Not reachable"),
       type: "boolean",
       role: "indicator.maintenance.unreach",
       read: true,
@@ -85,9 +85,9 @@ function buildDevice(dev) {
     ts: online.ts
   });
   for (const [res, id, name] of [
-    ["device_type", "model", n("Model", "Modell")],
-    ["serial_number", "serial", n("Serial number", "Seriennummer")],
-    ["software_version", "firmware", n("Firmware version", "Firmware-Version")]
+    ["device_type", "model", (0, import_names.translatedName)("Model")],
+    ["serial_number", "serial", (0, import_names.translatedName)("Serial number")],
+    ["software_version", "firmware", (0, import_names.translatedName)("Firmware version")]
   ]) {
     states.push({
       id: `info.${id}`,
@@ -100,7 +100,7 @@ function buildDevice(dev) {
     states.push({
       id: "info.battery",
       common: {
-        name: n("Battery", "Batterie"),
+        name: (0, import_names.translatedName)("Battery"),
         type: "number",
         role: "value.battery",
         unit: "%",
@@ -119,7 +119,7 @@ function buildDevice(dev) {
       states.push({
         id: "info.signal",
         common: {
-          name: n("Radio signal", "Funksignal"),
+          name: (0, import_names.translatedName)("Radio signal"),
           type: "number",
           role: "value",
           unit: "%",
@@ -137,7 +137,7 @@ function buildDevice(dev) {
       states.push({
         id: "info.frostWarning",
         common: {
-          name: n("Frost warning", "Frostwarnung"),
+          name: (0, import_names.translatedName)("Frost warning"),
           type: "boolean",
           role: "indicator.alarm",
           read: true,
@@ -153,7 +153,7 @@ function buildDevice(dev) {
       states.push({
         id: "info.signal",
         common: {
-          name: n("Radio signal", "Funksignal"),
+          name: (0, import_names.translatedName)("Radio signal"),
           type: "number",
           role: "value",
           unit: "%",
@@ -171,7 +171,7 @@ function buildDevice(dev) {
       states.push({
         id: "info.temperature",
         common: {
-          name: n("Temperature", "Temperatur"),
+          name: (0, import_names.translatedName)("Temperature"),
           type: "number",
           role: "value.temperature",
           unit: "\xB0C",
@@ -184,7 +184,7 @@ function buildDevice(dev) {
       states.push({
         id: "info.frostWarning",
         common: {
-          name: n("Frost warning", "Frostwarnung"),
+          name: (0, import_names.translatedName)("Frost warning"),
           type: "boolean",
           role: "indicator.alarm",
           read: true,
@@ -196,13 +196,8 @@ function buildDevice(dev) {
     }
   }
   for (const [res, id, name, texts] of [
-    ["state", "firmwareUpdate", n("Firmware update", "Firmware-Update"), import_models.FIRMWARE_UPDATE_STATE],
-    [
-      "update_result",
-      "firmwareUpdateResult",
-      n("Result of the last firmware update", "Ergebnis des letzten Firmware-Updates"),
-      import_models.FIRMWARE_UPDATE_RESULT
-    ]
+    ["state", "firmwareUpdate", (0, import_names.translatedName)("Firmware update"), import_models.FIRMWARE_UPDATE_STATE],
+    ["update_result", "firmwareUpdateResult", (0, import_names.translatedName)("Result of the last firmware update"), import_models.FIRMWARE_UPDATE_RESULT]
   ]) {
     const val = v(t, "firmware_update", "0", res);
     if (val.value !== null) {
@@ -219,10 +214,7 @@ function buildDevice(dev) {
     states.push({
       id: "info.firmwareAvailable",
       common: {
-        name: n(
-          "New firmware ready to install (empty = up to date)",
-          "Neue Firmware zur Installation bereit (leer = aktuell)"
-        ),
+        name: (0, import_names.translatedName)("New firmware ready to install (empty = up to date)"),
         type: "string",
         role: "text",
         read: true,
@@ -233,12 +225,12 @@ function buildDevice(dev) {
     });
   }
   if (import_models.GEN1_VALVE_ERRORS[dev.kind]) {
-    states.push(button("info.resetErrors", n("Reset error messages", "Fehlermeldungen zur\xFCcksetzen")));
+    states.push(button("info.resetErrors", (0, import_names.translatedName)("Reset error messages")));
   }
   states.push({
     id: "info.identify",
     common: {
-      name: n("Identify (LED flashes)", "Identifizieren (LED blinkt)"),
+      name: (0, import_names.translatedName)("Identify (LED flashes)"),
       type: "boolean",
       role: "button",
       read: false,
@@ -286,7 +278,7 @@ function addAmbientTemperature(t, states) {
     states.push({
       id: "info.temperature",
       common: {
-        name: n("Temperature", "Temperatur"),
+        name: (0, import_names.translatedName)("Temperature"),
         type: "number",
         role: "value.temperature",
         unit: "\xB0C",
@@ -316,7 +308,7 @@ function addSchedulePause(t, nr, ch, states) {
   states.push({
     id: `${ch}.schedulePaused`,
     common: {
-      name: n("Schedules paused", "Zeitpl\xE4ne angehalten"),
+      name: (0, import_names.translatedName)("Schedules paused"),
       type: "boolean",
       role: "indicator",
       read: true,
@@ -328,7 +320,7 @@ function addSchedulePause(t, nr, ch, states) {
   states.push({
     id: `${ch}.pausedUntil`,
     common: {
-      name: n("Schedules paused until (0 = not paused)", "Zeitpl\xE4ne angehalten bis (0 = nicht angehalten)"),
+      name: (0, import_names.translatedName)("Schedules paused until (0 = not paused)"),
       type: "number",
       role: "value.time",
       read: true,
@@ -352,7 +344,7 @@ function addSchedules(t, ch, states) {
   states.push({
     id: `${ch}.schedules`,
     common: {
-      name: n("Schedules (from the GARDENA app)", "Zeitpl\xE4ne (aus der GARDENA App)"),
+      name: (0, import_names.translatedName)("Schedules (from the GARDENA app)"),
       type: "string",
       role: "json",
       read: true,
@@ -366,7 +358,7 @@ function valveControls(states, ch, open, ts) {
   states.push({
     id: `${ch}.open`,
     common: {
-      name: n("Open valve (true = open, false = close)", "Ventil \xF6ffnen (true = auf, false = zu)"),
+      name: (0, import_names.translatedName)("Open valve (true = open, false = close)"),
       type: "boolean",
       role: "switch",
       read: true,
@@ -378,7 +370,7 @@ function valveControls(states, ch, open, ts) {
   states.push({
     id: `${ch}.duration`,
     common: {
-      name: n('Watering time when opened via "open"', 'Bew\xE4sserungsdauer beim \xD6ffnen \xFCber "open"'),
+      name: (0, import_names.translatedName)('Watering time when opened via "open"'),
       type: "number",
       role: "level.timer",
       unit: "min",
@@ -394,7 +386,7 @@ function addGen1Valves(t, count, channels, states, waterControl) {
   const connected = num(v(t, "lemonbeat", "0", "valves_connected").value);
   for (let i = 1; i <= count; i++) {
     const ch = `valve${i}`;
-    let name = count === 1 ? "Valve" : `Valve ${i}`;
+    let name = (0, import_names.translatedName)("Valve", count === 1 ? "" : ` ${i}`);
     const opaqueName = v(t, "lemonbeat", "0", `valve_name_${i}`).value;
     if (typeof opaqueName === "string" && opaqueName) {
       const decoded = (0, import_protocol.decodeOpaqueText)(opaqueName);
@@ -409,7 +401,7 @@ function addGen1Valves(t, count, channels, states, waterControl) {
     states.push({
       id: `${ch}.active`,
       common: {
-        name: n("Watering active", "Bew\xE4sserung l\xE4uft"),
+        name: (0, import_names.translatedName)("Watering active"),
         type: "boolean",
         role: "indicator.working",
         read: true,
@@ -421,7 +413,7 @@ function addGen1Valves(t, count, channels, states, waterControl) {
     states.push({
       id: `${ch}.source`,
       common: {
-        name: n("Started by", "Gestartet durch"),
+        name: (0, import_names.translatedName)("Started by"),
         type: "string",
         role: "text",
         read: true,
@@ -434,7 +426,7 @@ function addGen1Valves(t, count, channels, states, waterControl) {
     states.push({
       id: `${ch}.endTime`,
       common: {
-        name: n("Watering ends at (0 = not watering)", "Bew\xE4sserung endet um (0 = l\xE4uft nicht)"),
+        name: (0, import_names.translatedName)("Watering ends at (0 = not watering)"),
         type: "number",
         role: "value.time",
         read: true,
@@ -447,7 +439,7 @@ function addGen1Valves(t, count, channels, states, waterControl) {
     states.push({
       id: `${ch}.error`,
       common: {
-        name: n("Error (0 = no error)", "Fehler (0 = kein Fehler)"),
+        name: (0, import_names.translatedName)("Error (0 = no error)"),
         type: "number",
         role: "value",
         read: true,
@@ -461,7 +453,7 @@ function addGen1Valves(t, count, channels, states, waterControl) {
       states.push({
         id: `${ch}.connected`,
         common: {
-          name: n("Valve connected", "Ventil angeschlossen"),
+          name: (0, import_names.translatedName)("Valve connected"),
           type: "boolean",
           role: "indicator",
           read: true,
@@ -478,10 +470,7 @@ function addGen1Valves(t, count, channels, states, waterControl) {
         states.push({
           id: `${ch}.buttonTime`,
           common: {
-            name: n(
-              "Watering time when the button on the device is pressed",
-              "Bew\xE4sserungsdauer bei Tastendruck am Ger\xE4t"
-            ),
+            name: (0, import_names.translatedName)("Watering time when the button on the device is pressed"),
             type: "number",
             role: "level.timer",
             unit: "min",
@@ -506,7 +495,7 @@ function addGen2Valves(t, channels, states) {
     const userName = v(t, "actuator", id, "name").value;
     channels.push({
       id: ch,
-      name: typeof userName === "string" && userName.trim() ? userName.trim() : single ? "Valve" : `Valve ${nr}`
+      name: typeof userName === "string" && userName.trim() ? userName.trim() : (0, import_names.translatedName)("Valve", single ? "" : ` ${nr}`)
     });
     const state = v(t, "actuator", id, "state");
     const stateNr = num(state.value);
@@ -515,7 +504,7 @@ function addGen2Valves(t, channels, states) {
     states.push({
       id: `${ch}.active`,
       common: {
-        name: n("Watering active", "Bew\xE4sserung l\xE4uft"),
+        name: (0, import_names.translatedName)("Watering active"),
         type: "boolean",
         role: "indicator.working",
         read: true,
@@ -527,7 +516,7 @@ function addGen2Valves(t, channels, states) {
     states.push({
       id: `${ch}.state`,
       common: {
-        name: n("Valve state", "Ventilzustand"),
+        name: (0, import_names.translatedName)("Valve state"),
         type: "number",
         role: "value",
         read: true,
@@ -542,7 +531,7 @@ function addGen2Valves(t, channels, states) {
       states.push({
         id: `${ch}.connected`,
         common: {
-          name: n("Valve connected", "Ventil angeschlossen"),
+          name: (0, import_names.translatedName)("Valve connected"),
           type: "boolean",
           role: "indicator",
           read: true,
@@ -556,7 +545,7 @@ function addGen2Valves(t, channels, states) {
     states.push({
       id: `${ch}.error`,
       common: {
-        name: n("Error (0 = no error)", "Fehler (0 = kein Fehler)"),
+        name: (0, import_names.translatedName)("Error (0 = no error)"),
         type: "number",
         role: "value",
         read: true,
@@ -571,10 +560,7 @@ function addGen2Valves(t, channels, states) {
       states.push({
         id: `${ch}.buttonTime`,
         common: {
-          name: n(
-            "Watering time when the button on the device is pressed",
-            "Bew\xE4sserungsdauer bei Tastendruck am Ger\xE4t"
-          ),
+          name: (0, import_names.translatedName)("Watering time when the button on the device is pressed"),
           type: "number",
           role: "level.timer",
           unit: "min",
@@ -593,7 +579,7 @@ function addCloseAll(states) {
   states.push({
     id: "closeAll",
     common: {
-      name: n("Close all valves", "Alle Ventile schlie\xDFen"),
+      name: (0, import_names.translatedName)("Close all valves"),
       type: "boolean",
       role: "button",
       read: false,
@@ -602,12 +588,12 @@ function addCloseAll(states) {
   });
 }
 function addSensor(t, kind, channels, states) {
-  channels.push({ id: "sensor", name: n("Measured values", "Messwerte") });
+  channels.push({ id: "sensor", name: (0, import_names.translatedName)("Measured values") });
   const moisture = v(t, "lemonbeat", "0", kind === "sensor1" ? "soil_humidity" : "soil_moisture");
   states.push({
     id: "sensor.soilMoisture",
     common: {
-      name: n("Soil moisture", "Bodenfeuchte"),
+      name: (0, import_names.translatedName)("Soil moisture"),
       type: "number",
       role: "value.humidity",
       unit: "%",
@@ -623,7 +609,7 @@ function addSensor(t, kind, channels, states) {
   states.push({
     id: "sensor.soilTemperature",
     common: {
-      name: n("Soil temperature", "Bodentemperatur"),
+      name: (0, import_names.translatedName)("Soil temperature"),
       type: "number",
       role: "value.temperature",
       unit: "\xB0C",
@@ -638,7 +624,7 @@ function addSensor(t, kind, channels, states) {
     states.push({
       id: "sensor.light",
       common: {
-        name: n("Light intensity", "Lichtst\xE4rke"),
+        name: (0, import_names.translatedName)("Light intensity"),
         type: "number",
         role: "value.brightness",
         unit: "lx",
@@ -653,7 +639,7 @@ function addSensor(t, kind, channels, states) {
     states.push({
       id: "sensor.temperature",
       common: {
-        name: n("Air temperature", "Lufttemperatur"),
+        name: (0, import_names.translatedName)("Air temperature"),
         type: "number",
         role: "value.temperature",
         unit: "\xB0C",
@@ -666,17 +652,17 @@ function addSensor(t, kind, channels, states) {
   }
   states.push({
     id: "sensor.measure",
-    common: { name: n("Measure now", "Jetzt messen"), type: "boolean", role: "button", read: false, write: true }
+    common: { name: (0, import_names.translatedName)("Measure now"), type: "boolean", role: "button", read: false, write: true }
   });
 }
 function addPowerAdapter(t, channels, states) {
-  channels.push({ id: "power", name: n("Power socket", "Steckdose") });
+  channels.push({ id: "power", name: (0, import_names.translatedName)("Power socket") });
   const timer = v(t, "lemonbeat", "0", "power_timer");
   const timerValue = num(timer.value);
   states.push({
     id: "power.on",
     common: {
-      name: n("Power on (true = on, false = off)", "Strom an (true = an, false = aus)"),
+      name: (0, import_names.translatedName)("Power on (true = on, false = off)"),
       type: "boolean",
       role: "switch",
       read: true,
@@ -688,7 +674,7 @@ function addPowerAdapter(t, channels, states) {
   states.push({
     id: "power.duration",
     common: {
-      name: n('Switch-on time when switched on via "on"', 'Einschaltdauer beim Einschalten \xFCber "on"'),
+      name: (0, import_names.translatedName)('Switch-on time when switched on via "on"'),
       type: "number",
       role: "level.timer",
       unit: "min",
@@ -775,13 +761,13 @@ function button(id, name) {
   return { id, common: { name, type: "boolean", role: "button", read: false, write: true } };
 }
 function addMowerStatus(t, kind, channels, states) {
-  channels.push({ id: "mower", name: n("Mower", "M\xE4hroboter") });
+  channels.push({ id: "mower", name: (0, import_names.translatedName)("Mower") });
   const raw = kind === "mower1" ? v(t, "lemonbeat", "0", "status") : v(t, "mower_app", "0", "activity");
   const gen2State = kind === "mower2" ? num(v(t, "mower_app", "0", "state").value) : null;
   states.push({
     id: "mower.state",
     common: {
-      name: n("State", "Zustand"),
+      name: (0, import_names.translatedName)("State"),
       type: "string",
       role: "text",
       read: true,
@@ -794,7 +780,7 @@ function addMowerStatus(t, kind, channels, states) {
   states.push({
     id: kind === "mower1" ? "mower.status" : "mower.activity",
     common: {
-      name: n("State (raw value)", "Zustand (Rohwert)"),
+      name: (0, import_names.translatedName)("State (raw value)"),
       type: "number",
       role: "value",
       read: true,
@@ -806,11 +792,11 @@ function addMowerStatus(t, kind, channels, states) {
   });
   if (kind === "mower1") {
     for (const [res, id, name, unit] of [
-      ["charging_cycles", "chargingCycles", n("Charging cycles", "Ladezyklen"), ""],
-      ["collisions", "collisions", n("Collisions", "Kollisionen"), ""],
-      ["cutting_time", "cuttingTime", n("Cutting time", "M\xE4hzeit"), "h"],
-      ["running_time", "runningTime", n("Running time", "Laufzeit"), "h"],
-      ["last_error_code", "lastErrorCode", n("Last error", "Letzter Fehler"), ""]
+      ["charging_cycles", "chargingCycles", (0, import_names.translatedName)("Charging cycles"), ""],
+      ["collisions", "collisions", (0, import_names.translatedName)("Collisions"), ""],
+      ["cutting_time", "cuttingTime", (0, import_names.translatedName)("Cutting time"), "h"],
+      ["running_time", "runningTime", (0, import_names.translatedName)("Running time"), "h"],
+      ["last_error_code", "lastErrorCode", (0, import_names.translatedName)("Last error"), ""]
     ]) {
       const val = v(t, "lemonbeat", "0", res);
       if (val.value !== null) {
@@ -837,7 +823,7 @@ function addMowerStatus(t, kind, channels, states) {
       states.push({
         id: "mower.error",
         common: {
-          name: n("Error (0 = no error)", "Fehler (0 = kein Fehler)"),
+          name: (0, import_names.translatedName)("Error (0 = no error)"),
           type: "number",
           role: "value",
           read: true,
@@ -852,7 +838,7 @@ function addMowerStatus(t, kind, channels, states) {
   states.push({
     id: "mower.duration",
     common: {
-      name: n('Mowing time when started via "start"', 'M\xE4hdauer beim Start \xFCber "start"'),
+      name: (0, import_names.translatedName)('Mowing time when started via "start"'),
       type: "number",
       role: "level.timer",
       unit: "min",
@@ -863,23 +849,21 @@ function addMowerStatus(t, kind, channels, states) {
       write: true
     }
   });
-  states.push(button("mower.start", n('Start mowing (for "duration")', 'M\xE4hen starten (f\xFCr "duration")')));
-  states.push(
-    button("mower.parkUntilNextTask", n("Park until the next scheduled task", "Parken bis zum n\xE4chsten Zeitplan"))
-  );
-  states.push(button("mower.parkUntilFurtherNotice", n("Park until further notice", "Parken bis auf Weiteres")));
+  states.push(button("mower.start", (0, import_names.translatedName)('Start mowing (for "duration")')));
+  states.push(button("mower.parkUntilNextTask", (0, import_names.translatedName)("Park until the next scheduled task")));
+  states.push(button("mower.parkUntilFurtherNotice", (0, import_names.translatedName)("Park until further notice")));
   if (kind === "mower2") {
-    states.push(button("mower.pause", n("Pause at current position", "An aktueller Position pausieren")));
+    states.push(button("mower.pause", (0, import_names.translatedName)("Pause at current position")));
   }
 }
 function addPump(t, channels, states) {
-  channels.push({ id: "pump", name: n("Pump", "Pumpe") });
+  channels.push({ id: "pump", name: (0, import_names.translatedName)("Pump") });
   const timer = v(t, "lemonbeat", "0", "watering_timer_1");
   const timerValue = num(timer.value);
   states.push({
     id: "pump.on",
     common: {
-      name: n("Pump on (true = on, false = off)", "Pumpe an (true = an, false = aus)"),
+      name: (0, import_names.translatedName)("Pump on (true = on, false = off)"),
       type: "boolean",
       role: "switch",
       read: true,
@@ -891,7 +875,7 @@ function addPump(t, channels, states) {
   states.push({
     id: "pump.duration",
     common: {
-      name: n('Running time when switched on via "on"', 'Laufzeit beim Einschalten \xFCber "on"'),
+      name: (0, import_names.translatedName)('Running time when switched on via "on"'),
       type: "number",
       role: "level.timer",
       unit: "min",
@@ -906,7 +890,7 @@ function addPump(t, channels, states) {
   states.push({
     id: "pump.running",
     common: {
-      name: n("Motor running", "Motor l\xE4uft"),
+      name: (0, import_names.translatedName)("Motor running"),
       type: "boolean",
       role: "indicator.working",
       read: true,
@@ -916,18 +900,12 @@ function addPump(t, channels, states) {
     ts: motor.ts
   });
   for (const [res, id, name, role, unit] of [
-    ["outlet_pressure", "pressure", n("Outlet pressure", "Ausgangsdruck"), "value.pressure", "bar"],
-    ["outlet_temperature", "temperature", n("Water temperature", "Wassertemperatur"), "value.temperature", "\xB0C"],
-    ["flow_rate", "flowRate", n("Flow rate", "Durchfluss"), "value.flow", "l/h"],
-    ["flow_total", "flowTotal", n("Total water volume", "Gesamte Wassermenge"), "value", "m\xB3"],
-    [
-      "flow_since_last_reset",
-      "flowSinceReset",
-      n("Water volume since reset", "Wassermenge seit Zur\xFCcksetzen"),
-      "value",
-      "m\xB3"
-    ],
-    ["valve_error_1", "error", n("Error (0 = no error)", "Fehler (0 = kein Fehler)"), "value", ""]
+    ["outlet_pressure", "pressure", (0, import_names.translatedName)("Outlet pressure"), "value.pressure", "bar"],
+    ["outlet_temperature", "temperature", (0, import_names.translatedName)("Water temperature"), "value.temperature", "\xB0C"],
+    ["flow_rate", "flowRate", (0, import_names.translatedName)("Flow rate"), "value.flow", "l/h"],
+    ["flow_total", "flowTotal", (0, import_names.translatedName)("Total water volume"), "value", "m\xB3"],
+    ["flow_since_last_reset", "flowSinceReset", (0, import_names.translatedName)("Water volume since reset"), "value", "m\xB3"],
+    ["valve_error_1", "error", (0, import_names.translatedName)("Error (0 = no error)"), "value", ""]
   ]) {
     const val = v(t, "lemonbeat", "0", res);
     if (val.value !== null) {
@@ -952,10 +930,7 @@ function addPump(t, channels, states) {
     states.push({
       id: "pump.turnOnPressure",
       common: {
-        name: n(
-          "Switch-on pressure: the pump starts when the pressure falls below it",
-          "Einschaltdruck: die Pumpe startet, wenn der Druck darunter f\xE4llt"
-        ),
+        name: (0, import_names.translatedName)("Switch-on pressure: the pump starts when the pressure falls below it"),
         type: "number",
         role: "level",
         unit: "bar",
@@ -972,10 +947,7 @@ function addPump(t, channels, states) {
     states.push({
       id: "pump.drippingAlert",
       common: {
-        name: n(
-          "Dripping alert: stop the pump after a small leak for",
-          "Tropfwarnung: Pumpe bei kleinem Leck abschalten nach"
-        ),
+        name: (0, import_names.translatedName)("Dripping alert: stop the pump after a small leak for"),
         type: "number",
         role: "level",
         read: true,
@@ -987,19 +959,14 @@ function addPump(t, channels, states) {
     });
   }
   if (v(t, "lemonbeat", "0", "flow_since_last_reset").value !== null) {
-    states.push(
-      button(
-        "pump.resetWaterCounter",
-        n('Reset "water volume since reset"', "Wassermenge seit Zur\xFCcksetzen auf 0")
-      )
-    );
+    states.push(button("pump.resetWaterCounter", (0, import_names.translatedName)('Reset "water volume since reset"')));
   }
   const mode = v(t, "lemonbeat", "0", "operating_mode");
   if (mode.value !== null) {
     states.push({
       id: "pump.operatingMode",
       common: {
-        name: n("Operating mode", "Betriebsart"),
+        name: (0, import_names.translatedName)("Operating mode"),
         type: "number",
         role: "level",
         read: true,

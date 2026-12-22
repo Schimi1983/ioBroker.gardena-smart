@@ -260,6 +260,21 @@ describe('firmwareVersion', () => {
 		expect([...writable].sort()).to.deep.equal([...DEVICE_COMMANDS].sort());
 	});
 
+	it('names all objects in every language of ioBroker', () => {
+		const languages = ['de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'ru', 'uk', 'zh-cn'];
+		for (const kind of kinds) {
+			const service = /2$/.test(kind) && kind !== 'sensor2' ? 'lwm2mserver' : 'lemonbeatd';
+			const { channels, states } = buildDevice({ id: 'X', kind, service, tree: fullTree() });
+			for (const [id, name] of [
+				...channels.map(c => [c.id, c.name] as const),
+				...states.map(s => [s.id, s.common.name] as const),
+			]) {
+				expect(Object.keys(name).sort(), `${kind} ${id}`).to.deep.equal(languages);
+				expect(Object.values(name).every(Boolean), `${kind} ${id}: empty name`).to.equal(true);
+			}
+		}
+	});
+
 	it('uses roles that fit to type, read and write', () => {
 		for (const kind of kinds) {
 			const service = /2$/.test(kind) && kind !== 'sensor2' ? 'lwm2mserver' : 'lemonbeatd';

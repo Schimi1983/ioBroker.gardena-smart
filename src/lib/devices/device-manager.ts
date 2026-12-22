@@ -1,6 +1,7 @@
 import type { GatewayClient } from '../local/gateway-client';
 import { type GatewayEvent, deleteAtPath, encodeStringArray, mergeAtPath } from '../local/protocol';
 import { GEN1_COMMAND, GEN2_COMMAND_SOURCE, MODEL_KINDS } from './models';
+import { translatedName } from './names';
 import { fieldValue, getField } from '../local/protocol';
 import { type DeviceSnapshot, type StateSpec, buildDevice, buildRawStates, deviceName } from './states';
 
@@ -58,7 +59,11 @@ export class DeviceManager {
 	public async sync(
 		discovered: Map<string, { service: 'lemonbeatd' | 'lwm2mserver'; tree: Record<string, unknown> }>,
 	): Promise<void> {
-		await this.ensureObject(DEVICES_FOLDER, { type: 'folder', common: { name: 'Devices' }, native: {} });
+		await this.ensureObject(DEVICES_FOLDER, {
+			type: 'folder',
+			common: { name: translatedName('Devices') },
+			native: {},
+		});
 		for (const [id, { service, tree }] of discovered) {
 			const modelNumber = String((tree as any)?.device?.['0']?.model_number?.vs ?? '');
 			const kind = MODEL_KINDS[modelNumber] ?? 'unknown';
@@ -173,7 +178,7 @@ export class DeviceManager {
 		if (this.rawStates) {
 			await this.ensureObject(`${base}.raw`, {
 				type: 'channel',
-				common: { name: 'Raw values (expert)' },
+				common: { name: translatedName('Raw values (expert)') },
 				native: {},
 			});
 		}

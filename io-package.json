@@ -140,7 +140,16 @@
       "common": {
         "name": {
           "en": "Information",
-          "de": "Informationen"
+          "de": "Informationen",
+          "ru": "Информация",
+          "pt": "Informações",
+          "nl": "Informatie",
+          "fr": "Informations",
+          "it": "Informazioni",
+          "es": "Información",
+          "pl": "Informacje",
+          "uk": "Інформація",
+          "zh-cn": "信息"
         }
       },
       "native": {}
@@ -152,7 +161,16 @@
         "role": "indicator.connected",
         "name": {
           "en": "Connected to the GARDENA smart Gateway",
-          "de": "Mit dem GARDENA smart Gateway verbunden"
+          "de": "Mit dem GARDENA smart Gateway verbunden",
+          "ru": "Подключено к GARDENA smart Gateway",
+          "pt": "Ligado ao GARDENA smart Gateway",
+          "nl": "Verbonden met de GARDENA smart Gateway",
+          "fr": "Connecté à la GARDENA smart Gateway",
+          "it": "Connesso al GARDENA smart Gateway",
+          "es": "Conectado al GARDENA smart Gateway",
+          "pl": "Połączono z GARDENA smart Gateway",
+          "uk": "Підключено до GARDENA smart Gateway",
+          "zh-cn": "已连接到 GARDENA smart Gateway"
         },
         "type": "boolean",
         "read": true,
@@ -167,7 +185,16 @@
       "common": {
         "name": {
           "en": "Gateway name",
-          "de": "Name des Gateways"
+          "de": "Name des Gateways",
+          "ru": "Имя шлюза",
+          "pt": "Nome do gateway",
+          "nl": "Naam van de gateway",
+          "fr": "Nom de la passerelle",
+          "it": "Nome del gateway",
+          "es": "Nombre de la pasarela",
+          "pl": "Nazwa bramki",
+          "uk": "Назва шлюзу",
+          "zh-cn": "网关名称"
         },
         "type": "string",
         "role": "text",
@@ -183,7 +210,16 @@
       "common": {
         "name": {
           "en": "Number of devices",
-          "de": "Anzahl Geräte"
+          "de": "Anzahl Geräte",
+          "ru": "Количество устройств",
+          "pt": "Número de dispositivos",
+          "nl": "Aantal apparaten",
+          "fr": "Nombre d'appareils",
+          "it": "Numero di dispositivi",
+          "es": "Número de dispositivos",
+          "pl": "Liczba urządzeń",
+          "uk": "Кількість пристроїв",
+          "zh-cn": "设备数量"
         },
         "type": "number",
         "role": "value",
@@ -199,7 +235,16 @@
       "common": {
         "name": {
           "en": "Trusted gateway certificate (SHA-256)",
-          "de": "Vertrautes Gateway-Zertifikat (SHA-256)"
+          "de": "Vertrautes Gateway-Zertifikat (SHA-256)",
+          "ru": "Доверенный сертификат шлюза (SHA-256)",
+          "pt": "Certificado fidedigno do gateway (SHA-256)",
+          "nl": "Vertrouwd gatewaycertificaat (SHA-256)",
+          "fr": "Certificat de passerelle approuvé (SHA-256)",
+          "it": "Certificato attendibile del gateway (SHA-256)",
+          "es": "Certificado de confianza de la pasarela (SHA-256)",
+          "pl": "Zaufany certyfikat bramki (SHA-256)",
+          "uk": "Довірений сертифікат шлюзу (SHA-256)",
+          "zh-cn": "受信任的网关证书(SHA-256)"
         },
         "type": "string",
         "role": "text",
@@ -215,7 +260,16 @@
       "common": {
         "name": {
           "en": "Trusted gateway certificate (PEM)",
-          "de": "Vertrautes Gateway-Zertifikat (PEM)"
+          "de": "Vertrautes Gateway-Zertifikat (PEM)",
+          "ru": "Доверенный сертификат шлюза (PEM)",
+          "pt": "Certificado fidedigno do gateway (PEM)",
+          "nl": "Vertrouwd gatewaycertificaat (PEM)",
+          "fr": "Certificat de passerelle approuvé (PEM)",
+          "it": "Certificato attendibile del gateway (PEM)",
+          "es": "Certificado de confianza de la pasarela (PEM)",
+          "pl": "Zaufany certyfikat bramki (PEM)",
+          "uk": "Довірений сертифікат шлюзу (PEM)",
+          "zh-cn": "受信任的网关证书(PEM)"
         },
         "type": "string",
         "role": "text",
@@ -231,7 +285,16 @@
       "common": {
         "name": {
           "en": "Trust new gateway certificate (after gateway reset)",
-          "de": "Neues Gateway-Zertifikat vertrauen (nach Gateway-Reset)"
+          "de": "Neues Gateway-Zertifikat vertrauen (nach Gateway-Reset)",
+          "ru": "Доверять новому сертификату шлюза (после сброса шлюза)",
+          "pt": "Confiar no novo certificado do gateway (após reposição do gateway)",
+          "nl": "Nieuw gatewaycertificaat vertrouwen (na reset van de gateway)",
+          "fr": "Approuver le nouveau certificat de la passerelle (après réinitialisation)",
+          "it": "Considera attendibile il nuovo certificato del gateway (dopo il ripristino)",
+          "es": "Confiar en el nuevo certificado de la pasarela (tras restablecerla)",
+          "pl": "Zaufaj nowemu certyfikatowi bramki (po jej zresetowaniu)",
+          "uk": "Довіряти новому сертифікату шлюзу (після скидання шлюзу)",
+          "zh-cn": "信任新的网关证书(网关重置后)"
         },
         "type": "boolean",
         "role": "button",
@@ -246,7 +309,16 @@
       "common": {
         "name": {
           "en": "GARDENA cloud (optional)",
-          "de": "GARDENA-Cloud (optional)"
+          "de": "GARDENA-Cloud (optional)",
+          "ru": "Облако GARDENA (необязательно)",
+          "pt": "Nuvem GARDENA (opcional)",
+          "nl": "GARDENA-cloud (optioneel)",
+          "fr": "Cloud GARDENA (facultatif)",
+          "it": "Cloud GARDENA (facoltativo)",
+          "es": "Nube de GARDENA (opcional)",
+          "pl": "Chmura GARDENA (opcjonalnie)",
+          "uk": "Хмара GARDENA (необов'язково)",
+          "zh-cn": "GARDENA 云(可选)"
         }
       },
       "native": {}
@@ -257,7 +329,16 @@
       "common": {
         "name": {
           "en": "Last cloud request successful",
-          "de": "Letzte Cloud-Abfrage erfolgreich"
+          "de": "Letzte Cloud-Abfrage erfolgreich",
+          "ru": "Последний запрос к облаку успешен",
+          "pt": "Último pedido à nuvem bem-sucedido",
+          "nl": "Laatste cloudverzoek geslaagd",
+          "fr": "Dernière requête cloud réussie",
+          "it": "Ultima richiesta al cloud riuscita",
+          "es": "Última consulta a la nube correcta",
+          "pl": "Ostatnie zapytanie do chmury udane",
+          "uk": "Останній запит до хмари успішний",
+          "zh-cn": "上次云请求成功"
         },
         "read": true,
         "write": false,
@@ -273,7 +354,16 @@
       "common": {
         "name": {
           "en": "Last successful cloud request",
-          "de": "Letzte erfolgreiche Cloud-Abfrage"
+          "de": "Letzte erfolgreiche Cloud-Abfrage",
+          "ru": "Время последнего успешного запроса к облаку",
+          "pt": "Hora do último pedido à nuvem bem-sucedido",
+          "nl": "Tijdstip van het laatste geslaagde cloudverzoek",
+          "fr": "Heure de la dernière requête cloud réussie",
+          "it": "Ora dell'ultima richiesta al cloud riuscita",
+          "es": "Hora de la última consulta correcta a la nube",
+          "pl": "Czas ostatniego udanego zapytania do chmury",
+          "uk": "Час останнього успішного запиту до хмари",
+          "zh-cn": "上次成功云请求的时间"
         },
         "read": true,
         "write": false,
@@ -288,7 +378,16 @@
       "common": {
         "name": {
           "en": "Local devices when the names were last read",
-          "de": "Lokale Geräte beim letzten Lesen der Namen"
+          "de": "Lokale Geräte beim letzten Lesen der Namen",
+          "ru": "Локальные устройства при последнем чтении имён",
+          "pt": "Dispositivos locais na última leitura dos nomes",
+          "nl": "Lokale apparaten bij het laatst uitlezen van de namen",
+          "fr": "Appareils locaux lors de la dernière lecture des noms",
+          "it": "Dispositivi locali all'ultima lettura dei nomi",
+          "es": "Dispositivos locales en la última lectura de los nombres",
+          "pl": "Urządzenia lokalne przy ostatnim odczycie nazw",
+          "uk": "Локальні пристрої під час останнього читання назв",
+          "zh-cn": "上次读取名称时的本地设备数"
         },
         "type": "number",
         "role": "value",
@@ -303,7 +402,16 @@
       "common": {
         "name": {
           "en": "Read names from the cloud now (uses 2 requests)",
-          "de": "Namen jetzt aus der Cloud lesen (verbraucht 2 Abfragen)"
+          "de": "Namen jetzt aus der Cloud lesen (verbraucht 2 Abfragen)",
+          "ru": "Прочитать имена из облака сейчас (расходует 2 запроса)",
+          "pt": "Ler os nomes da nuvem agora (usa 2 pedidos)",
+          "nl": "Namen nu uit de cloud lezen (kost 2 verzoeken)",
+          "fr": "Lire les noms depuis le cloud maintenant (utilise 2 requêtes)",
+          "it": "Leggi ora i nomi dal cloud (usa 2 richieste)",
+          "es": "Leer ahora los nombres de la nube (usa 2 consultas)",
+          "pl": "Odczytaj teraz nazwy z chmury (zużywa 2 zapytania)",
+          "uk": "Прочитати назви з хмари зараз (використовує 2 запити)",
+          "zh-cn": "立即从云端读取名称(消耗 2 次请求)"
         },
         "read": false,
         "write": true,
@@ -318,7 +426,16 @@
       "common": {
         "name": {
           "en": "Cloud paused (too many requests)",
-          "de": "Cloud pausiert (zu viele Abfragen)"
+          "de": "Cloud pausiert (zu viele Abfragen)",
+          "ru": "Облако приостановлено (слишком много запросов)",
+          "pt": "Nuvem em pausa (demasiados pedidos)",
+          "nl": "Cloud gepauzeerd (te veel verzoeken)",
+          "fr": "Cloud en pause (trop de requêtes)",
+          "it": "Cloud in pausa (troppe richieste)",
+          "es": "Nube en pausa (demasiadas consultas)",
+          "pl": "Chmura wstrzymana (zbyt wiele zapytań)",
+          "uk": "Хмару призупинено (забагато запитів)",
+          "zh-cn": "云已暂停(请求过多)"
         },
         "read": true,
         "write": false,
@@ -334,7 +451,16 @@
       "common": {
         "name": {
           "en": "Cloud paused until",
-          "de": "Cloud pausiert bis"
+          "de": "Cloud pausiert bis",
+          "ru": "Облако приостановлено до",
+          "pt": "Nuvem em pausa até",
+          "nl": "Cloud gepauzeerd tot",
+          "fr": "Cloud en pause jusqu'à",
+          "it": "Cloud in pausa fino a",
+          "es": "Nube en pausa hasta",
+          "pl": "Chmura wstrzymana do",
+          "uk": "Хмару призупинено до",
+          "zh-cn": "云暂停至"
         },
         "read": true,
         "write": false,
@@ -349,7 +475,16 @@
       "common": {
         "name": {
           "en": "Cloud requests (last 7 days)",
-          "de": "Cloud-Abfragen (letzte 7 Tage)"
+          "de": "Cloud-Abfragen (letzte 7 Tage)",
+          "ru": "Запросы к облаку (последние 7 дней)",
+          "pt": "Pedidos à nuvem (últimos 7 dias)",
+          "nl": "Cloudverzoeken (laatste 7 dagen)",
+          "fr": "Requêtes cloud (7 derniers jours)",
+          "it": "Richieste al cloud (ultimi 7 giorni)",
+          "es": "Consultas a la nube (últimos 7 días)",
+          "pl": "Zapytania do chmury (ostatnie 7 dni)",
+          "uk": "Запити до хмари (останні 7 днів)",
+          "zh-cn": "云请求(最近 7 天)"
         }
       },
       "native": {}
@@ -360,7 +495,16 @@
       "common": {
         "name": {
           "en": "Requests used in the last 7 days",
-          "de": "Verbrauchte Abfragen (7 Tage)"
+          "de": "Verbrauchte Abfragen (7 Tage)",
+          "ru": "Использовано запросов за последние 7 дней",
+          "pt": "Pedidos usados nos últimos 7 dias",
+          "nl": "Gebruikte verzoeken in de laatste 7 dagen",
+          "fr": "Requêtes utilisées ces 7 derniers jours",
+          "it": "Richieste usate negli ultimi 7 giorni",
+          "es": "Consultas usadas en los últimos 7 días",
+          "pl": "Zapytania wykorzystane w ostatnich 7 dniach",
+          "uk": "Використано запитів за останні 7 днів",
+          "zh-cn": "最近 7 天已用请求数"
         },
         "read": true,
         "write": false,
@@ -376,7 +520,16 @@
       "common": {
         "name": {
           "en": "Weekly limit",
-          "de": "Wochenlimit"
+          "de": "Wochenlimit",
+          "ru": "Недельный лимит",
+          "pt": "Limite semanal",
+          "nl": "Weeklimiet",
+          "fr": "Limite hebdomadaire",
+          "it": "Limite settimanale",
+          "es": "Límite semanal",
+          "pl": "Limit tygodniowy",
+          "uk": "Тижневий ліміт",
+          "zh-cn": "每周上限"
         },
         "read": true,
         "write": false,
@@ -392,7 +545,16 @@
       "common": {
         "name": {
           "en": "Requests left",
-          "de": "Verbleibende Abfragen"
+          "de": "Verbleibende Abfragen",
+          "ru": "Осталось запросов",
+          "pt": "Pedidos restantes",
+          "nl": "Resterende verzoeken",
+          "fr": "Requêtes restantes",
+          "it": "Richieste rimanenti",
+          "es": "Consultas restantes",
+          "pl": "Pozostałe zapytania",
+          "uk": "Залишилося запитів",
+          "zh-cn": "剩余请求数"
         },
         "read": true,
         "write": false,
@@ -408,7 +570,16 @@
       "common": {
         "name": {
           "en": "Used share of the weekly limit",
-          "de": "Anteil am Wochenlimit"
+          "de": "Anteil am Wochenlimit",
+          "ru": "Использованная доля недельного лимита",
+          "pt": "Parte usada do limite semanal",
+          "nl": "Gebruikt deel van de weeklimiet",
+          "fr": "Part utilisée de la limite hebdomadaire",
+          "it": "Quota usata del limite settimanale",
+          "es": "Parte usada del límite semanal",
+          "pl": "Wykorzystana część limitu tygodniowego",
+          "uk": "Використана частка тижневого ліміту",
+          "zh-cn": "每周上限已用比例"
         },
         "read": true,
         "write": false,
@@ -427,7 +598,16 @@
       "common": {
         "name": {
           "en": "80 % of the weekly limit used",
-          "de": "80 % des Wochenlimits verbraucht"
+          "de": "80 % des Wochenlimits verbraucht",
+          "ru": "Использовано 80 % недельного лимита",
+          "pt": "80 % do limite semanal usado",
+          "nl": "80 % van de weeklimiet gebruikt",
+          "fr": "80 % de la limite hebdomadaire utilisés",
+          "it": "80 % del limite settimanale usato",
+          "es": "80 % del límite semanal usado",
+          "pl": "Wykorzystano 80 % limitu tygodniowego",
+          "uk": "Використано 80 % тижневого ліміту",
+          "zh-cn": "已使用每周上限的 80 %"
         },
         "read": true,
         "write": false,
@@ -443,7 +623,16 @@
       "common": {
         "name": {
           "en": "Reset counter (e.g. after creating a new App Key)",
-          "de": "Zähler zurücksetzen (z. B. nach neuem App-Key)"
+          "de": "Zähler zurücksetzen (z. B. nach neuem App-Key)",
+          "ru": "Сбросить счётчик (например, после создания нового App Key)",
+          "pt": "Repor o contador (p. ex. após criar uma nova App Key)",
+          "nl": "Teller resetten (bijv. na het aanmaken van een nieuwe App Key)",
+          "fr": "Réinitialiser le compteur (p. ex. après la création d'une nouvelle App Key)",
+          "it": "Azzera il contatore (ad es. dopo aver creato una nuova App Key)",
+          "es": "Restablecer el contador (p. ej. tras crear una nueva App Key)",
+          "pl": "Zresetuj licznik (np. po utworzeniu nowego App Key)",
+          "uk": "Скинути лічильник (наприклад, після створення нового App Key)",
+          "zh-cn": "重置计数器(例如创建新的 App Key 后)"
         },
         "read": false,
         "write": true,
@@ -458,7 +647,16 @@
       "common": {
         "name": {
           "en": "Times of the counted requests (internal)",
-          "de": "Zeitpunkte der gezählten Abfragen (intern)"
+          "de": "Zeitpunkte der gezählten Abfragen (intern)",
+          "ru": "Время учтённых запросов (внутреннее)",
+          "pt": "Horas dos pedidos contados (interno)",
+          "nl": "Tijdstippen van de getelde verzoeken (intern)",
+          "fr": "Heures des requêtes comptées (interne)",
+          "it": "Orari delle richieste conteggiate (interno)",
+          "es": "Horas de las consultas contadas (interno)",
+          "pl": "Czasy policzonych zapytań (wewnętrzne)",
+          "uk": "Час врахованих запитів (внутрішнє)",
+          "zh-cn": "已计数请求的时间(内部)"
         },
         "read": true,
         "write": false,

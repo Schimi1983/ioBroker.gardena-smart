@@ -25,6 +25,7 @@ __export(device_manager_exports, {
 module.exports = __toCommonJS(device_manager_exports);
 var import_protocol = require("../local/protocol");
 var import_models = require("./models");
+var import_names = require("./names");
 var import_protocol2 = require("../local/protocol");
 var import_states = require("./states");
 function serialFromDeviceId(id) {
@@ -61,7 +62,11 @@ class DeviceManager {
    */
   async sync(discovered) {
     var _a, _b, _c, _d, _e;
-    await this.ensureObject(DEVICES_FOLDER, { type: "folder", common: { name: "Devices" }, native: {} });
+    await this.ensureObject(DEVICES_FOLDER, {
+      type: "folder",
+      common: { name: (0, import_names.translatedName)("Devices") },
+      native: {}
+    });
     for (const [id, { service, tree }] of discovered) {
       const modelNumber = String((_d = (_c = (_b = (_a = tree == null ? void 0 : tree.device) == null ? void 0 : _a["0"]) == null ? void 0 : _b.model_number) == null ? void 0 : _c.vs) != null ? _d : "");
       const kind = (_e = import_models.MODEL_KINDS[modelNumber]) != null ? _e : "unknown";
@@ -170,7 +175,7 @@ class DeviceManager {
     if (this.rawStates) {
       await this.ensureObject(`${base}.raw`, {
         type: "channel",
-        common: { name: "Raw values (expert)" },
+        common: { name: (0, import_names.translatedName)("Raw values (expert)") },
         native: {}
       });
     }

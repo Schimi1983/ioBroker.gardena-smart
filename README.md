@@ -131,6 +131,10 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) The names of all objects are now translated into all languages of ioBroker
+
 ### 0.2.1 (2026-12-22)
 
 - (Schimi1983) Fixed: the button `info.resetErrors` had no effect
