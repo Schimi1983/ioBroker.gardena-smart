@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "gardena-smart",
-		"version": "0.1.0",
+		"version": "0.1.1",
 		"news": {
+			"0.1.1": {
+				"en": "First version on npm, contains everything listed under 0.1.0 (0.1.0 itself was not published)",
+				"de": "Erste Version auf npm, enthält alles unter 0.1.0 (0.1.0 selbst wurde nicht veröffentlicht)",
+				"ru": "Первая версия на npm содержит все, что указано в 0.1.0 (сама версия 0.1.0 не была опубликована)",
+				"pt": "Primeira versão do npm, contém tudo listado em 0.1.0 (0.1.0 em si não foi publicado)",
+				"nl": "Eerste versie op npm, bevat alles wat onder 0.1.0 staat vermeld (0.1.0 zelf is niet gepubliceerd)",
+				"fr": "La première version sur npm contient tout ce qui est répertorié sous 0.1.0 (la 0.1.0 elle-même n'a pas été publiée)",
+				"it": "Prima versione su npm, contiene tutto ciò che è elencato in 0.1.0 (la 0.1.0 non è stata pubblicata)",
+				"es": "La primera versión de npm contiene todo lo que aparece en 0.1.0 (la 0.1.0 en sí no se publicó)",
+				"pl": "Pierwsza wersja na npm, zawiera wszystko wymienione pod 0.1.0 (sama 0.1.0 nie została opublikowana)",
+				"uk": "Перша версія на npm містить все, що перелічено під 0.1.0 (сама 0.1.0 не була опублікована)",
+				"zh-cn": "npm 上的第一个版本，包含 0.1.0 下列出的所有内容（0.1.0 本身未发布）"
+			},
 			"0.1.0": {
 				"en": "Initial release: local connection to the GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO mowers, Pressure Pump)\nWater Control: end of the current watering, schedules and schedule pause (read only)\nError messages of valves, pump and mowers as plain text, button to reset them, state of firmware updates\nButton \"Test connection\" in the settings, pump: switch-on pressure, dripping alert and water counter reset, pending firmware version\nOptional: device names from the GARDENA app via your own App Key, with request counter for the weekly limit",
 				"de": "Erste Version: lokale Verbindung zum GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO Mähroboter, Druckpumpe)\nWater Control: Ende der laufenden Bewässerung, Zeitpläne und Zeitplan-Pause (nur lesend)\nFehlermeldungen von Ventilen, Pumpe und Mährobotern im Klartext, Knopf zum Zurücksetzen, Stand von Firmware-Updates\nKnopf „Verbindung testen“ in den Einstellungen; Pumpe: Einschaltdruck, Tropfwarnung und Wasserzähler zurücksetzen; bereitliegende Firmware-Version\nOptional: Gerätenamen aus der GARDENA App über deinen eigenen App Key, mit Anfragezähler für das Wochenlimit",
