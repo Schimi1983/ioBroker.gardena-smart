@@ -18,7 +18,7 @@
 
 ## GARDENA smart system adapter for ioBroker
 
-Control and monitor your GARDENA smart system devices – **directly in your home network**, without the GARDENA cloud.
+Control and monitor your [GARDENA smart system](https://www.gardena.com/int/products/smart/) devices – **directly in your home network**, without the GARDENA cloud.
 The adapter talks to your GARDENA smart Gateway. Changes (e.g. a valve opens) arrive immediately, there is no polling and no request limit.
 
 The GARDENA app keeps working as before.
@@ -60,7 +60,7 @@ the GARDENA app (see below).
 
 | Data point                                          | Meaning                                                                                         |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `info.online`                                       | Device is reachable                                                                             |
+| `info.unreach`                                      | Device is **not** reachable (`true` = offline)                                                  |
 | `info.battery` / `info.signal`                      | Battery level / radio signal in %                                                               |
 | `info.frostWarning`                                 | `true` if it is close to freezing – better don't water                                          |
 | `info.identify`                                     | Press to let the LED of the device flash                                                        |
@@ -131,6 +131,13 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Device state `info.online` replaced by `info.unreach` (role `indicator.maintenance.unreach`, `true` = not reachable) as required by the ioBroker state roles; scripts using `info.online` need to be adapted
+- (Schimi1983) States that are no longer used are kept if they have custom settings (e.g. history)
+- (Schimi1983) Link to the GARDENA smart system product page in the README
+- (Schimi1983) Internal: errors in event handlers are logged instead of being left unhandled
 
 ### 0.1.1 (2026-12-22)
 

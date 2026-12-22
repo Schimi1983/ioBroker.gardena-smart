@@ -189,7 +189,7 @@ export class GatewayClient extends EventEmitter {
 	/** Starts the connection; reconnects automatically until `stop()` is called. */
 	public start(): void {
 		this.stopped = false;
-		void this.connect();
+		this.connect().catch((err: unknown) => this.handleConnectError(err as Error));
 	}
 
 	/** Closes the connection and stops reconnecting. Pending requests fail. */
@@ -411,7 +411,10 @@ export class GatewayClient extends EventEmitter {
 		this.options.timers.stopTimeout(this.reconnectTimer);
 		const delay = this.reconnectDelay;
 		this.reconnectDelay = Math.min(this.reconnectDelay * 2, Math.max(RECONNECT_MAX, delay));
-		this.reconnectTimer = this.options.timers.startTimeout(() => void this.connect(), delay);
+		this.reconnectTimer = this.options.timers.startTimeout(
+			() => this.connect().catch((err: unknown) => this.handleConnectError(err as Error)),
+			delay,
+		);
 	}
 
 	private startPing(ws: WebSocket): void {

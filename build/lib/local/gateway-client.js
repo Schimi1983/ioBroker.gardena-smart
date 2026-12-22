@@ -123,7 +123,7 @@ class GatewayClient extends import_node_events.EventEmitter {
   /** Starts the connection; reconnects automatically until `stop()` is called. */
   start() {
     this.stopped = false;
-    void this.connect();
+    this.connect().catch((err) => this.handleConnectError(err));
   }
   /** Closes the connection and stops reconnecting. Pending requests fail. */
   stop() {
@@ -318,7 +318,10 @@ class GatewayClient extends import_node_events.EventEmitter {
     this.options.timers.stopTimeout(this.reconnectTimer);
     const delay = this.reconnectDelay;
     this.reconnectDelay = Math.min(this.reconnectDelay * 2, Math.max(RECONNECT_MAX, delay));
-    this.reconnectTimer = this.options.timers.startTimeout(() => void this.connect(), delay);
+    this.reconnectTimer = this.options.timers.startTimeout(
+      () => this.connect().catch((err) => this.handleConnectError(err)),
+      delay
+    );
   }
   startPing(ws) {
     this.stopPing();

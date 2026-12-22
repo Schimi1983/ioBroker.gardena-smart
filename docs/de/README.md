@@ -3,7 +3,7 @@
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
 [![PayPal](https://img.shields.io/badge/PayPal-Spenden-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
 
-Mit diesem Adapter steuerst und überwachst du deine GARDENA smart Geräte **direkt in deinem Heimnetz**, ohne GARDENA Cloud.
+Mit diesem Adapter steuerst und überwachst du deine [GARDENA smart system](https://www.gardena.com/de/produkte/smart/) Geräte **direkt in deinem Heimnetz**, ohne GARDENA Cloud.
 Der Adapter spricht mit deinem GARDENA smart Gateway. Änderungen (z. B. ein Ventil öffnet) kommen sofort an.
 Die GARDENA App funktioniert weiterhin wie gewohnt.
 
@@ -44,7 +44,7 @@ aus der GARDENA App (siehe unten).
 
 | Datenpunkt                                          | Bedeutung                                                                                            |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `info.online`                                       | Gerät ist erreichbar                                                                                 |
+| `info.unreach`                                      | Gerät ist **nicht** erreichbar (`true` = offline)                                                    |
 | `info.battery` / `info.signal`                      | Batteriestand / Funksignal in %                                                                      |
 | `info.frostWarning`                                 | `true`, wenn es fast friert – dann besser nicht bewässern                                            |
 | `info.identify`                                     | Drücken, damit die LED des Geräts blinkt                                                             |

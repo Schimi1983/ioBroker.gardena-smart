@@ -100,38 +100,47 @@ class GardenaSmart extends utils.Adapter {
    * @param port port of the local API
    */
   startClient(host, port) {
-    void (async () => {
-      var _a;
-      const stored = await this.getStateAsync("info.certificate");
-      const certificatePem = typeof (stored == null ? void 0 : stored.val) === "string" && stored.val.includes("BEGIN CERTIFICATE") ? stored.val : void 0;
-      const timers = {
-        startTimeout: (cb, ms) => this.setTimeout(cb, ms),
-        stopTimeout: (h) => this.clearTimeout(h),
-        startInterval: (cb, ms) => this.setInterval(cb, ms),
-        stopInterval: (h) => this.clearInterval(h)
-      };
-      const client = new import_gateway_client.GatewayClient({
-        host,
-        port,
-        password: this.config.password,
-        certificatePem,
-        log: this.log,
-        timers
-      });
-      this.client = client;
-      this.devices = new import_device_manager.DeviceManager(this, client, !!this.config.rawStates);
-      client.on("certificate", (cert) => void this.storeCertificate(cert));
-      client.on("connected", () => void this.onConnected());
-      client.on("disconnected", () => void this.setState("info.connection", false, true));
-      client.on("authFailed", () => void this.setState("info.connection", false, true));
-      client.on("certificateMismatch", () => void this.setState("info.connection", false, true));
-      client.on("event", (event) => void this.onGatewayEvent(event));
-      if (certificatePem) {
-        const fp = await this.getStateAsync("info.certificateFingerprint");
-        this.log.debug(`Using pinned gateway certificate ${String((_a = fp == null ? void 0 : fp.val) != null ? _a : "")}`);
-      }
-      client.start();
-    })();
+    this.runAsync(
+      (async () => {
+        var _a;
+        const stored = await this.getStateAsync("info.certificate");
+        const certificatePem = typeof (stored == null ? void 0 : stored.val) === "string" && stored.val.includes("BEGIN CERTIFICATE") ? stored.val : void 0;
+        const timers = {
+          startTimeout: (cb, ms) => this.setTimeout(cb, ms),
+          stopTimeout: (h) => this.clearTimeout(h),
+          startInterval: (cb, ms) => this.setInterval(cb, ms),
+          stopInterval: (h) => this.clearInterval(h)
+        };
+        const client = new import_gateway_client.GatewayClient({
+          host,
+          port,
+          password: this.config.password,
+          certificatePem,
+          log: this.log,
+          timers
+        });
+        this.client = client;
+        this.devices = new import_device_manager.DeviceManager(this, client, !!this.config.rawStates);
+        client.on(
+          "certificate",
+          (cert) => this.runAsync(this.storeCertificate(cert), "Storing the gateway certificate")
+        );
+        client.on("connected", () => this.runAsync(this.onConnected(), "Reading the devices"));
+        client.on("disconnected", () => this.setConnection(false));
+        client.on("authFailed", () => this.setConnection(false));
+        client.on("certificateMismatch", () => this.setConnection(false));
+        client.on(
+          "event",
+          (event) => this.runAsync(this.onGatewayEvent(event), "Processing a gateway message")
+        );
+        if (certificatePem) {
+          const fp = await this.getStateAsync("info.certificateFingerprint");
+          this.log.debug(`Using pinned gateway certificate ${String((_a = fp == null ? void 0 : fp.val) != null ? _a : "")}`);
+        }
+        client.start();
+      })(),
+      "Starting the connection"
+    );
   }
   async storeCertificate(cert) {
     await this.setState("info.certificate", cert.pem, true);
@@ -166,10 +175,10 @@ class GardenaSmart extends utils.Adapter {
           this.cloudDeviceCount = this.devices.count;
           this.log.debug("Device names from the cloud are up to date, no cloud request needed");
         } else {
-          void this.refreshCloud();
+          this.runAsync(this.refreshCloud(), "Reading the names from the cloud");
         }
       } else if (this.cloud && this.devices.count > this.cloudDeviceCount) {
-        void this.refreshCloud();
+        this.runAsync(this.refreshCloud(), "Reading the names from the cloud");
       }
     } catch (err) {
       this.log.warn(`Reading the devices failed: ${err.message}`);
@@ -186,7 +195,7 @@ class GardenaSmart extends utils.Adapter {
       if (!known && !this.rediscoverTimer) {
         this.rediscoverTimer = this.setTimeout(() => {
           this.rediscoverTimer = void 0;
-          void this.discover();
+          this.runAsync(this.discover(), "Reading the devices");
         }, 5e3);
       }
     } catch (err) {
@@ -275,7 +284,10 @@ class GardenaSmart extends utils.Adapter {
       this.cloudBlockedUntil = blocked.val;
     }
     await this.updateQuotaStates();
-    this.quotaTimer = this.setInterval(() => void this.updateQuotaStates(), 60 * 60 * 1e3);
+    this.quotaTimer = this.setInterval(
+      () => this.runAsync(this.updateQuotaStates(), "Updating the request counter"),
+      60 * 60 * 1e3
+    );
     if (!appKey || !appSecret) {
       this.log.debug("No App Key entered: the GARDENA cloud is not used");
       return;
@@ -284,9 +296,12 @@ class GardenaSmart extends utils.Adapter {
       appKey,
       appSecret,
       quota: this.quota,
-      onRequest: () => void this.saveQuota()
+      onRequest: () => this.runAsync(this.saveQuota(), "Saving the request counter")
     });
-    this.cloudTimer = this.setInterval(() => void this.refreshCloudIfDue(), 60 * 60 * 1e3);
+    this.cloudTimer = this.setInterval(
+      () => this.runAsync(this.refreshCloudIfDue(), "Reading the names from the cloud"),
+      60 * 60 * 1e3
+    );
   }
   /**
    * Reads the device names from the GARDENA app (cloud) and takes them over.
@@ -374,6 +389,31 @@ class GardenaSmart extends utils.Adapter {
       await this.setStateChangedAsync("cloud.blocked", false, true);
     }
   }
+  /**
+   * Runs a promise from an event handler or timer and logs a failure instead of leaving it unhandled.
+   *
+   * @param promise the running task
+   * @param what description for the log
+   */
+  runAsync(promise, what) {
+    promise.catch((err) => {
+      var _a;
+      return this.log.warn(`${what} failed: ${(_a = err == null ? void 0 : err.message) != null ? _a : String(err)}`);
+    });
+  }
+  /**
+   * Sets info.connection; a failure (e.g. while the adapter is stopping) is only logged as debug.
+   *
+   * @param connected new value
+   */
+  setConnection(connected) {
+    this.setState("info.connection", connected, true).catch(
+      (err) => {
+        var _a;
+        return this.log.debug(`Setting info.connection failed: ${(_a = err == null ? void 0 : err.message) != null ? _a : String(err)}`);
+      }
+    );
+  }
   onUnload(callback) {
     var _a;
     try {
@@ -384,7 +424,7 @@ class GardenaSmart extends utils.Adapter {
       if (this.quotaTimer) {
         this.clearInterval(this.quotaTimer);
       }
-      void this.setState("info.connection", false, true);
+      this.setConnection(false);
       callback();
     } catch {
       callback();

@@ -40,7 +40,7 @@ describe('device states', () => {
 		const { channels, states } = buildDevice(dev);
 		const byId = Object.fromEntries(states.map(s => [s.id, s]));
 		expect(channels.map(c => c.id)).to.deep.equal(['info', 'valve1']);
-		expect(byId['info.online'].value).to.equal(true);
+		expect(byId['info.unreach'].value).to.equal(false);
 		expect(byId['info.battery'].value).to.equal(86);
 		expect(byId['info.battery'].common.role).to.equal('value.battery');
 		expect(byId['info.temperature'].common.unit).to.equal('°C');

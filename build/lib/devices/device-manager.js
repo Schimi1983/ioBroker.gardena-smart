@@ -149,7 +149,7 @@ class DeviceManager {
   /** Sets all devices offline (e.g. connection to the gateway lost). */
   async setAllOffline() {
     for (const id of this.devices.keys()) {
-      await this.adapter.setStateChangedAsync(`${DEVICES_FOLDER}.${id}.info.online`, false, true);
+      await this.adapter.setStateChangedAsync(`${DEVICES_FOLDER}.${id}.info.unreach`, true, true);
     }
   }
   async updateDevice(dev, full) {
@@ -158,7 +158,7 @@ class DeviceManager {
       type: "device",
       common: {
         name: (0, import_states.deviceName)(dev),
-        statusStates: { onlineId: `${this.adapter.namespace}.${base}.info.online` }
+        statusStates: { offlineId: `${this.adapter.namespace}.${base}.info.unreach` }
       },
       native: { kind: dev.kind, service: dev.service }
     });
@@ -210,21 +210,31 @@ class DeviceManager {
    * @param wanted relative ids of all states that should exist
    */
   async removeObsolete(base, wanted) {
+    var _a, _b;
     const prefix = `${this.adapter.namespace}.${base}.`;
     const view = await this.adapter.getObjectViewAsync("system", "state", {
       startkey: prefix,
       endkey: `${prefix}\u9999`
     });
+    let keptRaw = false;
     for (const row of view.rows) {
       const rel = row.id.slice(this.adapter.namespace.length + 1);
       if (wanted.has(rel) || this.rawStates && rel.startsWith(`${base}.raw.`)) {
+        continue;
+      }
+      const custom = (_b = (_a = row.value) == null ? void 0 : _a.common) == null ? void 0 : _b.custom;
+      if (custom && Object.keys(custom).length) {
+        this.adapter.log.warn(
+          `State ${rel} is no longer used, but kept because it has custom settings (e.g. history). Delete it manually if not needed.`
+        );
+        keptRaw || (keptRaw = rel.startsWith(`${base}.raw.`));
         continue;
       }
       await this.adapter.delObjectAsync(rel);
       this.knownObjects.delete(rel);
       this.adapter.log.debug(`Removed obsolete state ${rel}`);
     }
-    if (!this.rawStates && await this.adapter.getObjectAsync(`${base}.raw`)) {
+    if (!this.rawStates && !keptRaw && await this.adapter.getObjectAsync(`${base}.raw`)) {
       await this.adapter.delObjectAsync(`${base}.raw`, { recursive: true });
       this.knownObjects.delete(`${base}.raw`);
     }

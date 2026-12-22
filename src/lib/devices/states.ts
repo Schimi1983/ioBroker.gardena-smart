@@ -103,9 +103,15 @@ export function buildDevice(dev: DeviceSnapshot): { channels: ChannelSpec[]; sta
 	// ---------- info ----------
 	const online = v(t, 'connection_status', '0', 'online');
 	states.push({
-		id: 'info.online',
-		common: { name: n('Online', 'Online'), type: 'boolean', role: 'indicator.reachable', read: true, write: false },
-		value: typeof online.value === 'boolean' ? online.value : null,
+		id: 'info.unreach',
+		common: {
+			name: n('Not reachable', 'Nicht erreichbar'),
+			type: 'boolean',
+			role: 'indicator.maintenance.unreach',
+			read: true,
+			write: false,
+		},
+		value: typeof online.value === 'boolean' ? !online.value : null,
 		ts: online.ts,
 	});
 	for (const [res, id, name] of [

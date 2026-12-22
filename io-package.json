@@ -230,7 +230,7 @@
 				"read": true,
 				"write": false,
 				"type": "boolean",
-				"role": "indicator.reachable",
+				"role": "indicator.connected",
 				"def": false
 			},
 			"native": {}

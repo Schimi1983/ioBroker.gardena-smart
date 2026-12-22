@@ -151,7 +151,7 @@ export class DeviceManager {
 	/** Sets all devices offline (e.g. connection to the gateway lost). */
 	public async setAllOffline(): Promise<void> {
 		for (const id of this.devices.keys()) {
-			await this.adapter.setStateChangedAsync(`${DEVICES_FOLDER}.${id}.info.online`, false, true);
+			await this.adapter.setStateChangedAsync(`${DEVICES_FOLDER}.${id}.info.unreach`, true, true);
 		}
 	}
 
@@ -161,7 +161,7 @@ export class DeviceManager {
 			type: 'device',
 			common: {
 				name: deviceName(dev),
-				statusStates: { onlineId: `${this.adapter.namespace}.${base}.info.online` },
+				statusStates: { offlineId: `${this.adapter.namespace}.${base}.info.unreach` },
 			},
 			native: { kind: dev.kind, service: dev.service },
 		});
@@ -220,16 +220,26 @@ export class DeviceManager {
 			startkey: prefix,
 			endkey: `${prefix}\u9999`,
 		});
+		let keptRaw = false;
 		for (const row of view.rows) {
 			const rel = row.id.slice(this.adapter.namespace.length + 1);
 			if (wanted.has(rel) || (this.rawStates && rel.startsWith(`${base}.raw.`))) {
+				continue;
+			}
+			const custom = row.value?.common?.custom;
+			if (custom && Object.keys(custom).length) {
+				// history/database settings would be lost for good – keep the state and tell the user
+				this.adapter.log.warn(
+					`State ${rel} is no longer used, but kept because it has custom settings (e.g. history). Delete it manually if not needed.`,
+				);
+				keptRaw ||= rel.startsWith(`${base}.raw.`);
 				continue;
 			}
 			await this.adapter.delObjectAsync(rel);
 			this.knownObjects.delete(rel);
 			this.adapter.log.debug(`Removed obsolete state ${rel}`);
 		}
-		if (!this.rawStates && (await this.adapter.getObjectAsync(`${base}.raw`))) {
+		if (!this.rawStates && !keptRaw && (await this.adapter.getObjectAsync(`${base}.raw`))) {
 			await this.adapter.delObjectAsync(`${base}.raw`, { recursive: true });
 			this.knownObjects.delete(`${base}.raw`);
 		}
