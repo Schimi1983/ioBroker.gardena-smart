@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "gardena-smart",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "news": {
+      "0.2.1": {
+        "en": "Fixed: the button `info.resetErrors` had no effect\nRaw values (expert option): the levels between `raw` and the values are now created as channels",
+        "de": "Behoben: Der Button `Info.ResetErrors` wirkte nicht\nRohwerte (Expertenoption): Die Stufen zwischen `Roh` und den Werten sind nun Kanäle",
+        "ru": "Исправлено: кнопка «Info.ResetErrors» не действовала\nНеобработанные значения (опция эксперта): уровни между «сырыми» и значениями теперь создаются в виде каналов",
+        "pt": "Fixo: o botão `info.reseTerrors` não surtiu efeito\nValores brutos (opção expert): os níveis entre `raw` e agora são criados como canais",
+        "nl": "Opgelost: de knop `Info.ResetErrors` had geen effect\nRuwe waarden (optie expert): de niveaus tussen `raw` en de waarden worden nu aangemaakt als kanalen",
+        "fr": "Corrigé : le bouton « Info.ResetErrors » n'a eu aucun effet\nValeurs brutes (option experte) : les niveaux entre « raw » et « raw » sont désormais créés en tant que canaux",
+        "it": "Risolto: il tasto «Info.resetErrors» non serviva\nValori grezzi (opzione esperta): i livelli tra `raw` e i valori sono ora creati come canali",
+        "es": "Corregido: el botón `info.ResetErrors` no surtía efecto\nValores sin procesar (opción de experto): los niveles entre «raw» y los valores se crean ahora como canales",
+        "pl": "Naprawiono: przycisk „Info.ResetErrors” nie miał wpływu\nWartości surowe (opcja eksperta): poziomy między „raw” a wartościami są teraz tworzone jako kanały",
+        "uk": "Виправлено: кнопка `info.Reseterrors` не мала ефекту\nНеоброблені значення (варіант експерта): рівні між `raw` та значеннями тепер створюються як канали",
+        "zh-cn": "修复：“info.resetErrors” 按钮没有效果\n原始值（专家选项）：`raw`和值之间的级别现在以通道形式创建"
+      },
       "0.2.0": {
         "en": "Device state info.online replaced by info.unreach (true = not reachable); scripts that use info.online must be adapted\nStates that are no longer used are kept if they have custom settings (e.g. history)\nInternal errors are logged instead of stopping the adapter",
         "de": "Datenpunkt info.online ersetzt durch info.unreach (true = nicht erreichbar); Skripte, die info.online nutzen, müssen angepasst werden\nNicht mehr benutzte Datenpunkte bleiben erhalten, wenn sie eigene Einstellungen haben (z. B. History)\nInterne Fehler werden protokolliert, statt den Adapter zu beenden",

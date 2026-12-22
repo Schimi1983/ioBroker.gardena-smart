@@ -131,8 +131,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 0.2.1 (2026-12-22)
 
 - (Schimi1983) Fixed: the button `info.resetErrors` had no effect
 - (Schimi1983) Raw values (expert option): the levels between `raw` and the values are now created as channels
