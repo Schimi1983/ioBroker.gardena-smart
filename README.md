@@ -132,7 +132,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 	### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.1.0 (2026-12-22)
 
 - (Schimi1983) Initial release: local connection to the GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO mowers, Pressure Pump)
 - (Schimi1983) Water Control: end of the current watering, schedules and schedule pause (read only)
