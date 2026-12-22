@@ -132,6 +132,10 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 	### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+
+- (Schimi1983) First version on npm, contains everything listed under 0.1.0 (0.1.0 itself was not published)
+
 ### 0.1.0 (2026-12-22)
 
 - (Schimi1983) Initial release: local connection to the GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO mowers, Pressure Pump)
