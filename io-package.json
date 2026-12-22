@@ -1,442 +1,467 @@
 {
-	"common": {
-		"name": "gardena-smart",
-		"version": "0.1.1",
-		"news": {
-			"0.1.1": {
-				"en": "Initial release: local connection to the GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO mowers, Pressure Pump)\nWater Control: end of the current watering, schedules and schedule pause (read only)\nError messages of valves, pump and mowers as plain text, button to reset them, state of firmware updates\nButton \"Test connection\" in the settings, pump: switch-on pressure, dripping alert and water counter reset, pending firmware version\nOptional: device names from the GARDENA app via your own App Key, with request counter for the weekly limit",
-				"de": "Erste Version: lokale Verbindung zum GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO Mähroboter, Druckpumpe)\nWater Control: Ende der laufenden Bewässerung, Zeitpläne und Zeitplan-Pause (nur lesend)\nFehlermeldungen von Ventilen, Pumpe und Mährobotern im Klartext, Knopf zum Zurücksetzen, Stand von Firmware-Updates\nKnopf „Verbindung testen“ in den Einstellungen; Pumpe: Einschaltdruck, Tropfwarnung und Wasserzähler zurücksetzen; bereitliegende Firmware-Version\nOptional: Gerätenamen aus der GARDENA App über deinen eigenen App Key, mit Anfragezähler für das Wochenlimit",
-				"ru": "Первая версия: локальное подключение к интеллектуальному шлюзу GARDENA (управление водой, управление орошением, датчик, адаптер питания, косилки SILENO, напорный насос)\nКонтроль воды: окончание текущего полива, расписание и пауза (только для чтения)\nСообщения об ошибках клапанов, насосов и косилок в виде обычного текста, кнопка для их перезагрузки, состояние обновлений микропрограммного обеспечения\nКнопка «Проверить соединение» в настройках, насос: давление при включении, предупреждение о капании воды и сброс счетчика воды, ожидается версия прошивки\nДополнительно: имена устройств из приложения GARDENA с помощью собственного ключа приложения со счетчиком запросов на недельный лимит",
-				"pt": "Versão inicial: conexão local ao GARDENA smart Gateway (controle de água, irrigação, sensor, adaptador de energia, cortadores SILENO, bomba de pressão)\nControle de Água: fim da rega atual, horários e pausa (somente leitura)\nMensagens de erro de válvulas, bombas e cortadores em texto puro, botão para reinicializar e firmware\nBotão “Testar conexão” nas configurações, bomba: ligar pressão, alerta de gotejamento e reiniciar, versão pendente do firmware\nOpcional: nomes de dispositivos do app GARDENA via App Key, com limite semanal de pedidos",
-				"nl": "Eerste versie: lokale aansluiting op de GARDENA smart Gateway (waterregeling, irrigatieregeling, sensor, voedingsadapter, SILENO-maaiers, drukpomp)\nWaterregeling: einde van de huidige besproeiing, schema's en geplande pauze (alleen lezen)\nFoutmeldingen van kleppen, pompen en maaiers als gewone tekst, knop om ze te resetten, status van de firmware-updates\nKnop „Aansluiting testen” in de instellingen, pomp: inschakeldruk, druppelwaarschuwing en reset de waterteller, in afwachting van de firmwareversie\nOptioneel: apparaatnamen uit de GARDENA-app via uw eigen app-sleutel, met verzoekteller voor de wekelijkse limiet",
-				"fr": "Version initiale : connexion locale à la passerelle intelligente GARDENA (contrôle de l'eau, de l'arrosage, capteur, adaptateur secteur, tondeuses SILENO, pompe à pression)\nWater Control : fin de l'arrosage en cours, horaires et pause (lecture seule)\nMessages d'erreur des vannes, de la pompe et des tondeuses en texte brut, bouton de réinitialisation, état des mises à jour\nBouton « Test de connexion » dans les réglages, pompe : pression d'allumage, alerte de goutte et réinitialisation du compteur d'eau, en attente\nFacultatif : noms d'appareils depuis l'appli GARDENA via votre propre App Key, avec compteur de requêtes par semaine",
-				"it": "Versione iniziale: connessione locale a GARDENA smart Gateway (Water Control, Irrigation Control, Sensore, Alimentatore, Rasaerba SILENO, pompa a pressione)\nWater Control: fine dell'irrigazione attuale, orari e pausa (sola lettura)\nMessaggi di errore di valvole, pompa e tosaerba in chiaro, pulsante per resettarli\nTasto «Test connection» nelle impostazioni, pompa: pressione, avviso gocciolamento e reset contaacqua, versione firmware in attesa\nOpzionale: nomi dei dispositivi dall'app GARDENA tramite App Key, con contatore settimanale",
-				"es": "Versión inicial: conexión local a la pasarela inteligente GARDENA (control de agua, control de riego, sensor, adaptador de corriente, segadoras SILENO, bomba de presión)\nControl del agua: fin del riego actual, horarios y pausa programada (solo lectura)\nMensajes de error de válvulas, bombas y cortacéspedes en texto plano, botón para restablecerlas, estado del firmware\nBotón «Probar conexión» en los ajustes, bomba: presión de encendido, alerta de goteo y contador de agua, versión de firmware pendiente\nOpcional: nombres de dispositivos de la aplicación GARDENA con su clave de app, con contador del límite semanal",
-				"pl": "Pierwsze wydanie: lokalne podłączenie do inteligentnej bramy GARDENA (kontrola wody, kontrola nawadniania, czujnik, zasilacz, kosiarki SILENO, pompa ciśnieniowa)\nKontrola wody: koniec bieżącego podlewania, harmonogramy i pauza harmonogramu (tylko do odczytu)\nKomunikaty o błędach zaworów, pompy i kosiarek jako zwykły tekst, przycisk do ich resetowania, stan aktualizacji oprogramowania układowego\nPrzycisk „Test połączenia” w ustawieniach, pompa: ciśnienie włączania, alarm kapania i reset licznika wody, oczekująca wersja oprogramowania układowego\nOpcjonalnie: nazwy urządzeń z aplikacji GARDENA za pomocą własnego klucza aplikacji, z licznikiem żądań dla limitu tygodniowego",
-				"uk": "Перший випуск: локальне підключення до смарт-шлюзу GARDENA (контроль води, контроль зрошення, датчик, адаптер живлення, косарки SILENO, насос тиску)\nКонтроль води: кінець поточного поливу, графіки та графік паузи (лише для читання)\nПовідомлення про помилки клапанів, насосів і косарок у вигляді звичайного тексту, кнопка їх скидання, стан оновлень прошивки\nКнопка «Тестове підключення» в налаштуваннях, насос: включення тиску, оповіщення про краплі та скидання лічильника води, очікування версії прошивки\nДодатково: імена пристроїв із програми GARDENA за допомогою власного ключа додатка, з лічильником запитів на тижневий ліміт",
-				"zh-cn": "初始版本：本地连接到 GARDENA 智能网关（水控制、灌溉控制、传感器、电源适配器、SILENO 割草机、压力泵）\n用水控制：当前浇水结束，时间表和时间表暂停（只读）\n阀门、泵和割草机的错误信息（纯文本）、重置按钮、固件更新状态\n设置中的 “测试连接” 按钮，泵：开机压力、滴水警报和计水器重置，待固件版本\n可选：通过您自己的应用程序密钥从 GARDENA 应用程序中获取设备名称，以及每周限额的请求计数器"
-			}
-		},
-		"titleLang": {
-			"en": "GARDENA smart system",
-			"de": "GARDENA smart system",
-			"ru": "GARDENA smart system",
-			"pt": "GARDENA smart system",
-			"nl": "GARDENA smart system",
-			"fr": "GARDENA smart system",
-			"it": "GARDENA smart system",
-			"es": "GARDENA smart system",
-			"pl": "GARDENA smart system",
-			"uk": "GARDENA smart system",
-			"zh-cn": "GARDENA smart system"
-		},
-		"desc": {
-			"en": "Control and monitor GARDENA smart system devices locally via the smart Gateway (no cloud needed)",
-			"de": "GARDENA smart system Geräte lokal über das smart Gateway steuern und überwachen (ohne Cloud)",
-			"ru": "Локальное управление устройствами GARDENA smart system через smart Gateway (без облака)",
-			"pt": "Controle e monitore dispositivos GARDENA smart system localmente através do smart Gateway (sem nuvem)",
-			"nl": "GARDENA smart system-apparaten lokaal bedienen en bewaken via de smart Gateway (zonder cloud)",
-			"fr": "Contrôler et surveiller localement les appareils GARDENA smart system via la smart Gateway (sans cloud)",
-			"it": "Controlla e monitora localmente i dispositivi GARDENA smart system tramite lo smart Gateway (senza cloud)",
-			"es": "Controle y supervise localmente los dispositivos GARDENA smart system a través del smart Gateway (sin nube)",
-			"pl": "Lokalne sterowanie i monitorowanie urządzeń GARDENA smart system przez smart Gateway (bez chmury)",
-			"uk": "Локальне керування пристроями GARDENA smart system через smart Gateway (без хмари)",
-			"zh-cn": "通过 smart Gateway 在本地控制和监控 GARDENA smart system 设备（无需云）"
-		},
-		"authors": ["Schimi <github@world-mg.de>"],
-		"keywords": [
-			"gardena",
-			"smart system",
-			"irrigation",
-			"water control",
-			"sensor",
-			"garden",
-			"mower",
-			"sileno",
-			"pump",
-			"local"
-		],
-		"licenseInformation": {
-			"type": "free",
-			"license": "MIT"
-		},
-		"platform": "Javascript/Node.js",
-		"icon": "gardena-smart.png",
-		"enabled": true,
-		"extIcon": "https://raw.githubusercontent.com/Schimi1983/ioBroker.gardena-smart/main/admin/gardena-smart.png",
-		"readme": "https://github.com/Schimi1983/ioBroker.gardena-smart/blob/main/README.md",
-		"loglevel": "info",
-		"tier": 3,
-		"mode": "daemon",
-		"type": "garden",
-		"compact": true,
-		"connectionType": "local",
-		"messagebox": true,
-		"dataSource": "push",
-		"adminUI": {
-			"config": "json"
-		},
-		"dependencies": [
-			{
-				"js-controller": ">=6.0.11"
-			}
-		],
-		"globalDependencies": [
-			{
-				"admin": ">=7.6.20"
-			}
-		],
-		"docs": {
-			"en": ["README.md"],
-			"de": ["docs/de/README.md"]
-		}
-	},
-	"native": {
-		"host": "",
-		"port": 8443,
-		"password": "",
-		"appKey": "",
-		"appSecret": "",
-		"cloudLimit": 1000,
-		"rawStates": false
-	},
-	"objects": [],
-	"instanceObjects": [
-		{
-			"_id": "info",
-			"type": "channel",
-			"common": {
-				"name": {
-					"en": "Information",
-					"de": "Informationen"
-				}
-			},
-			"native": {}
-		},
-		{
-			"_id": "info.connection",
-			"type": "state",
-			"common": {
-				"role": "indicator.connected",
-				"name": {
-					"en": "Connected to the GARDENA smart Gateway",
-					"de": "Mit dem GARDENA smart Gateway verbunden"
-				},
-				"type": "boolean",
-				"read": true,
-				"write": false,
-				"def": false
-			},
-			"native": {}
-		},
-		{
-			"_id": "info.gateway",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Gateway name",
-					"de": "Name des Gateways"
-				},
-				"type": "string",
-				"role": "text",
-				"read": true,
-				"write": false,
-				"def": ""
-			},
-			"native": {}
-		},
-		{
-			"_id": "info.devices",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Number of devices",
-					"de": "Anzahl Geräte"
-				},
-				"type": "number",
-				"role": "value",
-				"read": true,
-				"write": false,
-				"def": 0
-			},
-			"native": {}
-		},
-		{
-			"_id": "info.certificateFingerprint",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Trusted gateway certificate (SHA-256)",
-					"de": "Vertrautes Gateway-Zertifikat (SHA-256)"
-				},
-				"type": "string",
-				"role": "text",
-				"read": true,
-				"write": false,
-				"def": ""
-			},
-			"native": {}
-		},
-		{
-			"_id": "info.certificate",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Trusted gateway certificate (PEM)",
-					"de": "Vertrautes Gateway-Zertifikat (PEM)"
-				},
-				"type": "string",
-				"role": "text",
-				"read": true,
-				"write": false,
-				"def": ""
-			},
-			"native": {}
-		},
-		{
-			"_id": "info.trustNewCertificate",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Trust new gateway certificate (after gateway reset)",
-					"de": "Neues Gateway-Zertifikat vertrauen (nach Gateway-Reset)"
-				},
-				"type": "boolean",
-				"role": "button",
-				"read": false,
-				"write": true
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud",
-			"type": "channel",
-			"common": {
-				"name": {
-					"en": "GARDENA cloud (optional)",
-					"de": "GARDENA-Cloud (optional)"
-				}
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.connection",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Last cloud request successful",
-					"de": "Letzte Cloud-Abfrage erfolgreich"
-				},
-				"read": true,
-				"write": false,
-				"type": "boolean",
-				"role": "indicator.connected",
-				"def": false
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.lastUpdate",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Last successful cloud request",
-					"de": "Letzte erfolgreiche Cloud-Abfrage"
-				},
-				"read": true,
-				"write": false,
-				"type": "number",
-				"role": "value.time"
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.devices",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Local devices when the names were last read",
-					"de": "Lokale Geräte beim letzten Lesen der Namen"
-				},
-				"type": "number",
-				"role": "value",
-				"read": true,
-				"write": false
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.refresh",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Read names from the cloud now (uses 2 requests)",
-					"de": "Namen jetzt aus der Cloud lesen (verbraucht 2 Abfragen)"
-				},
-				"read": false,
-				"write": true,
-				"type": "boolean",
-				"role": "button"
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.blocked",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Cloud paused (too many requests)",
-					"de": "Cloud pausiert (zu viele Abfragen)"
-				},
-				"read": true,
-				"write": false,
-				"type": "boolean",
-				"role": "indicator.alarm",
-				"def": false
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.blockedUntil",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Cloud paused until",
-					"de": "Cloud pausiert bis"
-				},
-				"read": true,
-				"write": false,
-				"type": "number",
-				"role": "value.time"
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.quota",
-			"type": "channel",
-			"common": {
-				"name": {
-					"en": "Cloud requests (last 7 days)",
-					"de": "Cloud-Abfragen (letzte 7 Tage)"
-				}
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.quota.used",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Requests used in the last 7 days",
-					"de": "Verbrauchte Abfragen (7 Tage)"
-				},
-				"read": true,
-				"write": false,
-				"type": "number",
-				"role": "value",
-				"def": 0
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.quota.limit",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Weekly limit",
-					"de": "Wochenlimit"
-				},
-				"read": true,
-				"write": false,
-				"type": "number",
-				"role": "value",
-				"def": 1000
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.quota.remaining",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Requests left",
-					"de": "Verbleibende Abfragen"
-				},
-				"read": true,
-				"write": false,
-				"type": "number",
-				"role": "value",
-				"def": 1000
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.quota.percent",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Used share of the weekly limit",
-					"de": "Anteil am Wochenlimit"
-				},
-				"read": true,
-				"write": false,
-				"type": "number",
-				"role": "value",
-				"unit": "%",
-				"min": 0,
-				"max": 100,
-				"def": 0
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.quota.warning",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "80 % of the weekly limit used",
-					"de": "80 % des Wochenlimits verbraucht"
-				},
-				"read": true,
-				"write": false,
-				"type": "boolean",
-				"role": "indicator.alarm",
-				"def": false
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.quota.reset",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Reset counter (e.g. after creating a new App Key)",
-					"de": "Zähler zurücksetzen (z. B. nach neuem App-Key)"
-				},
-				"read": false,
-				"write": true,
-				"type": "boolean",
-				"role": "button"
-			},
-			"native": {}
-		},
-		{
-			"_id": "cloud.quota.log",
-			"type": "state",
-			"common": {
-				"name": {
-					"en": "Times of the counted requests (internal)",
-					"de": "Zeitpunkte der gezählten Abfragen (intern)"
-				},
-				"read": true,
-				"write": false,
-				"type": "string",
-				"role": "json",
-				"def": "[]"
-			},
-			"native": {}
-		}
-	],
-	"encryptedNative": ["password", "appSecret"],
-	"protectedNative": ["password", "appSecret"]
+  "common": {
+    "name": "gardena-smart",
+    "version": "0.2.0",
+    "news": {
+      "0.2.0": {
+        "en": "Device state `info.online` replaced by `info.unreach` (role `indicator.maintenance.unreach`, `true` = not reachable) as required by the ioBroker state roles; scripts using `info.online` need to be adapted\nStates that are no longer used are kept if they have custom settings (e.g. history)\nLink to the GARDENA smart system product page in the README\nInternal: errors in event handlers are logged instead of being left unhandled",
+        "de": "Gerätestatus `info.online` ersetzt durch `info.unreach` (role `indicator.maintenance.unreach`, `true` = not reachable), je nach ioBroker-State-Rolle; Skripte mit `info.online` müssen angepasst werden\nNicht mehr genutzte Staaten bleiben bei eigenen Einstellungen (z. B. Verlauf)\nLink zur GARDENA Smart System-Produktseite im README\nIntern: Fehler in Event-Handlern werden protokolliert statt unbehandelt",
+        "ru": "Состояние устройства `info.online` заменено на `info.unreach` (роль `indicator.maintenance.unreach`, `true` = недоступно) в соответствии с требованиями государственных ролей IOBroker; сценарии, использующие `info.online`, необходимо адаптировать\nСостояния, которые больше не используются, сохраняются, если в них есть собственные настройки (например, история)\nСсылка на страницу продукта интеллектуальной системы GARDENA в README\nВнутренний: ошибки в обработчиках событий регистрируются, а не остаются необработанными",
+        "pt": "O estado do dispositivo `info.online` é substituído por `info.unreach` (role `indicator.maintenance.unreach`, `true` = not reachable) conforme exigido pelas funções IOBroker; scripts usando `info.online`\nOs estados que não são mais usados são mantidos se tiverem um histórico\nLink para a página do sistema inteligente GARDENA no README\nInterno: erros em gerenciadores de eventos são registrados em vez de",
+        "nl": "Apparaatstatus `info.online` vervangen door `info.unreach` (rol `indicator.maintenance.unreach`, `true` = niet bereikbaar) zoals vereist door de IOBroker-statusrollen; scripts die `info.online` gebruiken, moeten worden aangepast\nStaten die niet langer worden gebruikt, worden bewaard als ze aangepaste instellingen hebben (bijv. geschiedenis)\nLink naar de productpagina van het GARDENA smart system in de README\nIntern: fouten in de event-handlers worden geregistreerd in plaats van dat ze niet worden behandeld",
+        "fr": "État de l'appareil « info.online » remplacé par « info.unreach » (role « indicator.maintenance.unreach », « true` = inaccessible ») comme l'exigent les rôles d'état d'IOBroker ; les scripts utilisant « info.online » doivent être adaptés\nLes états qui ne sont plus utilisés sont conservés s'ils sont personnalisés (historique, par exemple)\nLien vers la page produit du système intelligent GARDENA dans le README\nInterne : les erreurs dans les gestionnaires d'événements sont enregistrées",
+        "it": "Stato del dispositivo info.online sostituito da info.unreach (ruolo indicator.maintenance.unreach, true = non raggiungibile) come richiesto dai ruoli di stato IOBroker; gli script che usano info.online\nGli stati non più usati vengono salvati se personalizzati (ad es. cronologia)\nLink al prodotto GARDENA smart system nel README\nInterno: vengono registrati gli errori nei gestori di eventi",
+        "es": "El estado del dispositivo `info.online` se sustituye por `info.unreach` (rol `indicator.maintenance.unreach`, `true` = no accesible) como exigen los roles estatales de ioBroker; hay que adaptar los guiones que usan `info.online`\nLos estados que ya no se usan se conservan si tienen ajustes personalizados (por ejemplo, historial)\nEnlace a la página del producto del sistema inteligente GARDENA\nInterno: los errores en los gestores de eventos se registran en lugar de dejarse sin gestionar",
+        "pl": "Stan urządzenia `info.online` zastąpiony przez `info.unreach` (rola `indicator.mantenance.unreach`, `true` = nieosiągalny) zgodnie z wymaganiami ról stanu ioBroker; skrypty używające `info.online` muszą zostać dostosowane\nStany, które nie są już używane, są przechowywane, jeśli mają niestandardowe ustawienia (np. historia)\nLink do strony produktu systemu inteligentnego GARDENA w README\nWewnętrzne: błędy w obsłudze zdarzeń są rejestrowane zamiast pozostawać nieobsługiwane",
+        "uk": "Стан пристрою `info.online` замінено на `info.unreach` (роль `indicator.maintenance e.unreach`, `true` = недосяжний), як це вимагається ролями стану IObroker; скрипти, що використовують `info.online`, потребують адаптації\nСтани, які більше не використовуються, зберігаються, якщо вони мають власні налаштування (наприклад, історія)\nПосилання на сторінку продукту смарт-системи GARDENA в README\nВнутрішні: помилки в обробниках подій реєструються, а не залишаються без обробки",
+        "zh-cn": "按照 IOBroker 状态角色的要求，设备状态 “info.online” 替换为 info.unreach（角色 `indicator.maintenance.unreach`，`true` = 无法访问）；使用 “info.online” 的脚本需要进行调整\n如果不再使用的州有自定义设置（例如历史记录），则会保留这些州\n链接到自述文件中的 GARDENA 智能系统产品页面\n内部：记录事件处理程序中的错误，而不是未处理"
+      },
+      "0.1.1": {
+        "en": "Initial release: local connection to the GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO mowers, Pressure Pump)\nWater Control: end of the current watering, schedules and schedule pause (read only)\nError messages of valves, pump and mowers as plain text, button to reset them, state of firmware updates\nButton \"Test connection\" in the settings, pump: switch-on pressure, dripping alert and water counter reset, pending firmware version\nOptional: device names from the GARDENA app via your own App Key, with request counter for the weekly limit",
+        "de": "Erste Version: lokale Verbindung zum GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO Mähroboter, Druckpumpe)\nWater Control: Ende der laufenden Bewässerung, Zeitpläne und Zeitplan-Pause (nur lesend)\nFehlermeldungen von Ventilen, Pumpe und Mährobotern im Klartext, Knopf zum Zurücksetzen, Stand von Firmware-Updates\nKnopf „Verbindung testen“ in den Einstellungen; Pumpe: Einschaltdruck, Tropfwarnung und Wasserzähler zurücksetzen; bereitliegende Firmware-Version\nOptional: Gerätenamen aus der GARDENA App über deinen eigenen App Key, mit Anfragezähler für das Wochenlimit",
+        "ru": "Первая версия: локальное подключение к интеллектуальному шлюзу GARDENA (управление водой, управление орошением, датчик, адаптер питания, косилки SILENO, напорный насос)\nКонтроль воды: окончание текущего полива, расписание и пауза (только для чтения)\nСообщения об ошибках клапанов, насосов и косилок в виде обычного текста, кнопка для их перезагрузки, состояние обновлений микропрограммного обеспечения\nКнопка «Проверить соединение» в настройках, насос: давление при включении, предупреждение о капании воды и сброс счетчика воды, ожидается версия прошивки\nДополнительно: имена устройств из приложения GARDENA с помощью собственного ключа приложения со счетчиком запросов на недельный лимит",
+        "pt": "Versão inicial: conexão local ao GARDENA smart Gateway (controle de água, irrigação, sensor, adaptador de energia, cortadores SILENO, bomba de pressão)\nControle de Água: fim da rega atual, horários e pausa (somente leitura)\nMensagens de erro de válvulas, bombas e cortadores em texto puro, botão para reinicializar e firmware\nBotão “Testar conexão” nas configurações, bomba: ligar pressão, alerta de gotejamento e reiniciar, versão pendente do firmware\nOpcional: nomes de dispositivos do app GARDENA via App Key, com limite semanal de pedidos",
+        "nl": "Eerste versie: lokale aansluiting op de GARDENA smart Gateway (waterregeling, irrigatieregeling, sensor, voedingsadapter, SILENO-maaiers, drukpomp)\nWaterregeling: einde van de huidige besproeiing, schema's en geplande pauze (alleen lezen)\nFoutmeldingen van kleppen, pompen en maaiers als gewone tekst, knop om ze te resetten, status van de firmware-updates\nKnop „Aansluiting testen” in de instellingen, pomp: inschakeldruk, druppelwaarschuwing en reset de waterteller, in afwachting van de firmwareversie\nOptioneel: apparaatnamen uit de GARDENA-app via uw eigen app-sleutel, met verzoekteller voor de wekelijkse limiet",
+        "fr": "Version initiale : connexion locale à la passerelle intelligente GARDENA (contrôle de l'eau, de l'arrosage, capteur, adaptateur secteur, tondeuses SILENO, pompe à pression)\nWater Control : fin de l'arrosage en cours, horaires et pause (lecture seule)\nMessages d'erreur des vannes, de la pompe et des tondeuses en texte brut, bouton de réinitialisation, état des mises à jour\nBouton « Test de connexion » dans les réglages, pompe : pression d'allumage, alerte de goutte et réinitialisation du compteur d'eau, en attente\nFacultatif : noms d'appareils depuis l'appli GARDENA via votre propre App Key, avec compteur de requêtes par semaine",
+        "it": "Versione iniziale: connessione locale a GARDENA smart Gateway (Water Control, Irrigation Control, Sensore, Alimentatore, Rasaerba SILENO, pompa a pressione)\nWater Control: fine dell'irrigazione attuale, orari e pausa (sola lettura)\nMessaggi di errore di valvole, pompa e tosaerba in chiaro, pulsante per resettarli\nTasto «Test connection» nelle impostazioni, pompa: pressione, avviso gocciolamento e reset contaacqua, versione firmware in attesa\nOpzionale: nomi dei dispositivi dall'app GARDENA tramite App Key, con contatore settimanale",
+        "es": "Versión inicial: conexión local a la pasarela inteligente GARDENA (control de agua, control de riego, sensor, adaptador de corriente, segadoras SILENO, bomba de presión)\nControl del agua: fin del riego actual, horarios y pausa programada (solo lectura)\nMensajes de error de válvulas, bombas y cortacéspedes en texto plano, botón para restablecerlas, estado del firmware\nBotón «Probar conexión» en los ajustes, bomba: presión de encendido, alerta de goteo y contador de agua, versión de firmware pendiente\nOpcional: nombres de dispositivos de la aplicación GARDENA con su clave de app, con contador del límite semanal",
+        "pl": "Pierwsze wydanie: lokalne podłączenie do inteligentnej bramy GARDENA (kontrola wody, kontrola nawadniania, czujnik, zasilacz, kosiarki SILENO, pompa ciśnieniowa)\nKontrola wody: koniec bieżącego podlewania, harmonogramy i pauza harmonogramu (tylko do odczytu)\nKomunikaty o błędach zaworów, pompy i kosiarek jako zwykły tekst, przycisk do ich resetowania, stan aktualizacji oprogramowania układowego\nPrzycisk „Test połączenia” w ustawieniach, pompa: ciśnienie włączania, alarm kapania i reset licznika wody, oczekująca wersja oprogramowania układowego\nOpcjonalnie: nazwy urządzeń z aplikacji GARDENA za pomocą własnego klucza aplikacji, z licznikiem żądań dla limitu tygodniowego",
+        "uk": "Перший випуск: локальне підключення до смарт-шлюзу GARDENA (контроль води, контроль зрошення, датчик, адаптер живлення, косарки SILENO, насос тиску)\nКонтроль води: кінець поточного поливу, графіки та графік паузи (лише для читання)\nПовідомлення про помилки клапанів, насосів і косарок у вигляді звичайного тексту, кнопка їх скидання, стан оновлень прошивки\nКнопка «Тестове підключення» в налаштуваннях, насос: включення тиску, оповіщення про краплі та скидання лічильника води, очікування версії прошивки\nДодатково: імена пристроїв із програми GARDENA за допомогою власного ключа додатка, з лічильником запитів на тижневий ліміт",
+        "zh-cn": "初始版本：本地连接到 GARDENA 智能网关（水控制、灌溉控制、传感器、电源适配器、SILENO 割草机、压力泵）\n用水控制：当前浇水结束，时间表和时间表暂停（只读）\n阀门、泵和割草机的错误信息（纯文本）、重置按钮、固件更新状态\n设置中的 “测试连接” 按钮，泵：开机压力、滴水警报和计水器重置，待固件版本\n可选：通过您自己的应用程序密钥从 GARDENA 应用程序中获取设备名称，以及每周限额的请求计数器"
+      }
+    },
+    "titleLang": {
+      "en": "GARDENA smart system",
+      "de": "GARDENA smart system",
+      "ru": "GARDENA smart system",
+      "pt": "GARDENA smart system",
+      "nl": "GARDENA smart system",
+      "fr": "GARDENA smart system",
+      "it": "GARDENA smart system",
+      "es": "GARDENA smart system",
+      "pl": "GARDENA smart system",
+      "uk": "GARDENA smart system",
+      "zh-cn": "GARDENA smart system"
+    },
+    "desc": {
+      "en": "Control and monitor GARDENA smart system devices locally via the smart Gateway (no cloud needed)",
+      "de": "GARDENA smart system Geräte lokal über das smart Gateway steuern und überwachen (ohne Cloud)",
+      "ru": "Локальное управление устройствами GARDENA smart system через smart Gateway (без облака)",
+      "pt": "Controle e monitore dispositivos GARDENA smart system localmente através do smart Gateway (sem nuvem)",
+      "nl": "GARDENA smart system-apparaten lokaal bedienen en bewaken via de smart Gateway (zonder cloud)",
+      "fr": "Contrôler et surveiller localement les appareils GARDENA smart system via la smart Gateway (sans cloud)",
+      "it": "Controlla e monitora localmente i dispositivi GARDENA smart system tramite lo smart Gateway (senza cloud)",
+      "es": "Controle y supervise localmente los dispositivos GARDENA smart system a través del smart Gateway (sin nube)",
+      "pl": "Lokalne sterowanie i monitorowanie urządzeń GARDENA smart system przez smart Gateway (bez chmury)",
+      "uk": "Локальне керування пристроями GARDENA smart system через smart Gateway (без хмари)",
+      "zh-cn": "通过 smart Gateway 在本地控制和监控 GARDENA smart system 设备（无需云）"
+    },
+    "authors": [
+      "Schimi <github@world-mg.de>"
+    ],
+    "keywords": [
+      "gardena",
+      "smart system",
+      "irrigation",
+      "water control",
+      "sensor",
+      "garden",
+      "mower",
+      "sileno",
+      "pump",
+      "local"
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "gardena-smart.png",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/Schimi1983/ioBroker.gardena-smart/main/admin/gardena-smart.png",
+    "readme": "https://github.com/Schimi1983/ioBroker.gardena-smart/blob/main/README.md",
+    "loglevel": "info",
+    "tier": 3,
+    "mode": "daemon",
+    "type": "garden",
+    "compact": true,
+    "connectionType": "local",
+    "messagebox": true,
+    "dataSource": "push",
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.6.20"
+      }
+    ],
+    "docs": {
+      "en": [
+        "README.md"
+      ],
+      "de": [
+        "docs/de/README.md"
+      ]
+    }
+  },
+  "native": {
+    "host": "",
+    "port": 8443,
+    "password": "",
+    "appKey": "",
+    "appSecret": "",
+    "cloudLimit": 1000,
+    "rawStates": false
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Information",
+          "de": "Informationen"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": {
+          "en": "Connected to the GARDENA smart Gateway",
+          "de": "Mit dem GARDENA smart Gateway verbunden"
+        },
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.gateway",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Gateway name",
+          "de": "Name des Gateways"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.devices",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Number of devices",
+          "de": "Anzahl Geräte"
+        },
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.certificateFingerprint",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Trusted gateway certificate (SHA-256)",
+          "de": "Vertrautes Gateway-Zertifikat (SHA-256)"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.certificate",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Trusted gateway certificate (PEM)",
+          "de": "Vertrautes Gateway-Zertifikat (PEM)"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.trustNewCertificate",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Trust new gateway certificate (after gateway reset)",
+          "de": "Neues Gateway-Zertifikat vertrauen (nach Gateway-Reset)"
+        },
+        "type": "boolean",
+        "role": "button",
+        "read": false,
+        "write": true
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "GARDENA cloud (optional)",
+          "de": "GARDENA-Cloud (optional)"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.connection",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Last cloud request successful",
+          "de": "Letzte Cloud-Abfrage erfolgreich"
+        },
+        "read": true,
+        "write": false,
+        "type": "boolean",
+        "role": "indicator.connected",
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.lastUpdate",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Last successful cloud request",
+          "de": "Letzte erfolgreiche Cloud-Abfrage"
+        },
+        "read": true,
+        "write": false,
+        "type": "number",
+        "role": "value.time"
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.devices",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Local devices when the names were last read",
+          "de": "Lokale Geräte beim letzten Lesen der Namen"
+        },
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.refresh",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Read names from the cloud now (uses 2 requests)",
+          "de": "Namen jetzt aus der Cloud lesen (verbraucht 2 Abfragen)"
+        },
+        "read": false,
+        "write": true,
+        "type": "boolean",
+        "role": "button"
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.blocked",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Cloud paused (too many requests)",
+          "de": "Cloud pausiert (zu viele Abfragen)"
+        },
+        "read": true,
+        "write": false,
+        "type": "boolean",
+        "role": "indicator.alarm",
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.blockedUntil",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Cloud paused until",
+          "de": "Cloud pausiert bis"
+        },
+        "read": true,
+        "write": false,
+        "type": "number",
+        "role": "value.time"
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.quota",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Cloud requests (last 7 days)",
+          "de": "Cloud-Abfragen (letzte 7 Tage)"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.quota.used",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Requests used in the last 7 days",
+          "de": "Verbrauchte Abfragen (7 Tage)"
+        },
+        "read": true,
+        "write": false,
+        "type": "number",
+        "role": "value",
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.quota.limit",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Weekly limit",
+          "de": "Wochenlimit"
+        },
+        "read": true,
+        "write": false,
+        "type": "number",
+        "role": "value",
+        "def": 1000
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.quota.remaining",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Requests left",
+          "de": "Verbleibende Abfragen"
+        },
+        "read": true,
+        "write": false,
+        "type": "number",
+        "role": "value",
+        "def": 1000
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.quota.percent",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Used share of the weekly limit",
+          "de": "Anteil am Wochenlimit"
+        },
+        "read": true,
+        "write": false,
+        "type": "number",
+        "role": "value",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.quota.warning",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "80 % of the weekly limit used",
+          "de": "80 % des Wochenlimits verbraucht"
+        },
+        "read": true,
+        "write": false,
+        "type": "boolean",
+        "role": "indicator.alarm",
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.quota.reset",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Reset counter (e.g. after creating a new App Key)",
+          "de": "Zähler zurücksetzen (z. B. nach neuem App-Key)"
+        },
+        "read": false,
+        "write": true,
+        "type": "boolean",
+        "role": "button"
+      },
+      "native": {}
+    },
+    {
+      "_id": "cloud.quota.log",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Times of the counted requests (internal)",
+          "de": "Zeitpunkte der gezählten Abfragen (intern)"
+        },
+        "read": true,
+        "write": false,
+        "type": "string",
+        "role": "json",
+        "def": "[]"
+      },
+      "native": {}
+    }
+  ],
+  "encryptedNative": [
+    "password",
+    "appSecret"
+  ],
+  "protectedNative": [
+    "password",
+    "appSecret"
+  ]
 }

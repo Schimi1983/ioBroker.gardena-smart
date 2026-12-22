@@ -131,8 +131,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 0.2.0 (2026-12-22)
 
 - (Schimi1983) Device state `info.online` replaced by `info.unreach` (role `indicator.maintenance.unreach`, `true` = not reachable) as required by the ioBroker state roles; scripts using `info.online` need to be adapted
 - (Schimi1983) States that are no longer used are kept if they have custom settings (e.g. history)
@@ -154,6 +153,12 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 ### 0.0.1 (2026-11-21)
 
 - (Schimi1983) Initial development version (adapter template, not published on npm)
+
+### 0.0.0
+
+- (Schimi1983) Project started
+
+Newer changes are listed in the [README](README.md#changelog).
 
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
