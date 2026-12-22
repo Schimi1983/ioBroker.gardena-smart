@@ -249,18 +249,11 @@ class DeviceManager {
     }
   }
   async ensureObject(id, obj) {
-    var _a;
     if (this.knownObjects.has(id)) {
       return;
     }
     if (obj.type === "device") {
       await this.adapter.setObjectNotExistsAsync(id, obj);
-      const existing = await this.adapter.getObjectAsync(id);
-      const statusStates = (_a = existing == null ? void 0 : existing.common) == null ? void 0 : _a.statusStates;
-      if (existing && (statusStates == null ? void 0 : statusStates.onlineId)) {
-        delete statusStates.onlineId;
-        await this.adapter.setObject(id, existing);
-      }
       await this.adapter.extendObject(id, {
         native: obj.native,
         common: { statusStates: obj.common.statusStates }

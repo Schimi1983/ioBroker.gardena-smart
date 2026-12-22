@@ -136,7 +136,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 
 - (Schimi1983) Fixed: the button `info.resetErrors` had no effect
 - (Schimi1983) Raw values (expert option): the levels between `raw` and the values are now created as channels
-- (Schimi1983) Fixed: the online status in the object list pointed to the removed state `info.online`
 
 ### 0.2.0 (2026-12-22)
 

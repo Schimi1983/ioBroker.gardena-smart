@@ -262,13 +262,6 @@ export class DeviceManager {
 		if (obj.type === 'device') {
 			// keep a name the user has changed
 			await this.adapter.setObjectNotExistsAsync(id, obj);
-			// up to 0.1.1 the status pointed to the removed state info.online; extendObject can't remove it
-			const existing = await this.adapter.getObjectAsync(id);
-			const statusStates = (existing?.common as any)?.statusStates;
-			if (existing && statusStates?.onlineId) {
-				delete statusStates.onlineId;
-				await this.adapter.setObject(id, existing);
-			}
 			await this.adapter.extendObject(id, {
 				native: obj.native,
 				common: { statusStates: (obj.common as any).statusStates },
