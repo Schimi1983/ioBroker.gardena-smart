@@ -131,7 +131,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.2.2 (2026-12-22)
 
 - (Schimi1983) The names of all objects are now translated into all languages of ioBroker
 
@@ -158,10 +158,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 - (Schimi1983) Error messages of valves, pump and mowers as plain text, button to reset them, state of firmware updates
 - (Schimi1983) Button "Test connection" in the settings, pump: switch-on pressure, dripping alert and water counter reset, pending firmware version
 - (Schimi1983) Optional: device names from the GARDENA app via your own App Key, with request counter for the weekly limit
-
-### 0.0.1 (2026-11-21)
-
-- (Schimi1983) Initial development version (adapter template, not published on npm)
 
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "gardena-smart",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "news": {
+      "0.2.2": {
+        "en": "The names of all objects are now translated into all languages of ioBroker",
+        "de": "Die Objektnamen sind nun in alle Sprachen von ioBroker übersetzt",
+        "ru": "Названия всех объектов теперь переведены на все языки IOBroker",
+        "pt": "Os nomes dos objetos agora são traduzidos em todos os idiomas do IOBroker",
+        "nl": "De namen van alle objecten zijn nu vertaald in alle talen van IOBroker",
+        "fr": "Les noms des objets sont désormais traduits dans toutes les langues d'IOBroker",
+        "it": "I nomi degli oggetti sono ora tradotti in tutte le lingue di IOBroker",
+        "es": "Los nombres de todos los objetos están traducidos a todos los idiomas de ioBroker",
+        "pl": "Nazwy wszystkich obiektów są teraz tłumaczone na wszystkie języki ioBroker",
+        "uk": "Назви всіх об'єктів тепер перекладені на всі мови IObroker",
+        "zh-cn": "现在，所有对象的名称都已翻译成 IOBroker 的所有语言"
+      },
       "0.2.1": {
         "en": "Fixed: the button `info.resetErrors` had no effect\nRaw values (expert option): the levels between `raw` and the values are now created as channels",
         "de": "Behoben: Der Knopf info.resetErrors hatte keine Wirkung\nRohwerte (Expertenoption): Die Ebenen zwischen raw und den Werten werden jetzt als Kanäle angelegt",
