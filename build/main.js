@@ -25,24 +25,11 @@ var utils = __toESM(require("@iobroker/adapter-core"));
 var import_cloud_client = require("./lib/cloud/cloud-client");
 var import_quota = require("./lib/cloud/quota");
 var import_device_manager = require("./lib/devices/device-manager");
+var import_states = require("./lib/devices/states");
 var import_gateway_client = require("./lib/local/gateway-client");
 var import_connection_test = require("./lib/local/connection-test");
 const COMMAND_PATTERNS = [
-  "devices.*.open",
-  "devices.*.duration",
-  "devices.*.buttonTime",
-  "devices.*.identify",
-  "devices.*.closeAll",
-  "devices.*.measure",
-  "devices.*.on",
-  "devices.*.start",
-  "devices.*.parkUntilNextTask",
-  "devices.*.parkUntilFurtherNotice",
-  "devices.*.pause",
-  "devices.*.operatingMode",
-  "devices.*.turnOnPressure",
-  "devices.*.drippingAlert",
-  "devices.*.resetWaterCounter",
+  ...import_states.DEVICE_COMMANDS.map((name) => `devices.*.${name}`),
   "info.trustNewCertificate",
   "cloud.refresh",
   "cloud.quota.reset"

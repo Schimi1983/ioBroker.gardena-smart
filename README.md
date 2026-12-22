@@ -131,6 +131,13 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Fixed: the button `info.resetErrors` had no effect
+- (Schimi1983) Raw values (expert option): the levels between `raw` and the values are now created as channels
+- (Schimi1983) Fixed: the online status in the object list pointed to the removed state `info.online`
+
 ### 0.2.0 (2026-12-22)
 
 - (Schimi1983) Device state `info.online` replaced by `info.unreach` (role `indicator.maintenance.unreach`, `true` = not reachable) as required by the ioBroker state roles; scripts using `info.online` need to be adapted
@@ -153,12 +160,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 ### 0.0.1 (2026-11-21)
 
 - (Schimi1983) Initial development version (adapter template, not published on npm)
-
-### 0.0.0
-
-- (Schimi1983) Project started
-
-Newer changes are listed in the [README](README.md#changelog).
 
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 

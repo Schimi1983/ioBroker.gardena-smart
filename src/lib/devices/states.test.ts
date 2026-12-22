@@ -1,5 +1,14 @@
 import { expect } from 'chai';
-import { type DeviceSnapshot, buildDevice, buildRawStates, deviceName, firmwareVersion, wateringEnd } from './states';
+import { MODEL_KINDS } from './models';
+import {
+	DEVICE_COMMANDS,
+	type DeviceSnapshot,
+	buildDevice,
+	buildRawStates,
+	deviceName,
+	firmwareVersion,
+	wateringEnd,
+} from './states';
 
 const f = (v: Record<string, unknown>): Record<string, unknown> => ({ ...v, ts: 1700000000 });
 
@@ -228,5 +237,55 @@ describe('firmwareVersion', () => {
 		dev.tree.firmware_update = { 0: { pkg_version: f({ vs: '' }) } };
 		const state = buildDevice(dev).states.find(s => s.id === 'info.firmwareAvailable');
 		expect(state?.value).to.equal('');
+	});
+
+	/** Tree that contains every resource, so that all optional states are built. */
+	const fullTree = (): Record<string, any> => {
+		const level = (depth: number): any =>
+			new Proxy({}, { get: (_t, key) => (key === '_urn' ? undefined : depth ? level(depth - 1) : f({ vi: 1 })) });
+		return level(2);
+	};
+	const kinds = [...new Set(Object.values(MODEL_KINDS))];
+
+	it('subscribes to every writable state of every device type', () => {
+		const writable = new Set<string>();
+		for (const kind of kinds) {
+			const service = /2$/.test(kind) && kind !== 'sensor2' ? 'lwm2mserver' : 'lemonbeatd';
+			for (const spec of buildDevice({ id: 'X', kind, service, tree: fullTree() }).states) {
+				if (spec.common.write) {
+					writable.add(spec.id.split('.').pop() as string);
+				}
+			}
+		}
+		expect([...writable].sort()).to.deep.equal([...DEVICE_COMMANDS].sort());
+	});
+
+	it('uses roles that fit to type, read and write', () => {
+		for (const kind of kinds) {
+			const service = /2$/.test(kind) && kind !== 'sensor2' ? 'lwm2mserver' : 'lemonbeatd';
+			const { channels, states } = buildDevice({ id: 'X', kind, service, tree: fullTree() });
+			const ids = states.map(s => s.id.toLowerCase());
+			expect(new Set(ids).size, `${kind}: duplicate ids`).to.equal(ids.length);
+			for (const { id, common } of states) {
+				const actual = [common.type, !!common.read, !!common.write].join();
+				const expected: Record<string, string> = {
+					indicator: 'boolean,true,false',
+					value: 'number,true,false',
+					switch: 'boolean,true,true',
+					level: 'number,true,true',
+					button: 'boolean,false,true',
+				};
+				const want = expected[common.role.split('.')[0]];
+				if (want) {
+					expect(actual, `${kind} ${id} (${common.role})`).to.equal(want);
+				}
+				if (id.includes('.')) {
+					expect(
+						channels.map(c => c.id),
+						`${kind} ${id}`,
+					).to.include(id.split('.')[0]);
+				}
+			}
+		}
 	});
 });

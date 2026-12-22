@@ -7,27 +7,14 @@ import * as utils from '@iobroker/adapter-core';
 import { CloudAuthError, CloudClient, CloudQuotaError } from './lib/cloud/cloud-client';
 import { QuotaCounter, WEEKLY_LIMIT } from './lib/cloud/quota';
 import { DeviceManager } from './lib/devices/device-manager';
+import { DEVICE_COMMANDS } from './lib/devices/states';
 import { type GatewayCertificate, GatewayClient, type Timers } from './lib/local/gateway-client';
 import { type TestResult, testConnection } from './lib/local/connection-test';
 import type { GatewayEvent } from './lib/local/protocol';
 
 /** States the user can write (subscribed, all others are only written by the adapter). */
 const COMMAND_PATTERNS = [
-	'devices.*.open',
-	'devices.*.duration',
-	'devices.*.buttonTime',
-	'devices.*.identify',
-	'devices.*.closeAll',
-	'devices.*.measure',
-	'devices.*.on',
-	'devices.*.start',
-	'devices.*.parkUntilNextTask',
-	'devices.*.parkUntilFurtherNotice',
-	'devices.*.pause',
-	'devices.*.operatingMode',
-	'devices.*.turnOnPressure',
-	'devices.*.drippingAlert',
-	'devices.*.resetWaterCounter',
+	...DEVICE_COMMANDS.map(name => `devices.*.${name}`),
 	'info.trustNewCertificate',
 	'cloud.refresh',
 	'cloud.quota.reset',

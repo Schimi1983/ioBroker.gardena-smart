@@ -18,6 +18,7 @@ var __copyProps = (to, from, except, desc) => {
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 var states_exports = {};
 __export(states_exports, {
+  DEVICE_COMMANDS: () => DEVICE_COMMANDS,
   buildDevice: () => buildDevice,
   buildRawStates: () => buildRawStates,
   deviceName: () => deviceName,
@@ -46,6 +47,24 @@ function deviceName(dev) {
   const serial = v(dev.tree, "device", "0", "serial_number").value;
   return [type || "GARDENA device", serial].filter(Boolean).join(" ");
 }
+const DEVICE_COMMANDS = [
+  "open",
+  "duration",
+  "buttonTime",
+  "identify",
+  "resetErrors",
+  "closeAll",
+  "measure",
+  "on",
+  "start",
+  "parkUntilNextTask",
+  "parkUntilFurtherNotice",
+  "pause",
+  "operatingMode",
+  "turnOnPressure",
+  "drippingAlert",
+  "resetWaterCounter"
+];
 function buildDevice(dev) {
   var _a, _b, _c;
   const channels = [{ id: "info", name: n("Device information", "Ger\xE4teinformationen") }];
@@ -1038,6 +1057,7 @@ function safe(part) {
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  DEVICE_COMMANDS,
   buildDevice,
   buildRawStates,
   deviceName,

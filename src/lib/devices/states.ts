@@ -89,6 +89,26 @@ export function deviceName(dev: DeviceSnapshot): string {
 	return [type || 'GARDENA device', serial].filter(Boolean).join(' ');
 }
 
+/** Names of all writable device states; the adapter subscribes to exactly these. */
+export const DEVICE_COMMANDS = [
+	'open',
+	'duration',
+	'buttonTime',
+	'identify',
+	'resetErrors',
+	'closeAll',
+	'measure',
+	'on',
+	'start',
+	'parkUntilNextTask',
+	'parkUntilFurtherNotice',
+	'pause',
+	'operatingMode',
+	'turnOnPressure',
+	'drippingAlert',
+	'resetWaterCounter',
+];
+
 /**
  * Builds channels and states of a device from its current data.
  *
