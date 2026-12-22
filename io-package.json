@@ -4,19 +4,6 @@
 		"version": "0.1.1",
 		"news": {
 			"0.1.1": {
-				"en": "First version on npm, contains everything listed under 0.1.0 (0.1.0 itself was not published)",
-				"de": "Erste Version auf npm, enthält alles unter 0.1.0 (0.1.0 selbst wurde nicht veröffentlicht)",
-				"ru": "Первая версия на npm содержит все, что указано в 0.1.0 (сама версия 0.1.0 не была опубликована)",
-				"pt": "Primeira versão do npm, contém tudo listado em 0.1.0 (0.1.0 em si não foi publicado)",
-				"nl": "Eerste versie op npm, bevat alles wat onder 0.1.0 staat vermeld (0.1.0 zelf is niet gepubliceerd)",
-				"fr": "La première version sur npm contient tout ce qui est répertorié sous 0.1.0 (la 0.1.0 elle-même n'a pas été publiée)",
-				"it": "Prima versione su npm, contiene tutto ciò che è elencato in 0.1.0 (la 0.1.0 non è stata pubblicata)",
-				"es": "La primera versión de npm contiene todo lo que aparece en 0.1.0 (la 0.1.0 en sí no se publicó)",
-				"pl": "Pierwsza wersja na npm, zawiera wszystko wymienione pod 0.1.0 (sama 0.1.0 nie została opublikowana)",
-				"uk": "Перша версія на npm містить все, що перелічено під 0.1.0 (сама 0.1.0 не була опублікована)",
-				"zh-cn": "npm 上的第一个版本，包含 0.1.0 下列出的所有内容（0.1.0 本身未发布）"
-			},
-			"0.1.0": {
 				"en": "Initial release: local connection to the GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO mowers, Pressure Pump)\nWater Control: end of the current watering, schedules and schedule pause (read only)\nError messages of valves, pump and mowers as plain text, button to reset them, state of firmware updates\nButton \"Test connection\" in the settings, pump: switch-on pressure, dripping alert and water counter reset, pending firmware version\nOptional: device names from the GARDENA app via your own App Key, with request counter for the weekly limit",
 				"de": "Erste Version: lokale Verbindung zum GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO Mähroboter, Druckpumpe)\nWater Control: Ende der laufenden Bewässerung, Zeitpläne und Zeitplan-Pause (nur lesend)\nFehlermeldungen von Ventilen, Pumpe und Mährobotern im Klartext, Knopf zum Zurücksetzen, Stand von Firmware-Updates\nKnopf „Verbindung testen“ in den Einstellungen; Pumpe: Einschaltdruck, Tropfwarnung und Wasserzähler zurücksetzen; bereitliegende Firmware-Version\nOptional: Gerätenamen aus der GARDENA App über deinen eigenen App Key, mit Anfragezähler für das Wochenlimit",
 				"ru": "Первая версия: локальное подключение к интеллектуальному шлюзу GARDENA (управление водой, управление орошением, датчик, адаптер питания, косилки SILENO, напорный насос)\nКонтроль воды: окончание текущего полива, расписание и пауза (только для чтения)\nСообщения об ошибках клапанов, насосов и косилок в виде обычного текста, кнопка для их перезагрузки, состояние обновлений микропрограммного обеспечения\nКнопка «Проверить соединение» в настройках, насос: давление при включении, предупреждение о капании воды и сброс счетчика воды, ожидается версия прошивки\nДополнительно: имена устройств из приложения GARDENA с помощью собственного ключа приложения со счетчиком запросов на недельный лимит",
@@ -28,19 +15,6 @@
 				"pl": "Pierwsze wydanie: lokalne podłączenie do inteligentnej bramy GARDENA (kontrola wody, kontrola nawadniania, czujnik, zasilacz, kosiarki SILENO, pompa ciśnieniowa)\nKontrola wody: koniec bieżącego podlewania, harmonogramy i pauza harmonogramu (tylko do odczytu)\nKomunikaty o błędach zaworów, pompy i kosiarek jako zwykły tekst, przycisk do ich resetowania, stan aktualizacji oprogramowania układowego\nPrzycisk „Test połączenia” w ustawieniach, pompa: ciśnienie włączania, alarm kapania i reset licznika wody, oczekująca wersja oprogramowania układowego\nOpcjonalnie: nazwy urządzeń z aplikacji GARDENA za pomocą własnego klucza aplikacji, z licznikiem żądań dla limitu tygodniowego",
 				"uk": "Перший випуск: локальне підключення до смарт-шлюзу GARDENA (контроль води, контроль зрошення, датчик, адаптер живлення, косарки SILENO, насос тиску)\nКонтроль води: кінець поточного поливу, графіки та графік паузи (лише для читання)\nПовідомлення про помилки клапанів, насосів і косарок у вигляді звичайного тексту, кнопка їх скидання, стан оновлень прошивки\nКнопка «Тестове підключення» в налаштуваннях, насос: включення тиску, оповіщення про краплі та скидання лічильника води, очікування версії прошивки\nДодатково: імена пристроїв із програми GARDENA за допомогою власного ключа додатка, з лічильником запитів на тижневий ліміт",
 				"zh-cn": "初始版本：本地连接到 GARDENA 智能网关（水控制、灌溉控制、传感器、电源适配器、SILENO 割草机、压力泵）\n用水控制：当前浇水结束，时间表和时间表暂停（只读）\n阀门、泵和割草机的错误信息（纯文本）、重置按钮、固件更新状态\n设置中的 “测试连接” 按钮，泵：开机压力、滴水警报和计水器重置，待固件版本\n可选：通过您自己的应用程序密钥从 GARDENA 应用程序中获取设备名称，以及每周限额的请求计数器"
-			},
-			"0.0.1": {
-				"en": "Initial release: local connection to the GARDENA smart Gateway",
-				"de": "Erste Version: lokale Verbindung zum GARDENA smart Gateway",
-				"ru": "Первая версия: локальное подключение к GARDENA smart Gateway",
-				"pt": "Primeira versão: ligação local ao GARDENA smart Gateway",
-				"nl": "Eerste versie: lokale verbinding met de GARDENA smart Gateway",
-				"fr": "Première version : connexion locale à la GARDENA smart Gateway",
-				"it": "Prima versione: connessione locale al GARDENA smart Gateway",
-				"es": "Primera versión: conexión local al GARDENA smart Gateway",
-				"pl": "Pierwsza wersja: lokalne połączenie z GARDENA smart Gateway",
-				"uk": "Перша версія: локальне підключення до GARDENA smart Gateway",
-				"zh-cn": "首个版本：本地连接 GARDENA smart Gateway"
 			}
 		},
 		"titleLang": {
