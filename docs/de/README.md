@@ -14,7 +14,7 @@ Die GARDENA App funktioniert weiterhin wie gewohnt.
 
 1. **Lokale API am Gateway einschalten**
    Öffne die Webseite deines Gateways im Browser (IP-Adresse eingeben, die findest du in deinem Router), melde dich mit dem Gateway-Passwort an,
-   öffne **„Erweiterte Einstellungen“** und schalte **„Lokale API“** ein. (Braucht eine aktuelle Gateway-Firmware – fehlt der Schalter, das Gateway in der GARDENA App aktualisieren.)
+   öffne **„Erweiterte Einstellungen“** und schalte **„Lokale API“** ein. (Braucht eine aktuelle Gateway-Firmware. Updates installiert das Gateway selbst – fehlt der Schalter, das Gateway mit dem Internet verbunden lassen und später noch einmal nachsehen.)
 2. **Adapter installieren** und die Einstellungen der Instanz öffnen.
 3. **Adresse und Passwort** des Gateways eintragen, auf **„Verbindung testen“** klicken und speichern. Fertig – deine Geräte erscheinen unter `gardena-smart.0.devices`.
 
@@ -50,7 +50,7 @@ aus der GARDENA App (siehe unten).
 | `info.identify`                                     | Drücken, damit die LED des Geräts blinkt                                                             |
 | `info.resetErrors`                                  | Drücken, um die Fehlermeldungen des Geräts zu löschen (nachdem die Ursache behoben ist)              |
 | `info.firmwareUpdate` / `info.firmwareUpdateResult` | Firmware-Update läuft (z. B. `downloading`) / Ergebnis des letzten Updates                           |
-| `info.firmwareAvailable`                            | Neue Firmware liegt zur Installation bereit (leer = aktuell). Installieren in der GARDENA App        |
+| `info.firmwareAvailable`                            | Neue Firmware wartet auf die Installation (leer = aktuell)                                           |
 | `valve1.open`                                       | `true` = Ventil auf, `false` = Ventil zu. Zeigt auch den aktuellen Zustand                           |
 | `valve1.duration`                                   | Wie lange das Ventil offen bleibt, wenn du `open` auf `true` setzt (Minuten)                         |
 | `valve1.active` / `valve1.source`                   | Bewässerung läuft / wer sie gestartet hat: `manual` (Adapter, App oder Taste), `schedule` oder `off` |

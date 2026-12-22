@@ -30,7 +30,7 @@ The GARDENA app keeps working as before.
 
 1. **Switch on the local API of the gateway**
    Open the web page of your gateway in the browser (type its IP address, you find it in your router), log in with the gateway password,
-   open **"Advanced settings"** and switch on **"Local API"**. (Needs a current gateway firmware – update it in the GARDENA app if the switch is missing.)
+   open **"Advanced settings"** and switch on **"Local API"**. (Needs a current gateway firmware. The gateway installs updates by itself – if the switch is missing, keep it connected to the internet and check again later.)
 2. **Install the adapter** and open the settings of the instance.
 3. **Enter the address and the password** of the gateway, press **"Test connection"** and save. That's it – your devices appear under `gardena-smart.0.devices`.
 
@@ -66,7 +66,7 @@ the GARDENA app (see below).
 | `info.identify`                                     | Press to let the LED of the device flash                                                        |
 | `info.resetErrors`                                  | Press to clear the error messages of the device (after you fixed the cause)                     |
 | `info.firmwareUpdate` / `info.firmwareUpdateResult` | Firmware update running (e.g. `downloading`) / result of the last update                        |
-| `info.firmwareAvailable`                            | New firmware ready to install (empty = up to date). Install it in the GARDENA app               |
+| `info.firmwareAvailable`                            | New firmware waiting to be installed (empty = up to date)                                       |
 | `valve1.open`                                       | `true` = open valve, `false` = close valve. Shows the current state                             |
 | `valve1.duration`                                   | How long the valve stays open when you set `open` to `true` (minutes)                           |
 | `valve1.active` / `valve1.source`                   | Watering is running / who started it: `manual` (adapter, app or button), `schedule` or `off`    |
