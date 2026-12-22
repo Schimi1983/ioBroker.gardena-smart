@@ -5,16 +5,16 @@
     "news": {
       "0.2.1": {
         "en": "Fixed: the button `info.resetErrors` had no effect\nRaw values (expert option): the levels between `raw` and the values are now created as channels",
-        "de": "Behoben: Der Button `Info.ResetErrors` wirkte nicht\nRohwerte (Expertenoption): Die Stufen zwischen `Roh` und den Werten sind nun Kanäle",
-        "ru": "Исправлено: кнопка «Info.ResetErrors» не действовала\nНеобработанные значения (опция эксперта): уровни между «сырыми» и значениями теперь создаются в виде каналов",
-        "pt": "Fixo: o botão `info.reseTerrors` não surtiu efeito\nValores brutos (opção expert): os níveis entre `raw` e agora são criados como canais",
-        "nl": "Opgelost: de knop `Info.ResetErrors` had geen effect\nRuwe waarden (optie expert): de niveaus tussen `raw` en de waarden worden nu aangemaakt als kanalen",
-        "fr": "Corrigé : le bouton « Info.ResetErrors » n'a eu aucun effet\nValeurs brutes (option experte) : les niveaux entre « raw » et « raw » sont désormais créés en tant que canaux",
-        "it": "Risolto: il tasto «Info.resetErrors» non serviva\nValori grezzi (opzione esperta): i livelli tra `raw` e i valori sono ora creati come canali",
-        "es": "Corregido: el botón `info.ResetErrors` no surtía efecto\nValores sin procesar (opción de experto): los niveles entre «raw» y los valores se crean ahora como canales",
-        "pl": "Naprawiono: przycisk „Info.ResetErrors” nie miał wpływu\nWartości surowe (opcja eksperta): poziomy między „raw” a wartościami są teraz tworzone jako kanały",
-        "uk": "Виправлено: кнопка `info.Reseterrors` не мала ефекту\nНеоброблені значення (варіант експерта): рівні між `raw` та значеннями тепер створюються як канали",
-        "zh-cn": "修复：“info.resetErrors” 按钮没有效果\n原始值（专家选项）：`raw`和值之间的级别现在以通道形式创建"
+        "de": "Behoben: Der Knopf info.resetErrors hatte keine Wirkung\nRohwerte (Expertenoption): Die Ebenen zwischen raw und den Werten werden jetzt als Kanäle angelegt",
+        "ru": "Исправлено: кнопка info.resetErrors не действовала\nНеобработанные значения (опция для экспертов): уровни между raw и значениями теперь создаются как каналы",
+        "pt": "Corrigido: o botão info.resetErrors não tinha efeito\nValores brutos (opção para especialistas): os níveis entre raw e os valores são agora criados como canais",
+        "nl": "Opgelost: de knop info.resetErrors had geen effect\nRuwe waarden (expertoptie): de niveaus tussen raw en de waarden worden nu als kanalen aangemaakt",
+        "fr": "Corrigé : le bouton info.resetErrors n'avait aucun effet\nValeurs brutes (option expert) : les niveaux entre raw et les valeurs sont désormais créés comme canaux",
+        "it": "Corretto: il pulsante info.resetErrors non aveva effetto\nValori grezzi (opzione per esperti): i livelli tra raw e i valori vengono ora creati come canali",
+        "es": "Corregido: el botón info.resetErrors no tenía efecto\nValores sin procesar (opción para expertos): los niveles entre raw y los valores se crean ahora como canales",
+        "pl": "Naprawiono: przycisk info.resetErrors nie działał\nWartości surowe (opcja dla ekspertów): poziomy między raw a wartościami są teraz tworzone jako kanały",
+        "uk": "Виправлено: кнопка info.resetErrors не діяла\nНеоброблені значення (опція для експертів): рівні між raw і значеннями тепер створюються як канали",
+        "zh-cn": "修复：按钮 info.resetErrors 没有效果\n原始值（专家选项）：raw 与各值之间的层级现在会创建为通道"
       },
       "0.2.0": {
         "en": "Device state info.online replaced by info.unreach (true = not reachable); scripts that use info.online must be adapted\nStates that are no longer used are kept if they have custom settings (e.g. history)\nInternal errors are logged instead of stopping the adapter",
