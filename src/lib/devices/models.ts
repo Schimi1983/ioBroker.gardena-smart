@@ -97,6 +97,7 @@ export const GEN2_VALVE_ERRORS: Record<number, string> = {
 	7: 'short circuit',
 	8: 'valve switching took too long',
 	9: 'power supply too weak',
+	10: 'temperature too low',
 };
 
 /**
