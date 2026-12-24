@@ -652,8 +652,9 @@ export class DeviceManager {
 			return;
 		}
 		// Read the device value only now, right before writing it: an event that arrives later is written later.
-		const spec = this.currentSpec(dev, id);
-		if (spec?.value === sent) {
+		const value = this.currentSpec(dev, id)?.value;
+		// the pump reports its pressure as 32 bit float (2.7 as 2.700000048), all other numbers are integers
+		if ((typeof value === 'number' ? Math.round(value * 10) / 10 : value) === sent) {
 			await this.adapter.setState(id, { val: sent, ack: true });
 		}
 	}

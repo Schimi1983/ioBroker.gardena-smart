@@ -252,6 +252,17 @@ describe('DeviceManager confirmation of commands', () => {
 		assert.equal(calls.length, 4);
 	});
 
+	it('confirms an unchanged pressure that the pump reports with rounding errors', async () => {
+		const { dm, states, write } = create();
+		const id = `${PUMP}.turnOnPressure`;
+		await dm.sync(pumps());
+		await dm.applyEvent(pumpEvent({ turn_on_pressure: { vf: 2.700000048 } }));
+		await write(id, 2.7);
+		assert.deepEqual(states.get(id), { val: 2.7, ack: true });
+		await write(id, 2.8);
+		assert.deepEqual(states.get(id), { val: 2.8, ack: false });
+	});
+
 	it('waits for the event when the device value changes', async () => {
 		const { dm, states, write } = create();
 		await dm.sync(pumps());
