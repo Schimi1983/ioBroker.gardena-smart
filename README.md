@@ -133,8 +133,8 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 -->
 ### **WORK IN PROGRESS**
 
-- (Schimi1983) **BREAKING:** the adapter can no longer be installed directly from GitHub, only from the ioBroker repository or npm; updates in the admin work as before
-- (Schimi1983) **BREAKING:** corrected the roles of `pump.on`, `buttonTime`, `info.model`, `info.serial`, `info.firmware` and `cloud.connection` - only scripts or visualizations that search data points by role are affected and have to be adapted
+- (Schimi1983) The adapter can no longer be installed directly from GitHub, only from the ioBroker repository or npm; updates in the admin work as before
+- (Schimi1983) Corrected the roles of `pump.on`, `buttonTime`, `info.model`, `info.serial`, `info.firmware` and `cloud.connection` - only scripts or visualizations that search data points by role are affected and have to be adapted
 - (Schimi1983) Commands that could not be carried out or did not change anything are now confirmed with the actual value of the device
 - (Schimi1983) `duration` can also be set while the gateway is not reachable and always shows the time that is really used: at most 600 minutes (as before), the default for an invalid value
 - (Schimi1983) Fixed: an invalid `buttonTime` (e.g. a text) was sent to the device
