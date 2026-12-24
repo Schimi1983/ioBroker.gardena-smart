@@ -131,7 +131,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.0 (2026-12-24)
 
 - (Schimi1983) The adapter can no longer be installed directly from GitHub, only from the ioBroker repository or npm; updates in the admin work as before
 - (Schimi1983) Corrected the roles of `pump.on`, `buttonTime`, `info.model`, `info.serial`, `info.firmware` and `cloud.connection` - only scripts or visualizations that search data points by role are affected and have to be adapted
@@ -160,14 +160,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 ### 0.1.1 (2026-12-22)
 
 - (Schimi1983) First version on npm, contains everything listed under 0.1.0 (0.1.0 itself was not published)
-
-### 0.1.0 (2026-12-22)
-
-- (Schimi1983) Initial release: local connection to the GARDENA smart Gateway (Water Control, Irrigation Control, Sensor, Power Adapter, SILENO mowers, Pressure Pump)
-- (Schimi1983) Water Control: end of the current watering, schedules and schedule pause (read only)
-- (Schimi1983) Error messages of valves, pump and mowers as plain text, button to reset them, state of firmware updates
-- (Schimi1983) Button "Test connection" in the settings, pump: switch-on pressure, dripping alert and water counter reset, pending firmware version
-- (Schimi1983) Optional: device names from the GARDENA app via your own App Key, with request counter for the weekly limit
 
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
