@@ -50,8 +50,8 @@ class GardenaSmart extends utils.Adapter {
 			name: 'gardena-smart',
 		});
 		this.on('ready', this.onReady.bind(this));
-		this.on('stateChange', this.onStateChange.bind(this));
-		this.on('message', this.onMessage.bind(this));
+		this.on('stateChange', (id, state) => this.runAsync(this.onStateChange(id, state), 'Processing a command'));
+		this.on('message', obj => this.runAsync(this.onMessage(obj), 'Answering a message'));
 		this.on('unload', this.onUnload.bind(this));
 	}
 
@@ -217,6 +217,8 @@ class GardenaSmart extends utils.Adapter {
 			this.log.info('Request counter of the GARDENA cloud reset');
 			this.quota.reset();
 			this.cloudBlockedUntil = 0;
+			// otherwise the pause would be back after a restart
+			await this.setState('cloud.blockedUntil', null, true);
 			await this.saveQuota();
 			return;
 		}
@@ -235,9 +237,29 @@ class GardenaSmart extends utils.Adapter {
 	 * @param obj message
 	 */
 	private async onMessage(obj: ioBroker.Message): Promise<void> {
-		if (obj.command !== 'testConnection' || !obj.callback) {
+		if (!obj.callback) {
 			return;
 		}
+		let answer: { result: string } | { error: string };
+		if (obj.command === 'testConnection') {
+			try {
+				answer = await this.testSettings(obj);
+			} catch (err) {
+				answer = { error: (err as Error).message };
+			}
+		} else {
+			answer = { error: 'unknown command' };
+		}
+		this.sendTo(obj.from, obj.command, answer, obj.callback);
+	}
+
+	/**
+	 * Tests the connection with the values entered on the settings page.
+	 *
+	 * @param obj message with host, port and password
+	 * @returns text for the user
+	 */
+	private async testSettings(obj: ioBroker.Message): Promise<{ result: string } | { error: string }> {
 		const data = (obj.message ?? {}) as { host?: unknown; port?: unknown; password?: unknown };
 		const host = typeof data.host === 'string' ? data.host.trim() : '';
 		const port = Number(data.port) || 8443;
@@ -265,7 +287,7 @@ class GardenaSmart extends utils.Adapter {
 		// this.language is only set when the adapter asks for it in io-package.json, so read the system language
 		const system = await this.getForeignObjectAsync('system.config');
 		const text = testResultText(result, system?.common?.language === 'de');
-		this.sendTo(obj.from, obj.command, result.outcome === 'ok' ? { result: text } : { error: text }, obj.callback);
+		return result.outcome === 'ok' ? { result: text } : { error: text };
 	}
 
 	/** Prepares the optional cloud connection (only if App Key and App Secret are entered). */
@@ -392,10 +414,12 @@ class GardenaSmart extends utils.Adapter {
 		await this.setStateChangedAsync('cloud.quota.remaining', q.remaining, true);
 		await this.setStateChangedAsync('cloud.quota.percent', q.percent, true);
 		await this.setStateChangedAsync('cloud.quota.warning', q.warning, true);
-		if (this.cloudBlockedUntil && Date.now() >= this.cloudBlockedUntil) {
+		const blocked = Date.now() < this.cloudBlockedUntil;
+		if (!blocked) {
 			this.cloudBlockedUntil = 0;
-			await this.setStateChangedAsync('cloud.blocked', false, true);
 		}
+		// also after a restart: the pause may have ended while the adapter was not running
+		await this.setStateChangedAsync('cloud.blocked', blocked, true);
 	}
 
 	/**

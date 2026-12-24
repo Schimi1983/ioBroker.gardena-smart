@@ -131,6 +131,14 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.gar
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Commands that could not be carried out or did not change anything are now confirmed with the actual value of the device
+- (Schimi1983) `duration` can also be set while the gateway is not reachable and always shows the time that is really used: at most 600 minutes (as before), the default for an invalid value
+- (Schimi1983) Fixed: an invalid `buttonTime` (e.g. a text) was sent to the device
+- (Schimi1983) Fixed: `cloud.blocked` stayed `true` after resetting the request counter or after a restart
+- (Schimi1983) The hint that the local API of the gateway is switched off is no longer repeated in the log on every connection attempt
+
 ### 0.2.2 (2026-12-22)
 
 - (Schimi1983) The names of all objects are now translated into all languages of ioBroker
