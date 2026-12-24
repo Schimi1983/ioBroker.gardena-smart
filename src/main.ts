@@ -220,8 +220,10 @@ class GardenaSmart extends utils.Adapter {
 			await this.saveQuota();
 			return;
 		}
-		if (!this.client?.connected) {
+		// a duration is only stored in ioBroker, that works without the gateway
+		if (!this.client?.connected && !id.endsWith('.duration')) {
 			this.log.warn('Command not possible: no connection to the GARDENA smart Gateway');
+			await this.devices?.restoreState(id);
 			return;
 		}
 		await this.devices?.handleCommand(id, state);
