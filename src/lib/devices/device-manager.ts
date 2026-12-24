@@ -28,12 +28,35 @@ export const DEVICES_FOLDER = 'devices';
 const MAX_SECONDS = 36_000;
 
 /**
+ * Number written by the user. Empty values are no number (`Number('')` and `Number(null)` would be 0).
+ *
+ * @param val written value
+ * @returns the number or NaN
+ */
+function toNumber(val: ioBroker.StateValue): number {
+	return val === null || String(val).trim() === '' ? NaN : Number(val);
+}
+
+/**
+ * Minutes that are really used for a `duration` state.
+ *
+ * @param val stored or written value
+ * @param defaultMinutes used when the value is no positive number
+ */
+function usableMinutes(val: ioBroker.StateValue, defaultMinutes: number): number {
+	const minutes = typeof val === 'boolean' ? NaN : toNumber(val);
+	return minutes > 0 ? Math.min(MAX_SECONDS / 60, minutes) : defaultMinutes;
+}
+
+/**
  * Keeps the data of all devices, creates the ioBroker objects and executes commands.
  */
 export class DeviceManager {
 	private readonly devices = new Map<string, DeviceSnapshot>();
 	/** ids of objects already created/updated in this adapter run */
 	private readonly knownObjects = new Set<string>();
+	/** the gateway has reported its devices at least once */
+	private synced = false;
 
 	/**
 	 * @param adapter adapter instance
@@ -77,6 +100,8 @@ export class DeviceManager {
 			this.devices.set(id, dev);
 			await this.updateDevice(dev, true);
 		}
+		// an empty list may also mean that the gateway did not answer
+		this.synced ||= discovered.size > 0;
 	}
 
 	/**
@@ -206,6 +231,9 @@ export class DeviceManager {
 					const existing = await this.adapter.getStateAsync(id);
 					if (!existing || existing.val === null) {
 						await this.adapter.setState(id, spec.common.def as ioBroker.StateValue, true);
+					} else if (!existing.ack) {
+						// written while the adapter was not running
+						await this.storeDuration(id, existing.val);
 					}
 				}
 			}
@@ -289,20 +317,24 @@ export class DeviceManager {
 		if (parts[0] !== DEVICES_FOLDER || parts.length < 3) {
 			return;
 		}
-		const dev = this.devices.get(parts[1]);
-		if (!dev) {
-			this.adapter.log.warn(`Unknown device ${parts[1]}`);
-			return;
-		}
 		const channel = parts[2];
 		const name = parts[3] ?? '';
-		const gen1 = dev.service === 'lemonbeatd';
 
-		// adapter owned settings are only stored
+		// adapter owned settings are only stored, neither the device nor the gateway is needed for that
 		if (name === 'duration') {
-			await this.adapter.setState(id, state.val, true);
+			await this.storeDuration(id, state.val);
 			return;
 		}
+		const dev = this.devices.get(parts[1]);
+		if (!dev) {
+			this.adapter.log.warn(
+				`Unknown device ${parts[1]}, command ${parts.slice(2).join('.')} was not sent. ` +
+					'Either the adapter is still reading the devices or the device is no longer in the GARDENA app.',
+			);
+			await this.restoreState(id);
+			return;
+		}
+		const gen1 = dev.service === 'lemonbeatd';
 		// Commands to offline devices are not sent. The gateway might queue them and execute
 		// them much later (e.g. a valve opening when the device is mounted again in spring).
 		if (fieldValue(getField(dev.tree, 'connection_status', '0', 'online')) === false) {
@@ -343,9 +375,9 @@ export class DeviceManager {
 				return;
 			} else if (channel === 'pump') {
 				if (name === 'operatingMode') {
-					await this.client.write(dev.service, dev.id, 'lemonbeat/0/operating_mode', {
-						vi: Number(state.val) ? 1 : 0,
-					});
+					const mode = Number(state.val) ? 1 : 0;
+					await this.client.write(dev.service, dev.id, 'lemonbeat/0/operating_mode', { vi: mode });
+					await this.confirmUnchanged(dev, id, state, mode);
 				} else if (name === 'turnOnPressure') {
 					const bar = Math.round(Number(state.val) * 10) / 10;
 					if (!Number.isFinite(bar) || bar <= 0) {
@@ -354,6 +386,7 @@ export class DeviceManager {
 						return;
 					}
 					await this.client.write(dev.service, dev.id, 'lemonbeat/0/turn_on_pressure', { vf: bar });
+					await this.confirmUnchanged(dev, id, state, bar);
 				} else if (name === 'drippingAlert') {
 					const value = Number(state.val);
 					if (![0, 1, 2].includes(value)) {
@@ -364,6 +397,7 @@ export class DeviceManager {
 						return;
 					}
 					await this.client.write(dev.service, dev.id, 'lemonbeat/0/dripping_alert', { vi: value });
+					await this.confirmUnchanged(dev, id, state, value);
 				} else if (name === 'resetWaterCounter') {
 					await this.gen1Command(dev, GEN1_COMMAND.resetWaterCounter);
 				} else {
@@ -382,6 +416,7 @@ export class DeviceManager {
 					? `${await this.label(dev)} did not react to ${channel}.${name}. Is it in radio range and are the batteries OK?`
 					: `Command ${rel} failed: ${(err as Error).message}`,
 			);
+			await this.restore(dev, id);
 		}
 	}
 
@@ -417,8 +452,17 @@ export class DeviceManager {
 						: `Valve ${valve} of ${await this.label(dev)} closed`,
 				);
 				// the gateway confirms the new valve state with an event (ack = true)
+				await this.confirmUnchanged(dev, id, state, open);
 			} else if (name === 'buttonTime') {
-				const seconds = Math.min(MAX_SECONDS, Math.max(0, Math.round(Number(state.val) * 60)));
+				const minutes = toNumber(state.val);
+				if (Number.isNaN(minutes)) {
+					this.adapter.log.warn(
+						`Invalid button time ${String(state.val)} for valve ${valve} of ${await this.label(dev)}, please write the minutes as a number`,
+					);
+					await this.restore(dev, id);
+					return;
+				}
+				const seconds = Math.min(MAX_SECONDS, Math.max(0, Math.round(minutes * 60)));
 				if (gen1) {
 					await this.client.write(dev.service, dev.id, 'lemonbeat/0/button_config_time', { vi: seconds });
 				} else {
@@ -426,6 +470,7 @@ export class DeviceManager {
 						vi: seconds,
 					});
 				}
+				await this.confirmUnchanged(dev, id, state, Math.round(seconds / 60));
 			}
 		} catch (err) {
 			this.adapter.log.warn(`Valve ${valve} of ${await this.label(dev)}: ${(err as Error).message}`);
@@ -463,6 +508,7 @@ export class DeviceManager {
 					? `${await this.label(dev)} switched on for ${seconds / 60} min`
 					: `${await this.label(dev)} switched off`,
 			);
+			await this.confirmUnchanged(dev, id, state, on);
 		} catch (err) {
 			this.adapter.log.warn(`${await this.label(dev)}: ${(err as Error).message}`);
 			await this.restore(dev, id);
@@ -514,12 +560,46 @@ export class DeviceManager {
 
 	private async durationSeconds(durationId: string, defaultMinutes: number): Promise<number> {
 		const st = await this.adapter.getStateAsync(durationId);
-		const minutes = typeof st?.val === 'number' && st.val > 0 ? st.val : defaultMinutes;
-		return Math.min(MAX_SECONDS, Math.max(1, Math.round(minutes * 60)));
+		return Math.max(1, Math.round(usableMinutes(st?.val ?? null, defaultMinutes) * 60));
+	}
+
+	/**
+	 * Confirms a `duration` with the minutes the adapter really uses.
+	 *
+	 * @param id state id
+	 * @param val value written by the user
+	 */
+	private async storeDuration(id: string, val: ioBroker.StateValue): Promise<void> {
+		const defaultMinutes = /\.(valve\d+|pump)\.duration$/.test(id) ? 30 : 60;
+		const minutes = usableMinutes(val, defaultMinutes);
+		// a numeric text is fine and only converted
+		if (minutes !== Number(val)) {
+			const name = id.split('.').slice(-2).join('.');
+			if (Number(val) > minutes) {
+				this.adapter.log.info(`${name}: ${String(val)} min is too long, the maximum of ${minutes} min is used`);
+			} else {
+				this.adapter.log.warn(
+					`${name}: ${String(val)} is no valid time, ${minutes} min are used. Please write the minutes as a number greater than 0`,
+				);
+			}
+		}
+		await this.adapter.setState(id, minutes, true);
 	}
 
 	private async gen1Command(dev: DeviceSnapshot, command: number): Promise<void> {
 		await this.client.write('lemonbeatd', dev.id, 'lemonbeat/0/command', { vi: command });
+	}
+
+	/**
+	 * Definition and latest known value of a state.
+	 *
+	 * @param dev device
+	 * @param id full state id
+	 */
+	private currentSpec(dev: DeviceSnapshot, id: string): StateSpec | undefined {
+		const rel = id.slice(`${this.adapter.namespace}.${DEVICES_FOLDER}.${dev.id}.`.length);
+		// a new discovery replaces the snapshot, also while a command is still waiting for its answer
+		return buildDevice(this.devices.get(dev.id) ?? dev).states.find(s => s.id === rel);
 	}
 
 	/**
@@ -529,10 +609,53 @@ export class DeviceManager {
 	 * @param id full state id
 	 */
 	private async restore(dev: DeviceSnapshot, id: string): Promise<void> {
-		const rel = id.slice(`${this.adapter.namespace}.${DEVICES_FOLDER}.${dev.id}.`.length);
-		const spec = buildDevice(dev).states.find(s => s.id === rel);
+		const spec = this.currentSpec(dev, id);
 		if (spec && spec.value !== undefined) {
 			await this.adapter.setState(id, { val: spec.value, ack: true });
+		}
+	}
+
+	/**
+	 * Writes the last known value back when a command could not be sent at all.
+	 *
+	 * @param id full state id
+	 */
+	public async restoreState(id: string): Promise<void> {
+		const dev = this.devices.get(id.slice(this.adapter.namespace.length + 1).split('.')[1]);
+		if (dev) {
+			await this.restore(dev, id);
+		} else if (this.synced && (await this.adapter.getObjectAsync(id))?.common.read) {
+			// The gateway does not know the device (any more), so its value is unknown.
+			// Before the first discovery nothing is written: it sets the actual value right afterwards.
+			await this.adapter.setState(id, null, true);
+		}
+	}
+
+	/**
+	 * Confirms a successful command that did not change anything (e.g. closing a closed valve): the gateway may
+	 * not send an event then. If the device value differs, the event with the new value is still to come.
+	 *
+	 * @param dev device
+	 * @param id full state id
+	 * @param state command written by the user
+	 * @param sent value the state has after the command
+	 */
+	private async confirmUnchanged(
+		dev: DeviceSnapshot,
+		id: string,
+		state: ioBroker.State,
+		sent: boolean | number,
+	): Promise<void> {
+		const current = await this.adapter.getStateAsync(id);
+		// already confirmed by an event, or replaced by a newer command that gets its own answer
+		if (!current || current.ack || current.val !== state.val) {
+			return;
+		}
+		// Read the device value only now, right before writing it: an event that arrives later is written later.
+		const value = this.currentSpec(dev, id)?.value;
+		// the pump reports its pressure as 32 bit float (2.7 as 2.700000048), all other numbers are integers
+		if ((typeof value === 'number' ? Math.round(value * 10) / 10 : value) === sent) {
+			await this.adapter.setState(id, { val: sent, ack: true });
 		}
 	}
 }

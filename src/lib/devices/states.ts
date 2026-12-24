@@ -140,7 +140,7 @@ export function buildDevice(dev: DeviceSnapshot): { channels: ChannelSpec[]; sta
 	] as const) {
 		states.push({
 			id: `info.${id}`,
-			common: { name, type: 'string', role: 'text', read: true, write: false },
+			common: { name, type: 'string', role: `info.${id}`, read: true, write: false },
 			value: v(t, 'device', '0', res).value?.toString() ?? null,
 		});
 	}
@@ -563,7 +563,7 @@ function addGen1Valves(
 					common: {
 						name: n('Watering time when the button on the device is pressed'),
 						type: 'number',
-						role: 'level.timer',
+						role: 'level.setting.timer',
 						unit: 'min',
 						min: 0,
 						max: 600,
@@ -655,7 +655,7 @@ function addGen2Valves(t: Record<string, unknown>, channels: ChannelSpec[], stat
 				common: {
 					name: n('Watering time when the button on the device is pressed'),
 					type: 'number',
-					role: 'level.timer',
+					role: 'level.setting.timer',
 					unit: 'min',
 					min: 0,
 					max: 600,
@@ -775,7 +775,7 @@ function addPowerAdapter(t: Record<string, unknown>, channels: ChannelSpec[], st
 			role: 'level.timer',
 			unit: 'min',
 			min: 1,
-			max: 1440,
+			max: 600,
 			def: 60,
 			read: true,
 			write: true,
@@ -965,7 +965,7 @@ function addMowerStatus(
 			role: 'level.timer',
 			unit: 'min',
 			min: 1,
-			max: 1440,
+			max: 600,
 			def: 60,
 			read: true,
 			write: true,
@@ -988,7 +988,7 @@ function addPump(t: Record<string, unknown>, channels: ChannelSpec[], states: St
 		common: {
 			name: n('Pump on (true = on, false = off)'),
 			type: 'boolean',
-			role: 'switch',
+			role: 'switch.pump',
 			read: true,
 			write: true,
 		},

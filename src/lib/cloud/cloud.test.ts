@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/require-await -- fakes implement async interfaces */
-import { expect } from 'chai';
+import assert from 'node:assert/strict';
 import { CloudAuthError, CloudClient, CloudQuotaError } from './cloud-client';
 import { QuotaCounter, WEEKLY_LIMIT, WINDOW_MS } from './quota';
 
@@ -8,10 +8,10 @@ describe('QuotaCounter', () => {
 		const now = 5_000_000_000;
 		const q = new QuotaCounter(() => now, 1000);
 		q.load(JSON.stringify(Array<number>(899).fill(now - 1000)));
-		expect(q.allowsPriority('background')).to.equal(true);
+		assert.equal(q.allowsPriority('background'), true);
 		q.add();
-		expect(q.allowsPriority('background')).to.equal(false);
-		expect(q.allowsPriority('command')).to.equal(true);
+		assert.equal(q.allowsPriority('background'), false);
+		assert.equal(q.allowsPriority('command'), true);
 	});
 
 	it('counts requests in a rolling 7 day window', () => {
@@ -20,28 +20,28 @@ describe('QuotaCounter', () => {
 		q.add();
 		now += 1000;
 		q.add();
-		expect(q.summary().used).to.equal(2);
-		expect(q.summary().remaining).to.equal(WEEKLY_LIMIT - 2);
+		assert.equal(q.summary().used, 2);
+		assert.equal(q.summary().remaining, WEEKLY_LIMIT - 2);
 		now += WINDOW_MS - 500;
-		expect(q.summary().used).to.equal(1);
+		assert.equal(q.summary().used, 1);
 		now += 1000;
-		expect(q.summary().used).to.equal(0);
+		assert.equal(q.summary().used, 0);
 	});
 
 	it('restores from JSON, ignores garbage and warns at 80 %', () => {
 		const now = 5_000_000_000;
 		const q = new QuotaCounter(() => now);
 		q.load('not json');
-		expect(q.summary().used).to.equal(0);
+		assert.equal(q.summary().used, 0);
 		q.load(JSON.stringify([...Array<number>(800).fill(now - 1000), 'x', now - WINDOW_MS - 1]));
 		const s = q.summary();
-		expect(s.used).to.equal(800);
-		expect(s.percent).to.equal(80);
-		expect(s.warning).to.equal(true);
-		expect(q.allows(200)).to.equal(true);
-		expect(q.allows(201)).to.equal(false);
+		assert.equal(s.used, 800);
+		assert.equal(s.percent, 80);
+		assert.equal(s.warning, true);
+		assert.equal(q.allows(200), true);
+		assert.equal(q.allows(201), false);
 		q.reset();
-		expect(q.summary().used).to.equal(0);
+		assert.equal(q.summary().used, 0);
 	});
 });
 
@@ -77,18 +77,18 @@ describe('CloudClient', () => {
 			fetchFn: (async (url: string, init?: RequestInit) => {
 				calls.push(`${init?.method} ${url}`);
 				if (url.includes('oauth2/token')) {
-					expect(init?.body as string).to.include('grant_type=client_credentials');
+					assert.ok((init?.body as string).includes('grant_type=client_credentials'));
 					return response(200, { access_token: 'tok', expires_in: 3600 });
 				}
-				expect((init?.headers as Record<string, string>)['X-Api-Key']).to.equal('key');
-				expect((init?.headers as Record<string, string>).Authorization).to.equal('Bearer tok');
+				assert.equal((init?.headers as Record<string, string>)['X-Api-Key'], 'key');
+				assert.equal((init?.headers as Record<string, string>).Authorization, 'Bearer tok');
 				return url.endsWith('/locations')
 					? response(200, { data: [{ id: 'loc1', type: 'LOCATION' }] })
 					: response(200, location);
 			}) as typeof fetch,
 		});
 		const devices = await client.listDevices();
-		expect(devices).to.deep.equal([
+		assert.deepEqual(devices, [
 			{
 				id: 'd1',
 				name: 'Vorgarten',
@@ -98,8 +98,8 @@ describe('CloudClient', () => {
 			},
 		]);
 		await client.listDevices();
-		expect(calls.filter(c => c.includes('oauth2')).length).to.equal(1);
-		expect(quota.summary().used).to.equal(4);
+		assert.equal(calls.filter(c => c.includes('oauth2')).length, 1);
+		assert.equal(quota.summary().used, 4);
 	});
 
 	it('reports wrong credentials and rate limits', async () => {
@@ -110,8 +110,8 @@ describe('CloudClient', () => {
 			fetchFn: async () => response(401, {}),
 		});
 		await bad.listDevices().then(
-			() => expect.fail('should fail'),
-			err => expect(err).to.be.instanceOf(CloudAuthError),
+			() => assert.fail('should fail'),
+			err => assert.ok(err instanceof CloudAuthError),
 		);
 
 		const limited = new CloudClient({
@@ -124,10 +124,10 @@ describe('CloudClient', () => {
 					: response(429, {}, { 'Retry-After': '120' })) as unknown as typeof fetch,
 		});
 		await limited.listDevices().then(
-			() => expect.fail('should fail'),
+			() => assert.fail('should fail'),
 			err => {
-				expect(err).to.be.instanceOf(CloudQuotaError);
-				expect((err as CloudQuotaError).retryAfterMs).to.equal(120_000);
+				assert.ok(err instanceof CloudQuotaError);
+				assert.equal(err.retryAfterMs, 120_000);
 			},
 		);
 	});
@@ -145,7 +145,7 @@ describe('CloudClient', () => {
 				return response(200, {});
 			},
 		});
-		await client.listDevices().catch(err => expect(err).to.be.instanceOf(CloudQuotaError));
-		expect(fetched).to.equal(false);
+		await client.listDevices().catch(err => assert.ok(err instanceof CloudQuotaError));
+		assert.equal(fetched, false);
 	});
 });

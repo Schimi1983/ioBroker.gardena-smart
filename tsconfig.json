@@ -20,7 +20,7 @@
 		"resolveJsonModule": true,
 
 		// node types plus the test runner types for the *.test.ts files
-		"types": ["node", "mocha", "chai", "sinon-chai", "chai-as-promised"],
+		"types": ["node", "mocha"],
 
 		// If you want to disable the stricter type checks (not recommended), uncomment the following line
 		// "strict": false,

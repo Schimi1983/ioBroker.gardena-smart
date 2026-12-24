@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import assert from 'node:assert/strict';
 import { MODEL_KINDS } from './models';
 import {
 	DEVICE_COMMANDS,
@@ -45,21 +45,24 @@ function waterControl1(timer: number): DeviceSnapshot {
 describe('device states', () => {
 	it('builds a Gen1 Water Control', () => {
 		const dev = waterControl1(0);
-		expect(deviceName(dev)).to.equal('Water Control 00012345');
+		assert.equal(deviceName(dev), 'Water Control 00012345');
 		const { channels, states } = buildDevice(dev);
 		const byId = Object.fromEntries(states.map(s => [s.id, s]));
-		expect(channels.map(c => c.id)).to.deep.equal(['info', 'valve1']);
-		expect(byId['info.unreach'].value).to.equal(false);
-		expect(byId['info.battery'].value).to.equal(86);
-		expect(byId['info.battery'].common.role).to.equal('value.battery');
-		expect(byId['info.temperature'].common.unit).to.equal('°C');
-		expect(byId['info.frostWarning'].value).to.equal(false);
-		expect(byId['valve1.open'].value).to.equal(false);
-		expect(byId['valve1.open'].common.role).to.equal('switch');
-		expect(byId['valve1.source'].value).to.equal('off');
-		expect(byId['valve1.buttonTime'].value).to.equal(30);
-		expect(byId['valve1.duration'].value).to.equal(undefined);
-		expect(byId['valve1.open'].ts).to.equal(1700000000000);
+		assert.deepEqual(
+			channels.map(c => c.id),
+			['info', 'valve1'],
+		);
+		assert.equal(byId['info.unreach'].value, false);
+		assert.equal(byId['info.battery'].value, 86);
+		assert.equal(byId['info.battery'].common.role, 'value.battery');
+		assert.equal(byId['info.temperature'].common.unit, '°C');
+		assert.equal(byId['info.frostWarning'].value, false);
+		assert.equal(byId['valve1.open'].value, false);
+		assert.equal(byId['valve1.open'].common.role, 'switch');
+		assert.equal(byId['valve1.source'].value, 'off');
+		assert.equal(byId['valve1.buttonTime'].value, 30);
+		assert.equal(byId['valve1.duration'].value, undefined);
+		assert.equal(byId['valve1.open'].ts, 1700000000000);
 	});
 
 	it('shows valve errors and firmware updates as plain text and offers a reset', () => {
@@ -68,28 +71,26 @@ describe('device states', () => {
 		dev.tree.firmware_update = { 0: { state: f({ vi: 1 }), update_result: f({ vi: 8 }) } };
 		const byId = Object.fromEntries(buildDevice(dev).states.map(s => [s.id, s]));
 		const error = byId['valve1.error'];
-		expect(error.value).to.equal(2);
-		expect((error.common.states as Record<number, string>)[2]).to.equal('frost prevents starting');
-		expect(byId['info.resetErrors'].common.role).to.equal('button');
-		expect(byId['info.firmwareUpdate'].value).to.equal(1);
-		expect((byId['info.firmwareUpdate'].common.states as Record<number, string>)[1]).to.equal('downloading');
-		expect((byId['info.firmwareUpdateResult'].common.states as Record<number, string>)[8]).to.equal(
-			'update failed',
-		);
+		assert.equal(error.value, 2);
+		assert.equal((error.common.states as Record<number, string>)[2], 'frost prevents starting');
+		assert.equal(byId['info.resetErrors'].common.role, 'button');
+		assert.equal(byId['info.firmwareUpdate'].value, 1);
+		assert.equal((byId['info.firmwareUpdate'].common.states as Record<number, string>)[1], 'downloading');
+		assert.equal((byId['info.firmwareUpdateResult'].common.states as Record<number, string>)[8], 'update failed');
 	});
 
 	it('has no firmware update states when the device does not report them', () => {
 		const ids = buildDevice(waterControl1(0)).states.map(s => s.id);
-		expect(ids).to.not.include('info.firmwareUpdate');
-		expect(ids).to.not.include('info.firmwareUpdateResult');
+		assert.ok(!ids.includes('info.firmwareUpdate'));
+		assert.ok(!ids.includes('info.firmwareUpdateResult'));
 	});
 
 	it('detects manual and scheduled watering', () => {
 		const manual = Object.fromEntries(buildDevice(waterControl1(600)).states.map(s => [s.id, s.value]));
-		expect(manual['valve1.open']).to.equal(true);
-		expect(manual['valve1.source']).to.equal('manual');
+		assert.equal(manual['valve1.open'], true);
+		assert.equal(manual['valve1.source'], 'manual');
 		const scheduled = Object.fromEntries(buildDevice(waterControl1(-600)).states.map(s => [s.id, s.value]));
-		expect(scheduled['valve1.source']).to.equal('schedule');
+		assert.equal(scheduled['valve1.source'], 'schedule');
 	});
 
 	it('builds a Gen2 Water Control with actuator instances', () => {
@@ -112,14 +113,17 @@ describe('device states', () => {
 				},
 			},
 		};
-		expect(deviceName(dev)).to.equal('Hochbeet');
-		const byId = Object.fromEntries(buildDevice(dev).states.map(s => [s.id, s.value]));
-		expect(byId['valve1.open']).to.equal(true);
-		expect(byId['valve1.state']).to.equal(2);
-		expect(byId['valve1.buttonTime']).to.equal(10);
-		expect(byId['info.signal']).to.equal(50);
-		expect(byId['info.temperature']).to.equal(3.3);
-		expect(byId['info.frostWarning']).to.equal(true);
+		assert.equal(deviceName(dev), 'Hochbeet');
+		const { states } = buildDevice(dev);
+		const byId = Object.fromEntries(states.map(s => [s.id, s.value]));
+		assert.equal(byId['valve1.open'], true);
+		assert.equal(byId['valve1.state'], 2);
+		assert.equal(byId['valve1.buttonTime'], 10);
+		assert.equal(states.find(s => s.id === 'valve1.buttonTime')?.common.role, 'level.setting.timer');
+		assert.equal(states.find(s => s.id === 'valve1.duration')?.common.role, 'level.timer');
+		assert.equal(byId['info.signal'], 50);
+		assert.equal(byId['info.temperature'], 3.3);
+		assert.equal(byId['info.frostWarning'], true);
 	});
 
 	it('shows Gen2 valve and mower errors as plain text', () => {
@@ -130,8 +134,8 @@ describe('device states', () => {
 			tree: { actuator: { 0: { state: f({ vi: 0 }), error: f({ vi: 7 }) } } },
 		};
 		const valve = buildDevice(wc2).states.find(s => s.id === 'valve1.error');
-		expect(valve?.value).to.equal(7);
-		expect((valve?.common.states as Record<number, string>)[7]).to.equal('short circuit');
+		assert.equal(valve?.value, 7);
+		assert.equal((valve?.common.states as Record<number, string>)[7], 'short circuit');
 
 		const mower2: DeviceSnapshot = {
 			id: 'M2',
@@ -140,9 +144,9 @@ describe('device states', () => {
 			tree: { mower_app: { 0: { activity: f({ vi: 0 }), state: f({ vi: 0 }), error: f({ vi: 9 }) } } },
 		};
 		const error = buildDevice(mower2).states.find(s => s.id === 'mower.error');
-		expect(error?.value).to.equal(9);
-		expect((error?.common.states as Record<number, string>)[9]).to.equal('trapped');
-		expect((error?.common.states as Record<number, string>)[161]).to.equal('no charging station signal');
+		assert.equal(error?.value, 9);
+		assert.equal((error?.common.states as Record<number, string>)[9], 'trapped');
+		assert.equal((error?.common.states as Record<number, string>)[161], 'no charging station signal');
 
 		const mower1: DeviceSnapshot = {
 			id: 'M1',
@@ -151,7 +155,7 @@ describe('device states', () => {
 			tree: { lemonbeat: { 0: { status: f({ vi: 0 }), last_error_code: f({ vi: 2 }) } } },
 		};
 		const last = buildDevice(mower1).states.find(s => s.id === 'mower.lastErrorCode');
-		expect((last?.common.states as Record<number, string>)[2]).to.equal('no loop signal');
+		assert.equal((last?.common.states as Record<number, string>)[2], 'no loop signal');
 	});
 
 	it('builds a Gen1 Sensor', () => {
@@ -171,25 +175,28 @@ describe('device states', () => {
 			},
 		};
 		const byId = Object.fromEntries(buildDevice(dev).states.map(s => [s.id, s]));
-		expect(byId['sensor.soilMoisture'].value).to.equal(42);
-		expect(byId['sensor.soilMoisture'].common.role).to.equal('value.humidity');
-		expect(byId['sensor.light'].common.role).to.equal('value.brightness');
-		expect(byId['sensor.measure'].common.role).to.equal('button');
+		assert.equal(byId['sensor.soilMoisture'].value, 42);
+		assert.equal(byId['sensor.soilMoisture'].common.role, 'value.humidity');
+		assert.equal(byId['sensor.light'].common.role, 'value.brightness');
+		assert.equal(byId['sensor.measure'].common.role, 'button');
 	});
 
 	it('creates raw states with safe ids', () => {
 		const raw = buildRawStates(waterControl1(0));
 		const ids = raw.map(r => r.id);
-		expect(ids).to.include('raw.lemonbeat.0.battery_level');
-		expect(ids.every(id => /^[A-Za-z0-9_.-]+$/.test(id))).to.equal(true);
+		assert.ok(ids.includes('raw.lemonbeat.0.battery_level'));
+		assert.equal(
+			ids.every(id => /^[A-Za-z0-9_.-]+$/.test(id)),
+			true,
+		);
 	});
 });
 
 describe('wateringEnd', () => {
 	it('adds the remaining seconds to the time stamp', () => {
-		expect(wateringEnd(57, 1_795_458_351_000)).to.equal(1_795_458_408_000);
-		expect(wateringEnd(0, 1_795_458_351_000)).to.equal(0);
-		expect(wateringEnd(null, 1_795_458_351_000)).to.equal(null);
+		assert.equal(wateringEnd(57, 1_795_458_351_000), 1_795_458_408_000);
+		assert.equal(wateringEnd(0, 1_795_458_351_000), 0);
+		assert.equal(wateringEnd(null, 1_795_458_351_000), null);
 	});
 });
 
@@ -214,29 +221,33 @@ describe('pump settings', () => {
 			},
 		};
 		const byId = Object.fromEntries(buildDevice(dev).states.map(s => [s.id, s]));
-		expect(byId['pump.turnOnPressure'].value).to.equal(2.5);
-		expect(byId['pump.turnOnPressure'].common.write).to.equal(true);
-		expect(byId['pump.turnOnPressure'].common.unit).to.equal('bar');
-		expect(byId['pump.drippingAlert'].value).to.equal(1);
-		expect((byId['pump.drippingAlert'].common.states as Record<number, string>)[1]).to.equal('2 min');
-		expect(byId['pump.resetWaterCounter'].common.role).to.equal('button');
+		assert.equal(byId['pump.turnOnPressure'].value, 2.5);
+		assert.equal(byId['pump.turnOnPressure'].common.write, true);
+		assert.equal(byId['pump.turnOnPressure'].common.unit, 'bar');
+		assert.equal(byId['pump.drippingAlert'].value, 1);
+		assert.equal((byId['pump.drippingAlert'].common.states as Record<number, string>)[1], '2 min');
+		assert.equal(byId['pump.resetWaterCounter'].common.role, 'button');
 	});
 });
 
 describe('firmwareVersion', () => {
 	it('extracts the version of the pending package', () => {
-		expect(firmwareVersion('GARDENA_SwPkg_WC_1.2_xyz')).to.equal('1.2');
-		expect(firmwareVersion('sileno-gen2-1.3.2+0')).to.equal('1.3.2');
-		expect(firmwareVersion('')).to.equal('');
-		expect(firmwareVersion(null)).to.equal('');
+		assert.equal(firmwareVersion('GARDENA_SwPkg_WC_1.2_xyz'), '1.2');
+		assert.equal(firmwareVersion('sileno-gen2-1.3.2+0'), '1.3.2');
+		assert.equal(firmwareVersion(''), '');
+		assert.equal(firmwareVersion(null), '');
 	});
 
 	it('creates info.firmwareAvailable only when the device reports it', () => {
 		const dev = waterControl1(0);
-		expect(buildDevice(dev).states.map(s => s.id)).to.not.include('info.firmwareAvailable');
+		assert.ok(
+			!buildDevice(dev)
+				.states.map(s => s.id)
+				.includes('info.firmwareAvailable'),
+		);
 		dev.tree.firmware_update = { 0: { pkg_version: f({ vs: '' }) } };
 		const state = buildDevice(dev).states.find(s => s.id === 'info.firmwareAvailable');
-		expect(state?.value).to.equal('');
+		assert.equal(state?.value, '');
 	});
 
 	/** Tree that contains every resource, so that all optional states are built. */
@@ -257,7 +268,7 @@ describe('firmwareVersion', () => {
 				}
 			}
 		}
-		expect([...writable].sort()).to.deep.equal([...DEVICE_COMMANDS].sort());
+		assert.deepEqual([...writable].sort(), [...DEVICE_COMMANDS].sort());
 	});
 
 	it('names all objects in every language of ioBroker', () => {
@@ -269,8 +280,8 @@ describe('firmwareVersion', () => {
 				...channels.map(c => [c.id, c.name] as const),
 				...states.map(s => [s.id, s.common.name] as const),
 			]) {
-				expect(Object.keys(name).sort(), `${kind} ${id}`).to.deep.equal(languages);
-				expect(Object.values(name).every(Boolean), `${kind} ${id}: empty name`).to.equal(true);
+				assert.deepEqual(Object.keys(name).sort(), languages, `${kind} ${id}`);
+				assert.equal(Object.values(name).every(Boolean), true, `${kind} ${id}: empty name`);
 			}
 		}
 	});
@@ -280,7 +291,7 @@ describe('firmwareVersion', () => {
 			const service = /2$/.test(kind) && kind !== 'sensor2' ? 'lwm2mserver' : 'lemonbeatd';
 			const { channels, states } = buildDevice({ id: 'X', kind, service, tree: fullTree() });
 			const ids = states.map(s => s.id.toLowerCase());
-			expect(new Set(ids).size, `${kind}: duplicate ids`).to.equal(ids.length);
+			assert.equal(new Set(ids).size, ids.length, `${kind}: duplicate ids`);
 			for (const { id, common } of states) {
 				const actual = [common.type, !!common.read, !!common.write].join();
 				const expected: Record<string, string> = {
@@ -292,15 +303,36 @@ describe('firmwareVersion', () => {
 				};
 				const want = expected[common.role.split('.')[0]];
 				if (want) {
-					expect(actual, `${kind} ${id} (${common.role})`).to.equal(want);
+					assert.equal(actual, want, `${kind} ${id} (${common.role})`);
 				}
 				if (id.includes('.')) {
-					expect(
-						channels.map(c => c.id),
-						`${kind} ${id}`,
-					).to.include(id.split('.')[0]);
+					assert.ok(channels.map(c => c.id).includes(id.split('.')[0]), `${kind} ${id}`);
 				}
 			}
 		}
+	});
+
+	it('uses the detailed roles for device data, pump and button time', () => {
+		const expected: Record<string, string> = {
+			'info.model': 'info.model',
+			'info.serial': 'info.serial',
+			'info.firmware': 'info.firmware',
+			'pump.on': 'switch.pump',
+			// a setting of the device, only "duration" is the timer of the channel
+			'valve1.buttonTime': 'level.setting.timer',
+			'valve1.duration': 'level.timer',
+		};
+		const found = new Set<string>();
+		for (const kind of kinds) {
+			const service = /2$/.test(kind) && kind !== 'sensor2' ? 'lwm2mserver' : 'lemonbeatd';
+			const { states } = buildDevice({ id: 'X', kind, service, tree: fullTree() });
+			for (const { id, common } of states) {
+				if (expected[id]) {
+					assert.equal(common.role, expected[id], `${kind} ${id}`);
+					found.add(id);
+				}
+			}
+		}
+		assert.deepEqual([...found].sort(), Object.keys(expected).sort());
 	});
 });

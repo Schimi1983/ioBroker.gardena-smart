@@ -108,6 +108,7 @@
     "readme": "https://github.com/Schimi1983/ioBroker.gardena-smart/blob/main/README.md",
     "loglevel": "info",
     "tier": 3,
+    "nogit": true,
     "mode": "daemon",
     "type": "garden",
     "compact": true,
@@ -356,7 +357,7 @@
         "read": true,
         "write": false,
         "type": "boolean",
-        "role": "indicator.connected",
+        "role": "indicator",
         "def": false
       },
       "native": {}
