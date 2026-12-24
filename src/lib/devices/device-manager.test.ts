@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/require-await -- fakes implement async interfaces */
-import { expect } from 'chai';
+import assert from 'node:assert/strict';
 import type { GatewayClient } from '../local/gateway-client';
 import { DeviceManager, serialFromDeviceId } from './device-manager';
 
@@ -92,7 +92,7 @@ describe('DeviceManager commands', () => {
 		await dm.handleCommand('gardena-smart.0.devices.IC1.valve3.duration', cmd(12));
 		await dm.handleCommand('gardena-smart.0.devices.IC1.valve3.open', cmd(true));
 		await dm.handleCommand('gardena-smart.0.devices.IC1.closeAll', cmd(true));
-		expect(calls).to.deep.equal([
+		assert.deepEqual(calls, [
 			{ op: 'write', device: 'IC1', path: 'lemonbeat/0/watering_timer_3', payload: { vi: 720 } },
 			{ op: 'write', device: 'IC1', path: 'lemonbeat/0/command', payload: { vi: 22 } },
 		]);
@@ -103,7 +103,7 @@ describe('DeviceManager commands', () => {
 			WC1: { service: 'lemonbeatd', tree: { ...online, device: { 0: { model_number: { vs: '18869' } } } } },
 		});
 		await dm.handleCommand('gardena-smart.0.devices.WC1.info.resetErrors', cmd(true));
-		expect(calls).to.deep.equal([{ op: 'write', device: 'WC1', path: 'lemonbeat/0/command', payload: { vi: 36 } }]);
+		assert.deepEqual(calls, [{ op: 'write', device: 'WC1', path: 'lemonbeat/0/command', payload: { vi: 36 } }]);
 	});
 
 	it('starts and stops a Gen2 valve with the WebSocket command source', async () => {
@@ -119,13 +119,13 @@ describe('DeviceManager commands', () => {
 		});
 		await dm.handleCommand('gardena-smart.0.devices.WC2.valve1.open', cmd(true));
 		await dm.handleCommand('gardena-smart.0.devices.WC2.valve1.open', cmd(false));
-		expect(calls[0]).to.deep.equal({
+		assert.deepEqual(calls[0], {
 			op: 'execute',
 			device: 'WC2',
 			path: 'actuator/0/start',
 			payload: { as: ["0='18',1='1800'"] },
 		});
-		expect(calls[1]).to.deep.equal({
+		assert.deepEqual(calls[1], {
 			op: 'execute',
 			device: 'WC2',
 			path: 'actuator/0/stop',
@@ -144,8 +144,11 @@ describe('DeviceManager commands', () => {
 			},
 		});
 		await dm.handleCommand('gardena-smart.0.devices.WC1.valve1.open', cmd(true));
-		expect(calls).to.deep.equal([]);
-		expect(logs.some(l => l.includes('offline'))).to.equal(true);
+		assert.deepEqual(calls, []);
+		assert.equal(
+			logs.some(l => l.includes('offline')),
+			true,
+		);
 	});
 
 	it('starts a LONA mower and parks a Gen1 mower until further notice', async () => {
@@ -162,11 +165,9 @@ describe('DeviceManager commands', () => {
 		await dm.handleCommand('gardena-smart.0.devices.M1.mower.duration', cmd(2));
 		await dm.handleCommand('gardena-smart.0.devices.M1.mower.start', cmd(true));
 		await dm.handleCommand('gardena-smart.0.devices.M1.mower.parkUntilFurtherNotice', cmd(true));
-		expect(calls[0].path).to.equal('lemonbeat/0/mower_timer_with_distance');
-		expect(Buffer.from((calls[0].payload as any).vo, 'base64')).to.deep.equal(Buffer.from([0, 0, 0, 0, 0, 120]));
-		expect(Buffer.from((calls[1].payload as any).vo, 'base64')).to.deep.equal(
-			Buffer.from([0xfa, 0x07, 12, 31, 22, 0]),
-		);
+		assert.equal(calls[0].path, 'lemonbeat/0/mower_timer_with_distance');
+		assert.deepEqual(Buffer.from((calls[0].payload as any).vo, 'base64'), Buffer.from([0, 0, 0, 0, 0, 120]));
+		assert.deepEqual(Buffer.from((calls[1].payload as any).vo, 'base64'), Buffer.from([0xfa, 0x07, 12, 31, 22, 0]));
 	});
 });
 
@@ -195,18 +196,18 @@ describe('DeviceManager names from the cloud', () => {
 			['111', 'Vorgarten'],
 			['222', 'Terrasse'],
 		]);
-		expect(await dm.applyNames(names)).to.equal(1);
-		expect((await adapter.getObjectAsync('devices.A'))?.common.name).to.equal('Vorgarten');
-		expect((await adapter.getObjectAsync('devices.B'))?.common.name).to.equal('Mein Name');
-		expect(await dm.applyNames(names)).to.equal(0);
+		assert.equal(await dm.applyNames(names), 1);
+		assert.equal((await adapter.getObjectAsync('devices.A'))?.common.name, 'Vorgarten');
+		assert.equal((await adapter.getObjectAsync('devices.B'))?.common.name, 'Mein Name');
+		assert.equal(await dm.applyNames(names), 0);
 	});
 });
 
 describe('serialFromDeviceId', () => {
 	it('decodes the serial number from the SGTIN-96 device id', () => {
-		expect(serialFromDeviceId('3034F8EE90126D400003C557')).to.equal('00247127');
-		expect(serialFromDeviceId('3034F8EE9012980000057BA5')).to.equal('00359333');
-		expect(serialFromDeviceId('not-an-epc')).to.equal(null);
+		assert.equal(serialFromDeviceId('3034F8EE90126D400003C557'), '00247127');
+		assert.equal(serialFromDeviceId('3034F8EE9012980000057BA5'), '00359333');
+		assert.equal(serialFromDeviceId('not-an-epc'), null);
 	});
 });
 
@@ -228,6 +229,6 @@ describe('DeviceManager cleanup', () => {
 				],
 			]),
 		);
-		expect(await adapter.getObjectAsync('devices.A.valve1.pauseSchedule')).to.equal(null);
+		assert.equal(await adapter.getObjectAsync('devices.A.valve1.pauseSchedule'), null);
 	});
 });
