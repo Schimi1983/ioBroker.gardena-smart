@@ -40,6 +40,7 @@ class CloudQuotaError extends Error {
     super(message);
     this.retryAfterMs = retryAfterMs;
   }
+  retryAfterMs;
 }
 class CloudClient {
   /**
@@ -47,10 +48,10 @@ class CloudClient {
    */
   constructor(options) {
     this.options = options;
-    var _a, _b;
-    this.fetchFn = (_a = options.fetchFn) != null ? _a : fetch;
-    this.now = (_b = options.now) != null ? _b : Date.now;
+    this.fetchFn = options.fetchFn ?? fetch;
+    this.now = options.now ?? Date.now;
   }
+  options;
   token;
   tokenValidUntil = 0;
   fetchFn;
@@ -62,23 +63,21 @@ class CloudClient {
    * @returns devices with their names from the GARDENA app
    */
   async listDevices(priority = "background") {
-    var _a, _b, _c, _d, _e, _f;
     const locations = await this.get("/locations", priority);
     const result = [];
-    for (const loc of (_a = locations.data) != null ? _a : []) {
-      if (!(loc == null ? void 0 : loc.id)) {
+    for (const loc of locations.data ?? []) {
+      if (!loc?.id) {
         continue;
       }
       const detail = await this.get(`/locations/${encodeURIComponent(loc.id)}`, priority);
-      const locationName = (_d = (_c = (_b = detail.data) == null ? void 0 : _b.attributes) == null ? void 0 : _c.name) != null ? _d : "";
-      for (const item of (_e = detail.included) != null ? _e : []) {
-        if ((item == null ? void 0 : item.type) !== "COMMON" || !item.id) {
+      const locationName = detail.data?.attributes?.name ?? "";
+      for (const item of detail.included ?? []) {
+        if (item?.type !== "COMMON" || !item.id) {
           continue;
         }
-        const attr = (_f = item.attributes) != null ? _f : {};
+        const attr = item.attributes ?? {};
         const text = (key) => {
-          var _a2;
-          const value = (_a2 = attr[key]) == null ? void 0 : _a2.value;
+          const value = attr[key]?.value;
           return typeof value === "string" ? value.trim() : "";
         };
         result.push({
@@ -98,7 +97,6 @@ class CloudClient {
     this.tokenValidUntil = 0;
   }
   async get(path, priority) {
-    var _a, _b;
     if (!this.options.quota.allowsPriority(priority)) {
       throw new CloudQuotaError(
         priority === "background" ? "Weekly limit of the GARDENA cloud almost reached, automatic requests paused (reserve for commands)" : "Weekly limit of the GARDENA cloud reached (counted by the adapter)",
@@ -107,7 +105,7 @@ class CloudClient {
     }
     const token = await this.getToken();
     this.options.quota.add();
-    (_b = (_a = this.options).onRequest) == null ? void 0 : _b.call(_a);
+    this.options.onRequest?.();
     const res = await this.request(`${API_URL}${path}`, {
       method: "GET",
       headers: {

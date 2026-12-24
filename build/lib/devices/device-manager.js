@@ -48,6 +48,9 @@ class DeviceManager {
     this.client = client;
     this.rawStates = rawStates;
   }
+  adapter;
+  client;
+  rawStates;
   devices = /* @__PURE__ */ new Map();
   /** ids of objects already created/updated in this adapter run */
   knownObjects = /* @__PURE__ */ new Set();
@@ -61,15 +64,14 @@ class DeviceManager {
    * @param discovered devices reported by the gateway
    */
   async sync(discovered) {
-    var _a, _b, _c, _d, _e;
     await this.ensureObject(DEVICES_FOLDER, {
       type: "folder",
       common: { name: (0, import_names.translatedName)("Devices") },
       native: {}
     });
     for (const [id, { service, tree }] of discovered) {
-      const modelNumber = String((_d = (_c = (_b = (_a = tree == null ? void 0 : tree.device) == null ? void 0 : _a["0"]) == null ? void 0 : _b.model_number) == null ? void 0 : _c.vs) != null ? _d : "");
-      const kind = (_e = import_models.MODEL_KINDS[modelNumber]) != null ? _e : "unknown";
+      const modelNumber = String(tree?.device?.["0"]?.model_number?.vs ?? "");
+      const kind = import_models.MODEL_KINDS[modelNumber] ?? "unknown";
       if (kind === "unknown") {
         this.adapter.log.info(
           `Device ${id} with model number ${modelNumber || "?"} is not supported yet, only general information is shown. Please open an issue on GitHub with the "raw" values (enable "raw values" in the settings).`
@@ -111,17 +113,16 @@ class DeviceManager {
    * @returns number of devices renamed
    */
   async applyNames(namesBySerial) {
-    var _a, _b, _c;
     let renamed = 0;
     for (const dev of this.devices.values()) {
       const serial = (0, import_protocol2.fieldValue)((0, import_protocol2.getField)(dev.tree, "device", "0", "serial_number"));
-      const name = (_b = serial !== null ? namesBySerial.get(String(serial)) : void 0) != null ? _b : namesBySerial.get((_a = serialFromDeviceId(dev.id)) != null ? _a : "");
+      const name = (serial !== null ? namesBySerial.get(String(serial)) : void 0) ?? namesBySerial.get(serialFromDeviceId(dev.id) ?? "");
       if (!name) {
         continue;
       }
       const id = `${DEVICES_FOLDER}.${dev.id}`;
       const obj = await this.adapter.getObjectAsync(id);
-      const current = (_c = obj == null ? void 0 : obj.common) == null ? void 0 : _c.name;
+      const current = obj?.common?.name;
       if (current === name) {
         continue;
       }
@@ -140,14 +141,13 @@ class DeviceManager {
    * @returns display name
    */
   async label(dev) {
-    var _a, _b, _c;
     const obj = await this.adapter.getObjectAsync(`${DEVICES_FOLDER}.${dev.id}`);
-    const name = (_a = obj == null ? void 0 : obj.common) == null ? void 0 : _a.name;
+    const name = obj?.common?.name;
     if (typeof name === "string" && name) {
       return name;
     }
     if (name && typeof name === "object") {
-      return (_c = (_b = name.de) != null ? _b : name.en) != null ? _c : (0, import_states.deviceName)(dev);
+      return name.de ?? name.en ?? (0, import_states.deviceName)(dev);
     }
     return (0, import_states.deviceName)(dev);
   }
@@ -224,7 +224,6 @@ class DeviceManager {
    * @param wanted relative ids of all states that should exist
    */
   async removeObsolete(base, wanted) {
-    var _a, _b;
     const prefix = `${this.adapter.namespace}.${base}.`;
     const view = await this.adapter.getObjectViewAsync("system", "state", {
       startkey: prefix,
@@ -236,12 +235,12 @@ class DeviceManager {
       if (wanted.has(rel) || this.rawStates && rel.startsWith(`${base}.raw.`)) {
         continue;
       }
-      const custom = (_b = (_a = row.value) == null ? void 0 : _a.common) == null ? void 0 : _b.custom;
+      const custom = row.value?.common?.custom;
       if (custom && Object.keys(custom).length) {
         this.adapter.log.warn(
           `State ${rel} is no longer used, but kept because it has custom settings (e.g. history). Delete it manually if not needed.`
         );
-        keptRaw || (keptRaw = rel.startsWith(`${base}.raw.`));
+        keptRaw ||= rel.startsWith(`${base}.raw.`);
         continue;
       }
       await this.adapter.delObjectAsync(rel);
@@ -275,7 +274,6 @@ class DeviceManager {
    * @param state new state (ack = false)
    */
   async handleCommand(id, state) {
-    var _a;
     const rel = id.slice(this.adapter.namespace.length + 1);
     const parts = rel.split(".");
     if (parts[0] !== DEVICES_FOLDER || parts.length < 3) {
@@ -287,7 +285,7 @@ class DeviceManager {
       return;
     }
     const channel = parts[2];
-    const name = (_a = parts[3]) != null ? _a : "";
+    const name = parts[3] ?? "";
     const gen1 = dev.service === "lemonbeatd";
     if (name === "duration") {
       await this.adapter.setState(id, state.val, true);
@@ -475,7 +473,7 @@ class DeviceManager {
   }
   async durationSeconds(durationId, defaultMinutes) {
     const st = await this.adapter.getStateAsync(durationId);
-    const minutes = typeof (st == null ? void 0 : st.val) === "number" && st.val > 0 ? st.val : defaultMinutes;
+    const minutes = typeof st?.val === "number" && st.val > 0 ? st.val : defaultMinutes;
     return Math.min(MAX_SECONDS, Math.max(1, Math.round(minutes * 60)));
   }
   async gen1Command(dev, command) {

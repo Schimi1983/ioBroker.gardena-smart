@@ -64,9 +64,8 @@ class GardenaSmart extends utils.Adapter {
     this.on("unload", this.onUnload.bind(this));
   }
   async onReady() {
-    var _a;
     await this.setState("info.connection", false, true);
-    const host = ((_a = this.config.host) != null ? _a : "").trim();
+    const host = (this.config.host ?? "").trim();
     const port = Number(this.config.port) || 8443;
     if (!host || !this.config.password) {
       this.log.error(
@@ -89,9 +88,8 @@ class GardenaSmart extends utils.Adapter {
   startClient(host, port) {
     this.runAsync(
       (async () => {
-        var _a;
         const stored = await this.getStateAsync("info.certificate");
-        const certificatePem = typeof (stored == null ? void 0 : stored.val) === "string" && stored.val.includes("BEGIN CERTIFICATE") ? stored.val : void 0;
+        const certificatePem = typeof stored?.val === "string" && stored.val.includes("BEGIN CERTIFICATE") ? stored.val : void 0;
         const timers = {
           startTimeout: (cb, ms) => this.setTimeout(cb, ms),
           stopTimeout: (h) => this.clearTimeout(h),
@@ -122,7 +120,7 @@ class GardenaSmart extends utils.Adapter {
         );
         if (certificatePem) {
           const fp = await this.getStateAsync("info.certificateFingerprint");
-          this.log.debug(`Using pinned gateway certificate ${String((_a = fp == null ? void 0 : fp.val) != null ? _a : "")}`);
+          this.log.debug(`Using pinned gateway certificate ${String(fp?.val ?? "")}`);
         }
         client.start();
       })(),
@@ -157,8 +155,8 @@ class GardenaSmart extends utils.Adapter {
         this.cloudStarted = true;
         const last = await this.getStateAsync("cloud.lastUpdate");
         const known = await this.getStateAsync("cloud.devices");
-        const fresh = typeof (last == null ? void 0 : last.val) === "number" && Date.now() - last.val < CLOUD_REFRESH_MS;
-        if (fresh && (known == null ? void 0 : known.val) === this.devices.count) {
+        const fresh = typeof last?.val === "number" && Date.now() - last.val < CLOUD_REFRESH_MS;
+        if (fresh && known?.val === this.devices.count) {
           this.cloudDeviceCount = this.devices.count;
           this.log.debug("Device names from the cloud are up to date, no cloud request needed");
         } else {
@@ -190,16 +188,15 @@ class GardenaSmart extends utils.Adapter {
     }
   }
   async onStateChange(id, state) {
-    var _a, _b, _c, _d;
     if (!state || state.ack) {
       return;
     }
     if (id === `${this.namespace}.info.trustNewCertificate`) {
       this.log.info("Trusting the next certificate the gateway presents");
-      (_a = this.client) == null ? void 0 : _a.stop();
+      this.client?.stop();
       await this.setState("info.certificate", "", true);
       await this.setState("info.certificateFingerprint", "", true);
-      this.startClient(((_b = this.config.host) != null ? _b : "").trim(), Number(this.config.port) || 8443);
+      this.startClient((this.config.host ?? "").trim(), Number(this.config.port) || 8443);
       return;
     }
     if (id === `${this.namespace}.cloud.refresh`) {
@@ -213,11 +210,11 @@ class GardenaSmart extends utils.Adapter {
       await this.saveQuota();
       return;
     }
-    if (!((_c = this.client) == null ? void 0 : _c.connected)) {
+    if (!this.client?.connected) {
       this.log.warn("Command not possible: no connection to the GARDENA smart Gateway");
       return;
     }
-    await ((_d = this.devices) == null ? void 0 : _d.handleCommand(id, state));
+    await this.devices?.handleCommand(id, state);
   }
   /**
    * Messages from the settings page ("Test connection" button).
@@ -225,17 +222,16 @@ class GardenaSmart extends utils.Adapter {
    * @param obj message
    */
   async onMessage(obj) {
-    var _a, _b, _c;
     if (obj.command !== "testConnection" || !obj.callback) {
       return;
     }
-    const data = (_a = obj.message) != null ? _a : {};
+    const data = obj.message ?? {};
     const host = typeof data.host === "string" ? data.host.trim() : "";
     const port = Number(data.port) || 8443;
     let certificatePem;
-    if (host === ((_b = this.config.host) != null ? _b : "").trim() && port === (Number(this.config.port) || 8443)) {
+    if (host === (this.config.host ?? "").trim() && port === (Number(this.config.port) || 8443)) {
       const stored = await this.getStateAsync("info.certificate");
-      if (typeof (stored == null ? void 0 : stored.val) === "string" && stored.val.includes("BEGIN CERTIFICATE")) {
+      if (typeof stored?.val === "string" && stored.val.includes("BEGIN CERTIFICATE")) {
         certificatePem = stored.val;
       }
     }
@@ -253,21 +249,20 @@ class GardenaSmart extends utils.Adapter {
       }
     });
     const system = await this.getForeignObjectAsync("system.config");
-    const text = testResultText(result, ((_c = system == null ? void 0 : system.common) == null ? void 0 : _c.language) === "de");
+    const text = testResultText(result, system?.common?.language === "de");
     this.sendTo(obj.from, obj.command, result.outcome === "ok" ? { result: text } : { error: text }, obj.callback);
   }
   /** Prepares the optional cloud connection (only if App Key and App Secret are entered). */
   async initCloud() {
-    var _a, _b;
-    const appKey = ((_a = this.config.appKey) != null ? _a : "").trim();
-    const appSecret = ((_b = this.config.appSecret) != null ? _b : "").trim();
+    const appKey = (this.config.appKey ?? "").trim();
+    const appSecret = (this.config.appSecret ?? "").trim();
     await this.setState("cloud.connection", false, true);
     const limit = Math.round(Number(this.config.cloudLimit));
     this.quota = new import_quota.QuotaCounter(Date.now, limit > 0 ? limit : import_quota.WEEKLY_LIMIT);
     const stored = await this.getStateAsync("cloud.quota.log");
-    this.quota.load(stored == null ? void 0 : stored.val);
+    this.quota.load(stored?.val);
     const blocked = await this.getStateAsync("cloud.blockedUntil");
-    if (typeof (blocked == null ? void 0 : blocked.val) === "number" && blocked.val > Date.now()) {
+    if (typeof blocked?.val === "number" && blocked.val > Date.now()) {
       this.cloudBlockedUntil = blocked.val;
     }
     await this.updateQuotaStates();
@@ -296,7 +291,6 @@ class GardenaSmart extends utils.Adapter {
    * @param manual triggered by the user (may use the reserve kept for commands)
    */
   async refreshCloud(manual = false) {
-    var _a, _b;
     if (!this.cloud) {
       this.log.warn("Please enter App Key and App Secret in the settings to use the GARDENA cloud");
       return;
@@ -320,7 +314,7 @@ class GardenaSmart extends utils.Adapter {
       const renamed = this.devices ? await this.devices.applyNames(names) : 0;
       await this.setState("cloud.connection", true, true);
       await this.setState("cloud.lastUpdate", Date.now(), true);
-      this.cloudDeviceCount = (_b = (_a = this.devices) == null ? void 0 : _a.count) != null ? _b : 0;
+      this.cloudDeviceCount = this.devices?.count ?? 0;
       await this.setState("cloud.devices", this.cloudDeviceCount, true);
       await this.setState("cloud.blocked", false, true);
       this.log.info(`GARDENA cloud: ${list.length} device(s) in the app, ${renamed} name(s) taken over`);
@@ -356,7 +350,7 @@ class GardenaSmart extends utils.Adapter {
       return;
     }
     const last = await this.getStateAsync("cloud.lastUpdate");
-    if (typeof (last == null ? void 0 : last.val) !== "number" || Date.now() - last.val >= CLOUD_REFRESH_MS) {
+    if (typeof last?.val !== "number" || Date.now() - last.val >= CLOUD_REFRESH_MS) {
       await this.refreshCloud();
     }
   }
@@ -383,10 +377,7 @@ class GardenaSmart extends utils.Adapter {
    * @param what description for the log
    */
   runAsync(promise, what) {
-    promise.catch((err) => {
-      var _a;
-      return this.log.warn(`${what} failed: ${(_a = err == null ? void 0 : err.message) != null ? _a : String(err)}`);
-    });
+    promise.catch((err) => this.log.warn(`${what} failed: ${err?.message ?? String(err)}`));
   }
   /**
    * Sets info.connection; a failure (e.g. while the adapter is stopping) is only logged as debug.
@@ -395,16 +386,12 @@ class GardenaSmart extends utils.Adapter {
    */
   setConnection(connected) {
     this.setState("info.connection", connected, true).catch(
-      (err) => {
-        var _a;
-        return this.log.debug(`Setting info.connection failed: ${(_a = err == null ? void 0 : err.message) != null ? _a : String(err)}`);
-      }
+      (err) => this.log.debug(`Setting info.connection failed: ${err?.message ?? String(err)}`)
     );
   }
   onUnload(callback) {
-    var _a;
     try {
-      (_a = this.client) == null ? void 0 : _a.stop();
+      this.client?.stop();
       if (this.cloudTimer) {
         this.clearInterval(this.cloudTimer);
       }
@@ -419,10 +406,9 @@ class GardenaSmart extends utils.Adapter {
   }
 }
 function testResultText(r, de) {
-  var _a, _b, _c, _d;
   switch (r.outcome) {
     case "ok":
-      return de ? `Verbindung klappt \u2013 ${(_a = r.devices) != null ? _a : 0} Ger\xE4t(e) gefunden. Jetzt speichern.` : `Connection works \u2013 ${(_b = r.devices) != null ? _b : 0} device(s) found. Save the settings now.`;
+      return de ? `Verbindung klappt \u2013 ${r.devices ?? 0} Ger\xE4t(e) gefunden. Jetzt speichern.` : `Connection works \u2013 ${r.devices ?? 0} device(s) found. Save the settings now.`;
     case "noAddress":
       return de ? "Bitte Adresse und Passwort des Gateways eingeben." : "Please enter the address and the password of the gateway.";
     case "wrongPassword":
@@ -432,7 +418,7 @@ function testResultText(r, de) {
     case "localApiOff":
       return de ? "Das Gateway antwortet, aber die lokale API ist aus. Bitte in der Weboberfl\xE4che des Gateways unter \u201EErweiterte Einstellungen\u201C einschalten." : 'The gateway answers, but the local API is off. Please switch it on in the web interface of the gateway under "Advanced settings".';
     default:
-      return de ? `Gateway nicht erreichbar (${(_c = r.detail) != null ? _c : ""}). Bitte Adresse pr\xFCfen und ob ioBroker das Gateway im Netzwerk erreichen kann.` : `Gateway not reachable (${(_d = r.detail) != null ? _d : ""}). Please check the address and whether ioBroker can reach the gateway in your network.`;
+      return de ? `Gateway nicht erreichbar (${r.detail ?? ""}). Bitte Adresse pr\xFCfen und ob ioBroker das Gateway im Netzwerk erreichen kann.` : `Gateway not reachable (${r.detail ?? ""}). Please check the address and whether ioBroker can reach the gateway in your network.`;
   }
 }
 if (require.main !== module) {

@@ -32,12 +32,11 @@ function weekdayNames(mask) {
   return [1, 2, 3, 4, 5, 6, 0].filter((bit) => (mask & 1 << bit) !== 0).map((bit) => WEEKDAYS[bit]);
 }
 function parseUtcOffset(text) {
-  var _a;
   const m = typeof text === "string" ? /^UTC([+-])(\d{1,2}):?(\d{2})?$/.exec(text.trim()) : null;
   if (!m) {
     return 0;
   }
-  const minutes = Number(m[2]) * 60 + Number((_a = m[3]) != null ? _a : 0);
+  const minutes = Number(m[2]) * 60 + Number(m[3] ?? 0);
   return m[1] === "-" ? -minutes : minutes;
 }
 function decodePause(base64, offsetMinutes) {

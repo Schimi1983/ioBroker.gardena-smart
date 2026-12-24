@@ -70,7 +70,7 @@ function fetchCertificate(host, port) {
     socket.once("secureConnect", () => {
       const peer = socket.getPeerCertificate(false);
       socket.end();
-      if (!(peer == null ? void 0 : peer.raw)) {
+      if (!peer?.raw) {
         reject(new Error("Gateway did not present a certificate"));
         return;
       }
@@ -84,9 +84,8 @@ function fetchCertificate(host, port) {
   });
 }
 function describeCertificate(pem) {
-  var _a;
   const x509 = new import_node_crypto.X509Certificate(pem);
-  const local = ((_a = x509.subjectAltName) != null ? _a : "").split(",").map((s) => s.trim()).find((s) => s.startsWith("DNS:") && s.endsWith(".local"));
+  const local = (x509.subjectAltName ?? "").split(",").map((s) => s.trim()).find((s) => s.startsWith("DNS:") && s.endsWith(".local"));
   return {
     pem,
     fingerprint: x509.fingerprint256,
@@ -104,6 +103,7 @@ class GatewayClient extends import_node_events.EventEmitter {
       this.certificate = describeCertificate(options.certificatePem);
     }
   }
+  options;
   ws = null;
   certificate;
   pending = /* @__PURE__ */ new Map();
@@ -117,8 +117,7 @@ class GatewayClient extends import_node_events.EventEmitter {
   outageLogged = false;
   /** True while the WebSocket is open. */
   get connected() {
-    var _a;
-    return ((_a = this.ws) == null ? void 0 : _a.readyState) === import_ws.default.OPEN;
+    return this.ws?.readyState === import_ws.default.OPEN;
   }
   /** Starts the connection; reconnects automatically until `stop()` is called. */
   start() {
@@ -138,7 +137,6 @@ class GatewayClient extends import_node_events.EventEmitter {
    * @param timeout timeout in ms
    */
   async request(requests, timeout = REQUEST_TIMEOUT) {
-    var _a, _b, _c, _d;
     const ws = this.ws;
     if (!ws || ws.readyState !== import_ws.default.OPEN) {
       throw new Error("Not connected to the GARDENA smart Gateway");
@@ -157,7 +155,7 @@ class GatewayClient extends import_node_events.EventEmitter {
     const replies = await Promise.all(promises);
     const failed = replies.find((r) => !r.success);
     if (failed) {
-      const reason = (_d = (_c = (_a = failed.payload) == null ? void 0 : _a.vs) != null ? _c : (_b = failed.metadata) == null ? void 0 : _b.error_source) != null ? _d : "unknown reason";
+      const reason = failed.payload?.vs ?? failed.metadata?.error_source ?? "unknown reason";
       throw new RequestError(`Gateway rejected the request: ${reason}`);
     }
     return replies;
@@ -194,12 +192,11 @@ class GatewayClient extends import_node_events.EventEmitter {
    * @returns map of device id -> { service, tree }
    */
   async discover() {
-    var _a;
     const result = /* @__PURE__ */ new Map();
     for (const service of ["lemonbeatd", "lwm2mserver"]) {
       try {
         const [reply] = await this.request([{ op: "read", entity: { service, path: "devices" } }], 3e4);
-        for (const [id, tree] of Object.entries((_a = reply.payload) != null ? _a : {})) {
+        for (const [id, tree] of Object.entries(reply.payload ?? {})) {
           if (tree && typeof tree === "object") {
             result.set(id, { service, tree });
           }
@@ -211,7 +208,6 @@ class GatewayClient extends import_node_events.EventEmitter {
     return result;
   }
   async connect() {
-    var _a;
     if (this.stopped) {
       return;
     }
@@ -220,7 +216,7 @@ class GatewayClient extends import_node_events.EventEmitter {
       if (!this.certificate) {
         const cert = await fetchCertificate(host, port);
         this.certificate = cert;
-        log.info(`Trusting certificate of the gateway ${(_a = cert.hostname) != null ? _a : host} (SHA-256 ${cert.fingerprint})`);
+        log.info(`Trusting certificate of the gateway ${cert.hostname ?? host} (SHA-256 ${cert.fingerprint})`);
         this.emit("certificate", cert);
       }
     } catch (err) {
@@ -289,9 +285,8 @@ class GatewayClient extends import_node_events.EventEmitter {
     });
   }
   handleConnectError(err) {
-    var _a;
     const { log, host } = this.options;
-    const mismatch = err instanceof CertificateMismatchError || /certificate|self.signed|CERT_/i.test(`${err.message} ${(_a = err.code) != null ? _a : ""}`);
+    const mismatch = err instanceof CertificateMismatchError || /certificate|self.signed|CERT_/i.test(`${err.message} ${err.code ?? ""}`);
     if (mismatch && this.certificate) {
       log.error(
         `The gateway at ${host} presents another certificate than the trusted one (gateway reset or replaced?). Connection stopped for security reasons. Press "Trust new gateway certificate" (info.trustNewCertificate) to accept it.`

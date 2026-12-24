@@ -147,13 +147,13 @@ function deepMerge(target, source) {
   }
 }
 function getField(tree, object, instance, resource) {
-  const obj = tree == null ? void 0 : tree[object];
-  const inst = obj == null ? void 0 : obj[instance];
-  const field = inst == null ? void 0 : inst[resource];
+  const obj = tree?.[object];
+  const inst = obj?.[instance];
+  const field = inst?.[resource];
   return isValueField(field) ? field : void 0;
 }
 function instanceIds(tree, object) {
-  const obj = tree == null ? void 0 : tree[object];
+  const obj = tree?.[object];
   if (!obj || typeof obj !== "object") {
     return [];
   }

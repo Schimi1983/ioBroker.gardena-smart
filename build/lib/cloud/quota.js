@@ -38,6 +38,8 @@ class QuotaCounter {
     this.now = now;
     this.limit = limit;
   }
+  now;
+  limit;
   stamps = [];
   /**
    * Restores the counter from a stored list of time stamps (invalid entries are ignored).

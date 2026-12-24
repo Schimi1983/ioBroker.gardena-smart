@@ -33,7 +33,7 @@ var import_names = require("./names");
 var import_models = require("./models");
 function v(tree, object, instance, resource) {
   const field = (0, import_protocol.getField)(tree, object, instance, resource);
-  return { value: (0, import_protocol.fieldValue)(field), ts: (field == null ? void 0 : field.ts) ? field.ts * 1e3 : void 0 };
+  return { value: (0, import_protocol.fieldValue)(field), ts: field?.ts ? field.ts * 1e3 : void 0 };
 }
 function num(value) {
   return typeof value === "number" ? value : null;
@@ -66,7 +66,6 @@ const DEVICE_COMMANDS = [
   "resetWaterCounter"
 ];
 function buildDevice(dev) {
-  var _a, _b, _c;
   const channels = [{ id: "info", name: (0, import_names.translatedName)("Device information") }];
   const states = [];
   const t = dev.tree;
@@ -92,7 +91,7 @@ function buildDevice(dev) {
     states.push({
       id: `info.${id}`,
       common: { name, type: "string", role: "text", read: true, write: false },
-      value: (_b = (_a = v(t, "device", "0", res).value) == null ? void 0 : _a.toString()) != null ? _b : null
+      value: v(t, "device", "0", res).value?.toString() ?? null
     });
   }
   const battery = gen1 ? v(t, "lemonbeat", "0", "battery_level") : v(t, "device", "0", "battery_level");
@@ -162,7 +161,7 @@ function buildDevice(dev) {
           read: true,
           write: false
         },
-        value: typeof lq.value === "number" ? (_c = import_models.GEN2_LINK_QUALITY_PERCENT[lq.value]) != null ? _c : 0 : null,
+        value: typeof lq.value === "number" ? import_models.GEN2_LINK_QUALITY_PERCENT[lq.value] ?? 0 : null,
         ts: lq.ts
       });
     }

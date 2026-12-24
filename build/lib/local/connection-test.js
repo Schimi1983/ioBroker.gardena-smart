@@ -46,7 +46,6 @@ async function testConnection(options) {
     timers: options.timers
   });
   return new Promise((resolve) => {
-    var _a;
     let done = false;
     const pending = {};
     const finish = (result) => {
@@ -61,7 +60,7 @@ async function testConnection(options) {
     };
     pending.timer = options.timers.startTimeout(
       () => finish({ outcome: "unreachable", detail: "no answer" }),
-      (_a = options.timeoutMs) != null ? _a : 2e4
+      options.timeoutMs ?? 2e4
     );
     onWarning = (msg) => {
       if (/local API/i.test(msg)) {
