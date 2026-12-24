@@ -103,6 +103,8 @@ class GardenaSmart extends utils.Adapter {
 					log: this.log,
 					timers,
 				});
+				// after pressing "info.trustNewCertificate" twice quickly the first client may already be running
+				this.client?.stop();
 				this.client = client;
 				this.devices = new DeviceManager(this, client, !!this.config.rawStates);
 

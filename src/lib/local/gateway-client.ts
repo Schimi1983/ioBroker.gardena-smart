@@ -170,6 +170,8 @@ export class GatewayClient extends EventEmitter {
 	private isOpen = false;
 	private stopped = true;
 	private outageLogged = false;
+	/** HTTP status already reported as warning in the current outage */
+	private httpStatusLogged: number | undefined;
 
 	/**
 	 * @param options connection options
@@ -295,6 +297,10 @@ export class GatewayClient extends EventEmitter {
 				// Trust on first use – the certificate is fetched without credentials,
 				// stored by the adapter and pinned for all later connections.
 				const cert = await fetchCertificate(host, port);
+				if (this.stopped) {
+					// stop() was called in the meantime and cannot close a connection that is opened afterwards
+					return;
+				}
 				this.certificate = cert;
 				log.info(`Trusting certificate of the gateway ${cert.hostname ?? host} (SHA-256 ${cert.fingerprint})`);
 				this.emit('certificate', cert);
@@ -330,6 +336,7 @@ export class GatewayClient extends EventEmitter {
 			this.reconnectDelay = RECONNECT_MIN;
 			this.alive = true;
 			this.isOpen = true;
+			this.httpStatusLogged = undefined;
 			if (this.outageLogged) {
 				log.info(`Reconnected to the GARDENA smart Gateway at ${host}`);
 				this.outageLogged = false;
@@ -353,9 +360,15 @@ export class GatewayClient extends EventEmitter {
 				// the error above is enough, no second "connection failed" warning
 				this.outageLogged = true;
 			} else {
-				log.warn(
-					`Gateway answered with HTTP ${res.statusCode}. Is the "local API" enabled in the gateway settings?`,
-				);
+				const text = `Gateway answered with HTTP ${res.statusCode}. Is the "local API" enabled in the gateway settings?`;
+				if (this.httpStatusLogged === res.statusCode) {
+					log.debug(text);
+				} else {
+					log.warn(text);
+					this.httpStatusLogged = res.statusCode;
+				}
+				// the warning above is enough, no second "connection failed" warning
+				this.outageLogged = true;
 			}
 			ws.terminate();
 		});

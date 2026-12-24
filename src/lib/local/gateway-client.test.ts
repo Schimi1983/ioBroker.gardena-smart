@@ -190,6 +190,62 @@ describe('GatewayClient', function () {
 		assert.deepEqual(mock.authHeaders, []);
 		assert.equal(client.connected, false);
 	});
+
+	it('does not connect when it is stopped while the certificate is read', async () => {
+		mock = await startMock(certA);
+		client = new GatewayClient({ host: '127.0.0.1', port: mock.port, password: PASSWORD, log: silent, timers });
+		let events = 0;
+		client.on('certificate', () => events++);
+		client.on('connected', () => events++);
+		client.start();
+		client.stop();
+		await new Promise(r => setTimeout(r, 200));
+		assert.equal(events, 0);
+		assert.deepEqual(mock.authHeaders, []);
+	});
+
+	it('warns only once per HTTP error status', async () => {
+		let status = 404;
+		let requests = 0;
+		let next: () => void = () => undefined;
+		const server = createServer(certA);
+		server.on('upgrade', (_req, socket) => {
+			requests++;
+			socket.end(`HTTP/1.1 ${status} Error\r\nConnection: close\r\n\r\n`);
+			next();
+		});
+		const reached = (count: number): Promise<void> =>
+			new Promise(resolve => {
+				next = () => requests >= count && resolve();
+				next();
+			});
+		await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
+		const warnings: string[] = [];
+		client = new GatewayClient({
+			host: '127.0.0.1',
+			port: (server.address() as AddressInfo).port,
+			password: PASSWORD,
+			certificatePem: certA.cert.toString(),
+			log: { ...silent, warn: msg => warnings.push(msg) },
+			// reconnect at once
+			timers: { ...timers, startTimeout: cb => setTimeout(cb, 5) },
+		});
+		try {
+			client.start();
+			await reached(4);
+			status = 503;
+			await reached(8);
+			client.stop();
+			assert.deepEqual(
+				warnings.map(w => /HTTP (\d+)/.exec(w)?.[1]),
+				['404', '503'],
+			);
+		} finally {
+			client.stop();
+			server.closeAllConnections();
+			await new Promise<void>(r => server.close(() => r()));
+		}
+	});
 });
 
 describe('testConnection', function () {
