@@ -466,6 +466,25 @@ describe('serialFromDeviceId', () => {
 	});
 });
 
+describe('DeviceManager objects', () => {
+	it('gives existing objects the current role and keeps their custom settings', async () => {
+		const { adapter } = fakeAdapter();
+		const custom = { 'history.0': { enabled: true } };
+		await adapter.extendObject('devices.A.info.serial', {
+			type: 'state',
+			common: { role: 'text', custom },
+		});
+		const dm = new DeviceManager(adapter, fakeClient([]), false);
+		const tree = {
+			device: { 0: { device_type: { vs: 'Water Control' }, model_number: { vs: '18869' } } },
+		};
+		await dm.sync(new Map([['A', { service: 'lemonbeatd' as const, tree }]]));
+		const obj = await adapter.getObjectAsync('devices.A.info.serial');
+		assert.equal(obj?.common.role, 'info.serial');
+		assert.deepEqual(obj?.common.custom, custom);
+	});
+});
+
 describe('DeviceManager cleanup', () => {
 	it('removes states the adapter no longer creates', async () => {
 		const { adapter } = fakeAdapter();

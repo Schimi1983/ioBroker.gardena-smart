@@ -114,10 +114,13 @@ describe('device states', () => {
 			},
 		};
 		assert.equal(deviceName(dev), 'Hochbeet');
-		const byId = Object.fromEntries(buildDevice(dev).states.map(s => [s.id, s.value]));
+		const { states } = buildDevice(dev);
+		const byId = Object.fromEntries(states.map(s => [s.id, s.value]));
 		assert.equal(byId['valve1.open'], true);
 		assert.equal(byId['valve1.state'], 2);
 		assert.equal(byId['valve1.buttonTime'], 10);
+		assert.equal(states.find(s => s.id === 'valve1.buttonTime')?.common.role, 'level.setting.timer');
+		assert.equal(states.find(s => s.id === 'valve1.duration')?.common.role, 'level.timer');
 		assert.equal(byId['info.signal'], 50);
 		assert.equal(byId['info.temperature'], 3.3);
 		assert.equal(byId['info.frostWarning'], true);
@@ -307,5 +310,29 @@ describe('firmwareVersion', () => {
 				}
 			}
 		}
+	});
+
+	it('uses the detailed roles for device data, pump and button time', () => {
+		const expected: Record<string, string> = {
+			'info.model': 'info.model',
+			'info.serial': 'info.serial',
+			'info.firmware': 'info.firmware',
+			'pump.on': 'switch.pump',
+			// a setting of the device, only "duration" is the timer of the channel
+			'valve1.buttonTime': 'level.setting.timer',
+			'valve1.duration': 'level.timer',
+		};
+		const found = new Set<string>();
+		for (const kind of kinds) {
+			const service = /2$/.test(kind) && kind !== 'sensor2' ? 'lwm2mserver' : 'lemonbeatd';
+			const { states } = buildDevice({ id: 'X', kind, service, tree: fullTree() });
+			for (const { id, common } of states) {
+				if (expected[id]) {
+					assert.equal(common.role, expected[id], `${kind} ${id}`);
+					found.add(id);
+				}
+			}
+		}
+		assert.deepEqual([...found].sort(), Object.keys(expected).sort());
 	});
 });

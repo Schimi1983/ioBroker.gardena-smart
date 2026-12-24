@@ -357,7 +357,7 @@
         "read": true,
         "write": false,
         "type": "boolean",
-        "role": "indicator.connected",
+        "role": "indicator",
         "def": false
       },
       "native": {}
